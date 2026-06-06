@@ -1,9 +1,6 @@
 from __future__ import annotations
 
-import contextlib
-import io
 import json
-from statistics import mean
 
 from mas_litebus.agents.base import AgentContext, BaseAgent
 from mas_litebus.eval.metrics import Metrics
@@ -119,11 +116,15 @@ class ExecutorAgent(BaseAgent):
         sandbox_stdout = ""
         sandbox_ok = False
         if code:
-            result = run_python(code, timeout_sec=5.0, cpu_seconds=4, memory_mb=256)
+            result = run_python(code, timeout_sec=5.0, cpu_seconds=4)
             sandbox_stdout = (result.stdout or "").strip()
             sandbox_ok = result.ok
+            # A sandbox failure means the JSON+code parsed fine but the code
+            # raised / timed out / OOM'd — a runtime outcome, not a parse/format
+            # failure. Count it separately so llm_parse_failures stays a clean
+            # "did the model emit valid JSON" signal (see report.py preamble).
             if not result.ok and metrics is not None:
-                metrics.llm_parse_failures += 1
+                metrics.sandbox_failures += 1
         artifact = {
             "kind": artifact_kind,
             "code": code,
@@ -165,30 +166,41 @@ class ExecutorAgent(BaseAgent):
         }
 
     def _run_csv_analysis(self) -> dict[str, object]:
-        code = """
-rows = SAMPLE_ROWS
-sales = [row["sales"] for row in rows]
-cost = [row["cost"] for row in rows]
-missing_cells = sum(1 for row in rows for value in row.values() if value == "")
-duplicates = len(rows) - len({tuple(sorted(row.items())) for row in rows})
-result = {
-    "row_count": len(rows),
-    "avg_sales": round(mean(sales), 2),
-    "avg_margin": round(mean([s - c for s, c in zip(sales, cost)]), 2),
-    "missing_cells": missing_cells,
-    "duplicates": duplicates,
-}
-print(result)
-"""
-        stdout = io.StringIO()
-        namespace = {"SAMPLE_ROWS": SAMPLE_ROWS, "mean": mean, "result": None}
-        with contextlib.redirect_stdout(stdout):
-            exec(code, {"__builtins__": {"len": len, "sum": sum, "round": round, "print": print, "sorted": sorted, "tuple": tuple, "zip": zip}}, namespace)
+        # Run the deterministic analysis through the SAME subprocess sandbox as
+        # LLM-generated code, so the CodeAct sandbox is exercised even in the
+        # offline/template path a reviewer runs without an LLM. The snippet is
+        # self-contained (rows inlined) so it carries no host state.
+        code = (
+            "import json\n"
+            "from statistics import mean\n"
+            f"rows = {SAMPLE_ROWS!r}\n"
+            "sales = [row['sales'] for row in rows]\n"
+            "cost = [row['cost'] for row in rows]\n"
+            "missing_cells = sum(1 for row in rows for value in row.values() if value == '')\n"
+            "duplicates = len(rows) - len({tuple(sorted(row.items())) for row in rows})\n"
+            "result = {\n"
+            "    'row_count': len(rows),\n"
+            "    'avg_sales': round(mean(sales), 2),\n"
+            "    'avg_margin': round(mean([s - c for s, c in zip(sales, cost)]), 2),\n"
+            "    'missing_cells': missing_cells,\n"
+            "    'duplicates': duplicates,\n"
+            "}\n"
+            "print(json.dumps(result, ensure_ascii=False))\n"
+        )
+        sb = run_python(code, timeout_sec=5.0, cpu_seconds=4)
+        stdout = (sb.stdout or "").strip()
+        result_obj = None
+        if sb.ok and stdout:
+            try:
+                result_obj = json.loads(stdout.splitlines()[-1])
+            except (ValueError, IndexError):
+                result_obj = None
         return {
             "kind": "csv_analysis",
             "code": code.strip(),
-            "result": namespace["result"],
-            "stdout": stdout.getvalue().strip(),
+            "result": result_obj,
+            "stdout": stdout,
+            "sandbox_ok": sb.ok,
             "cleaning_steps": ["填补缺失值", "删除重复行", "检查 sales/cost 范围", "输出处理日志"],
         }
 

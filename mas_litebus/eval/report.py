@@ -78,8 +78,19 @@ def build_summary(results: dict[str, Any]) -> dict[str, Any]:
         baseline = next(iter(results), "text_v2")
     summary["baseline"] = baseline
 
+    # Token saving must use REAL BPE tokens when the partition actually ran an
+    # LLM (the llm report's whole premise), and the chars/1.8 estimate only when
+    # no real tokens exist (offline / ipc). Picking the wrong basis overstated
+    # the LLM communication-efficiency headline by ~8x.
+    token_key = (
+        "llm_total_tokens"
+        if _metric(results, baseline, "llm_call_count") > 0
+        else "estimated_tokens"
+    )
+    summary["token_basis"] = token_key
+
     base_chars = _chars_for(results, baseline)
-    base_tokens = _metric(results, baseline, "estimated_tokens")
+    base_tokens = _metric(results, baseline, token_key)
     base_latency = _metric(results, baseline, "latency_seconds")
     base_retrieval = _metric(results, baseline, "retrieval_count")
     base_messages = _metric(results, baseline, "message_count")
@@ -88,9 +99,19 @@ def build_summary(results: dict[str, Any]) -> dict[str, Any]:
     for mode in MODE_DISPLAY_ORDER:
         if not _has(results, mode) or mode == baseline:
             continue
+        # Per-mode token basis: in a MIXED set (e.g. --mode all --llm ollama),
+        # protocol_ipc runs deterministically with no LLM (llm_total_tokens=0).
+        # Comparing its 0 BPE tokens against an LLM baseline would fabricate a
+        # +100% saving, so fall back to the chars estimate for that mode.
+        eff_key = token_key
+        eff_base = base_tokens
+        if token_key == "llm_total_tokens" and _metric(results, mode, "llm_call_count") == 0:
+            eff_key = "estimated_tokens"
+            eff_base = _metric(results, baseline, "estimated_tokens")
         summary["improvements"][mode] = {
             "vs_baseline": baseline,
-            "token_saving": improvement(base_tokens, _metric(results, mode, "estimated_tokens")),
+            "token_basis": eff_key,
+            "token_saving": improvement(eff_base, _metric(results, mode, eff_key)),
             "char_saving": improvement(base_chars, _chars_for(results, mode)),
             "latency_improvement": improvement(base_latency, _metric(results, mode, "latency_seconds")),
             "retrieval_reduction": improvement(base_retrieval, _metric(results, mode, "retrieval_count")),
@@ -136,6 +157,7 @@ COUNT_KEYS = {
     "llm_total_tokens",
     "llm_cached_tokens",
     "llm_parse_failures",
+    "sandbox_failures",
 }
 
 
@@ -144,6 +166,7 @@ def _column_value(mode: str, key: str, results: dict[str, Any]) -> str:
         return "-"
     bundle = results[mode]
     stds = bundle.get("metrics_std", {})
+    cis = bundle.get("metrics_ci95", {})
     runs = int(bundle.get("runs", 1) or 1)
     if key == "chars":
         value = _chars_for(results, mode)
@@ -157,8 +180,11 @@ def _column_value(mode: str, key: str, results: dict[str, Any]) -> str:
         return pct(float(value))
     if key == "latency_seconds":
         formatted = _fmt_seconds(float(value))
-        if runs > 1 and stds.get(key, 0):
-            formatted += f" ± {float(stds[key]):.6f}"
+        if runs > 1 and cis.get(key, 0):
+            # 95% confidence interval half-width (t-based); see _aggregate_metrics.
+            formatted += f" ±{float(cis[key]):.6f}"
+        elif runs > 1 and stds.get(key, 0):
+            formatted += f" ±{float(stds[key]):.6f}"
         return formatted
     if key == "ipc_round_trip_avg_us":
         if value == 0 and mode != "protocol_ipc":
@@ -206,7 +232,8 @@ ROWS: list[tuple[str, str, tuple[str, ...] | None]] = [
     ("LLM completion tokens", "llm_completion_tokens", None),
     ("LLM 总 token", "llm_total_tokens", None),
     ("LLM 平均单次延迟 (ms)", "llm_avg_latency_ms", None),
-    ("LLM 解析失败 (回退到模板)", "llm_parse_failures", None),
+    ("LLM 解析失败 (JSON 格式不规范, 回退到模板)", "llm_parse_failures", None),
+    ("沙箱执行失败 (代码解析正常但运行期出错)", "sandbox_failures", None),
 ]
 
 
@@ -258,9 +285,12 @@ def render_markdown(results: dict[str, Any], title: str | None = None, preamble:
         imp = improvements.get(mode)
         if imp is None:
             continue
+        # Label reflects THIS mode's basis (a non-LLM mode in a mixed report
+        # falls back to the chars estimate — see build_summary).
+        tok_label = "token(真BPE)" if imp.get("token_basis") == "llm_total_tokens" else "token(估算)"
         bullets.append(
             f"- **{MODE_LABELS[mode]}** 相对 {MODE_LABELS[baseline]}: "
-            f"token {signed_pct(imp['token_saving'])}, "
+            f"{tok_label} {signed_pct(imp['token_saving'])}, "
             f"通信字符 {signed_pct(imp['char_saving'])}, "
             f"耗时 {signed_pct(imp['latency_improvement'])}, "
             f"本地检索次数 {signed_pct(imp['retrieval_reduction'])}, "
@@ -293,7 +323,10 @@ def render_markdown(results: dict[str, Any], title: str | None = None, preamble:
     runs_note = ""
     sample = next((results[m] for m in modes_present), None)
     if sample is not None and int(sample.get("runs", 1) or 1) > 1:
-        runs_note = f"\n_(每模式重复运行 {sample['runs']} 次, 易抖动指标显示 mean ± std)_\n"
+        runs_note = (
+            f"\n_(每模式重复运行 {sample['runs']} 次; 计数类指标显示 mean ±样本标准差(n-1), "
+            "总耗时显示 mean ±95% 置信区间半宽 (t 分布))_\n"
+        )
 
     heading = title or "MAS-LiteBus Benchmark Report"
     intro = f"\n{preamble}\n" if preamble else ""
@@ -315,7 +348,7 @@ def render_markdown(results: dict[str, Any], title: str | None = None, preamble:
 ## 结论
 
 - **通信效率**: 结构化协议把 Agent 间长上下文压缩为动作/参数/结果/能力/引用, 字符与 token 节省显著.
-- **非文本状态传递**: HashEmbedding 128 维向量通过 `multiprocessing.shared_memory` 直接跨进程引用, socket 只承载短 shm_name.
+- **非文本状态传递**: 128 维签名 count-sketch 向量 (多哈希分桶 + 字符 trigram/CJK 二元组子词特征 + sublinear TF 加权) 经 `multiprocessing.shared_memory` 跨进程引用; socket 只承载短 shm_name, 检索 worker 通过 `attach()` 按名读出向量 (见 `shm_attach_count`), 不从原始 NL 文本重新编码.
 - **共享记忆**: SQLite (WAL) 在 coordinator/retriever/summarizer 三个进程之间安全并发, 后续任务在标签和语义相似度上命中前序记忆.
 - **真实 IPC 成本**: protocol_ipc 模式可被 `ps -ef | grep worker` 与 `ls /dev/shm` 直接观察, 不是同进程函数调用伪装的"协作".
 
@@ -327,23 +360,45 @@ def _render_accuracy_section(results: dict[str, Any], modes_present: list[str]) 
     accuracy_modes = [m for m in modes_present if "memory_accuracy" in results.get(m, {})]
     if not accuracy_modes:
         return ""
-    header = "| 模式 | scored | P@3 | R@3 | F1@3 | MRR |"
+    header = "| 模式 | scored | P@k | R@k | F1@k | MRR |"
     sep = "|---|---:|---:|---:|---:|---:|"
     lines = [header, sep]
+    multi_run = False
     for mode in accuracy_modes:
-        s = results[mode]["memory_accuracy"]["summary"]
+        acc = results[mode]["memory_accuracy"]
+        s = acc["summary"]
+        std = acc.get("summary_std", {})
+        runs = int(acc.get("runs", 1) or 1)
+
+        def cell(key: str) -> str:
+            val = pct(s[key])
+            if runs > 1 and std.get(key, 0):
+                val += f" ±{pct(std[key])}"
+            return val
+
+        if runs > 1:
+            multi_run = True
+        mrr_cell = f"{s['mrr']:.4f}"
+        if runs > 1 and std.get("mrr", 0):
+            mrr_cell += f" ±{std['mrr']:.4f}"
         lines.append(
             f"| {MODE_LABELS[mode]} | {s['scored_tasks']}/{s['total_tasks_with_gold']} | "
-            f"{pct(s['macro_precision_at_3'])} | {pct(s['macro_recall_at_3'])} | "
-            f"{pct(s['macro_f1_at_3'])} | {s['mrr']:.4f} |"
+            f"{cell('macro_precision_at_k')} | {cell('macro_recall_at_k')} | "
+            f"{cell('macro_f1_at_k')} | {mrr_cell} |"
         )
+    runs_clause = " (多次重复显示 mean ±std)" if multi_run else ""
     return (
         "\n## 记忆复用准确性 (vs gold prior task ids)\n\n"
         + "\n".join(lines)
         + "\n\n每个任务在 `tasks/continuous_tasks.json` 里都标注了 `gold_prior_task_ids` "
         "(理论上应该被复用的前序任务). 分数把 task_id 通过当前 run 的 task→memory 映射"
         "翻译为 gold memory_ids, 与系统实际 `memory_refs` 求交集计算 P/R. 冷启动任务"
-        "(无 gold prior) 不计入分母. **MRR 衡量 retrieve 列表第 1 名是不是 gold**, 1.0 意味着每次最相关的记忆都排在头部.\n"
+        "(无 gold prior) 不计入分母. 评分在 **每任务 k = |gold_i| (R-precision / recall@R)** 下进行, "
+        "而非固定 k=3 — 否则 gold 集合大于检索预算的任务永远到不了 recall=1, gold 集合很小的任务"
+        "永远到不了 precision=1, 头部数字就只反映数据集形状而非检索质量. "
+        "**MRR 衡量 retrieve 列表第 1 名是不是 gold**, 1.0 意味着每次最相关的记忆都排在头部."
+        + runs_clause
+        + "\n"
     )
 
 
@@ -386,10 +441,22 @@ def _render_ablation_section(results: dict[str, Any], modes_present: list[str]) 
     )
     combined_chars = improvement(base_chars, m_chars("protocol"))
     if combined_chars > 0:
+        gap = combined_chars - sep_chars
+        if abs(gap) < 0.005:
+            relation = "两项收益近似线性可加."
+        elif gap > 0:
+            relation = (
+                f"合计高出叠加 {signed_pct(gap)}, 即合计大于纯线性叠加 (超可加): "
+                "memory 命中后 retrieve 文本变短, 协议封装在更短的内容上进一步压缩, 两机制收益相互放大."
+            )
+        else:
+            relation = (
+                f"合计低于叠加 {signed_pct(abs(gap))}, 即合计小于纯线性叠加 (亚可加): "
+                "两机制在同一段上下文上的节省部分重叠, 不能简单相加."
+            )
         additivity_note = (
             f"\n两项单独收益叠加 {signed_pct(sep_chars)} vs 合计 {signed_pct(combined_chars)} — "
-            "差值反映两个机制并非线性可加, memory 命中后 retrieve 文本变短, 协议封装受益于此, "
-            "因此合计大于纯线性叠加."
+            + relation
         )
     return (
         "\n## 消融归因 (相对 text_v2 基线)\n\n"
@@ -404,6 +471,18 @@ def _render_ablation_section(results: dict[str, Any], modes_present: list[str]) 
 
 def _has_llm(bundle: dict[str, Any]) -> bool:
     return int(bundle.get("metrics", {}).get("llm_call_count", 0) or 0) > 0
+
+
+def _llm_model_name(results: dict[str, Any], default: str = "llama3:8b") -> str:
+    """The model tag(s) the backend reported, for the LLM report header. If a run
+    mixed backends (e.g. a --llm-model typo), surface ALL distinct tags joined,
+    rather than silently picking the first and masking the inconsistency."""
+    models: list[str] = []
+    for bundle in results.values():
+        model = str(bundle.get("metrics", {}).get("llm_model", "") or "")
+        if model and model not in models:
+            models.append(model)
+    return " + ".join(models) if models else default
 
 
 def _partition_results(results: dict[str, Any]) -> dict[str, dict[str, Any]]:
@@ -452,7 +531,7 @@ REPORT_PREAMBLES = {
         "**关于 `llm_parse_failures`**: 该指标统计的是开源小模型 (llama3:8b Q4_0) 偶尔不严格遵守 "
         "「只输出 JSON」指令的次数, 例如包了一层 markdown 代码块或前面加了一句解释. "
         "系统在 `mas_litebus/agents/*.py` 的每个 Agent 入口都用 try/except 兜底, **解析失败时自动"
-        "降级到确定性模板逻辑**, 任务不会丢失, 流水线不会中断 (这一行为也包含在 11 个单元测试中). "
+        "降级到确定性模板逻辑**, 任务不会丢失, 流水线不会中断 (这一行为也包含在单元测试套件中). "
         "所以 parse_failure 反映的是「LLM 输出格式稳定性」, 而不是「系统失败率」. "
         "实测把失败率压到 0 需要换更大模型 (Qwen2.5-32B / Llama3.3-70B) 或专门的 fine-tune; "
         "我们试过 Ollama 的 `format=json` 强约束模式, 在 llama3:8b 上单次延迟从 3s 涨到 13s 但失败率没显著下降, "
@@ -462,8 +541,10 @@ REPORT_PREAMBLES = {
         "本报告专门对比 **in-process protocol** 和 **multi-process protocol_ipc** 两种模式 "
         "(均使用确定性模板 Agent, 排除 LLM 噪声). 基线为 `protocol` (而非 text_v2), 因为这里"
         "想看的是「IPC 带来的纯系统调用开销」, 不是「协议相对 NL 的收益」. 看点: 协议层指标 "
-        "(`state_transfer_count` / `state_bytes` / `protocol_chars` / `message_count`) 与 in-proc 完全对齐, "
-        "**协议结构性收益不受 IPC 重构影响**; 多出的延迟完全是 Unix socket + fork + POSIX shm 系统调用代价."
+        "(`state_transfer_count` / `state_bytes` / `message_count`) 与 in-proc 完全对齐, "
+        "**协议结构性收益不受 IPC 重构影响**; `protocol_chars` 仅相差 <1% (IPC 握手帧额外携带 "
+        "worker_pid 字段且 task_id 标签不同), 不影响结论; 多出的延迟完全是 Unix socket + fork + "
+        "POSIX shm 系统调用代价."
     ),
 }
 
@@ -490,6 +571,15 @@ def write_report(results: dict[str, Any], output_dir: str | Path) -> dict[str, A
             json.dumps({"results": subset, "summary": sub_summary}, ensure_ascii=False, indent=2),
             encoding="utf-8",
         )
-        md = render_markdown(subset, title=REPORT_TITLES.get(label), preamble=REPORT_PREAMBLES.get(label))
+        title = REPORT_TITLES.get(label)
+        preamble = REPORT_PREAMBLES.get(label)
+        if label == "llm":
+            # Provenance: name the model the backend actually reported, so the
+            # report can never silently disagree with the harness's --llm-model.
+            model = _llm_model_name(subset)
+            title = f"MAS-LiteBus Benchmark — LLM (Ollama {model})"
+            if preamble:
+                preamble = preamble.replace("Ollama llama3:8b", f"Ollama {model}")
+        md = render_markdown(subset, title=title, preamble=preamble)
         (out / f"benchmark_{label}.md").write_text(md, encoding="utf-8")
     return summary

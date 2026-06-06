@@ -34,6 +34,12 @@ class Metrics:
     llm_cached_tokens: int = 0
     llm_latency_ms_sum: float = 0.0
     llm_parse_failures: int = 0
+    # CodeAct sandbox runtime failures (LLM-produced code that parsed fine but
+    # raised / timed out / OOM'd). Tracked separately from llm_parse_failures,
+    # which counts only JSON-format deviations.
+    sandbox_failures: int = 0
+    # Model tag reported by the backend (provenance for the LLM report header).
+    llm_model: str = ""
 
     def finish(self) -> None:
         self.ended_at = time.perf_counter()
@@ -79,6 +85,9 @@ class Metrics:
             self.llm_completion_tokens += int(response.completion_tokens)
             self.llm_cached_tokens += int(getattr(response, "cached_tokens", 0) or 0)
             self.llm_latency_ms_sum += float(response.latency_ms)
+            model = getattr(response, "model", "") or ""
+            if model:
+                self.llm_model = model
 
     def to_dict(self) -> dict[str, float | int | str]:
         return {
@@ -111,6 +120,8 @@ class Metrics:
             "llm_cached_tokens": self.llm_cached_tokens,
             "llm_avg_latency_ms": self.llm_avg_latency_ms,
             "llm_parse_failures": self.llm_parse_failures,
+            "sandbox_failures": self.sandbox_failures,
+            "llm_model": self.llm_model,
         }
 
     def merge(self, other: "Metrics") -> None:
@@ -132,4 +143,12 @@ class Metrics:
         self.shm_attach_count += other.shm_attach_count
         if other.shm_peak_bytes > self.shm_peak_bytes:
             self.shm_peak_bytes = other.shm_peak_bytes
+        self.llm_call_count += other.llm_call_count
+        self.llm_prompt_tokens += other.llm_prompt_tokens
+        self.llm_completion_tokens += other.llm_completion_tokens
+        self.llm_cached_tokens += other.llm_cached_tokens
+        self.llm_latency_ms_sum += other.llm_latency_ms_sum
+        self.llm_parse_failures += other.llm_parse_failures
+        self.sandbox_failures += other.sandbox_failures
+        self.llm_model = self.llm_model or other.llm_model
 

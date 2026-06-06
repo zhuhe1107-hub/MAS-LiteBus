@@ -176,6 +176,12 @@ class SharedStateStore:
             self._attach_count += 1
             return bytes_to_vector(bytes(shm.buf[: dim * FLOAT32_BYTES]), dim)
         finally:
+            # Reader only: just close (detach). The block is owned and unlinked
+            # by the coordinator. We deliberately do NOT resource_tracker
+            # unregister here: workers are forked and share the coordinator's
+            # tracker, so the attach registration is an idempotent duplicate
+            # that the coordinator's unlink already accounts for — unregistering
+            # from the reader would double-remove and crash the tracker daemon.
             shm.close()
 
     def release_task(self, task_id: str) -> int:

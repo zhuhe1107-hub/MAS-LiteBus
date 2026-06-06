@@ -7,7 +7,25 @@ from pathlib import Path
 from typing import Any
 
 from mas_litebus.runtime.protocol import new_id, now_ts
-from mas_litebus.state.embedding import HashEmbedding, cosine
+from mas_litebus.state.embedding import STOPWORDS, HashEmbedding, cosine, tokenize
+
+
+# Retrieval budget. Sized to the largest gold prior-task set in the evaluation
+# dataset (B5 reuses 5 priors) so Recall@k is not structurally capped below 1.0
+# by the retrieval cut-off; eval/accuracy.py scores each task at k = |gold_i|.
+MEMORY_TOP_K = 5
+
+
+def _content_terms(text: str) -> set[str]:
+    """Discriminative keyword terms: multi-char ASCII tokens, minus stop words.
+
+    Substring matching (``term in haystack``) produced spurious hits, and
+    intersecting raw token sets lets ubiquitous single CJK characters dominate.
+    Restricting keyword scoring to ASCII content tokens (CSV / Python / systemd
+    / openEuler ...) keeps it discriminative; CJK semantics flow through the
+    embedding cosine and the tag overlap instead.
+    """
+    return {t for t in tokenize(text) if t.isascii() and len(t) >= 2 and t not in STOPWORDS}
 
 
 @dataclass
@@ -33,6 +51,18 @@ class MemoryUnit:
             "evidence": self.evidence,
             "reuse_count": self.reuse_count,
         }
+
+
+def hit_to_dict(unit: "MemoryUnit", score: float, reason: str) -> dict[str, Any]:
+    """Canonical retrieved-memory-hit shape, shared by the coordinators (engine /
+    ipc_engine) and the retriever so the schema lives in exactly one place."""
+    return {
+        "memory_id": unit.memory_id,
+        "score": round(score, 4),
+        "reason": reason,
+        "summary": unit.summary,
+        "tags": list(unit.tags),
+    }
 
 
 class SharedMemoryStore:
@@ -140,13 +170,14 @@ class SharedMemoryStore:
         top_k: int = 3,
         min_score: float = 0.12,
     ) -> list[tuple[MemoryUnit, float, str]]:
-        query_terms = set(query.lower().split())
+        query_terms = _content_terms(query)
         tag_set = {tag.lower() for tag in tags or []}
         query_vector = vector if vector is not None else self.embedder.encode(query)
         scored: list[tuple[MemoryUnit, float, str]] = []
         for unit in self.all():
-            haystack = " ".join([unit.task_topic, unit.summary, " ".join(unit.tags)]).lower()
-            keyword_score = sum(1 for term in query_terms if term and term in haystack) * 0.08
+            haystack = " ".join([unit.task_topic, unit.summary, " ".join(unit.tags)])
+            haystack_terms = _content_terms(haystack)
+            keyword_score = len(query_terms & haystack_terms) * 0.08
             tag_score = len(tag_set.intersection({tag.lower() for tag in unit.tags})) * 0.12
             semantic_score = cosine(query_vector, unit.vector)
             score = semantic_score + keyword_score + tag_score

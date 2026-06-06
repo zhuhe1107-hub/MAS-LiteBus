@@ -14,7 +14,6 @@ from typing import Any
 
 
 _FENCE = re.compile(r"```(?:json|JSON)?\s*([\s\S]*?)```", re.MULTILINE)
-_FIRST_OBJ = re.compile(r"\{[\s\S]*\}", re.MULTILINE)
 _CODE_FENCE = re.compile(r"```(?:python|py)?\s*([\s\S]*?)```", re.MULTILINE)
 _CODE_DELIMITER = re.compile(r"^[ \t]*---+(?:\s*CODE\s*---+)?[ \t]*$", re.MULTILINE)
 
@@ -44,14 +43,16 @@ def extract_json(text: str) -> dict[str, Any]:
         except json.JSONDecodeError:
             pass
 
-    # 3) First {...} block in the document.
-    obj_match = _FIRST_OBJ.search(text)
-    if obj_match:
-        candidate = obj_match.group(0)
+    # 3) First *balanced* {...} block (respects nesting and string literals),
+    #    so trailing prose containing a stray brace does not corrupt the match
+    #    the way a greedy `\{[\s\S]*\}` regex would.
+    span = _find_first_balanced_object(text)
+    if span is not None:
+        candidate = text[span[0] : span[1]]
         try:
             return json.loads(candidate)
         except json.JSONDecodeError:
-            # 4) Drop a trailing comma before } or ] (common Qwen tic).
+            # 4) Drop a trailing comma before } or ] (common open-weight tic).
             stripped = re.sub(r",(\s*[}\]])", r"\1", candidate)
             try:
                 return json.loads(stripped)
@@ -88,9 +89,13 @@ def _find_first_balanced_object(text: str) -> tuple[int, int] | None:
                 start = i
             depth += 1
         elif ch == "}":
-            depth -= 1
-            if depth == 0 and start != -1:
-                return start, i + 1
+            # Clamp at zero: a stray closing brace before any object must not
+            # drive depth negative (which would permanently desync the counter
+            # and make us miss the first valid object that follows).
+            if depth > 0:
+                depth -= 1
+                if depth == 0 and start != -1:
+                    return start, i + 1
     return None
 
 

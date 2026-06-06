@@ -48,7 +48,7 @@ def main() -> int:
         default="off",
         help="use real LLM Agents (Ollama running on localhost). 'off' = deterministic templates.",
     )
-    parser.add_argument("--llm-model", default="qwen2:7b", help="Ollama model tag (only with --llm ollama)")
+    parser.add_argument("--llm-model", default="llama3:8b", help="Ollama model tag (only with --llm ollama)")
     parser.add_argument("--llm-host", default="http://127.0.0.1:11434")
     parser.add_argument("--tasks", default=str(ROOT / "tasks" / "continuous_tasks.json"))
     parser.add_argument("--output-dir", default=str(ROOT / "outputs"))

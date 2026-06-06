@@ -11,16 +11,20 @@ from mas_litebus.llm.base import LLMBackend, LLMResponse
 class OllamaBackend(LLMBackend):
     """Talks to a local Ollama server over its /api/chat endpoint.
 
-    Ollama reports `prompt_eval_count` (real prompt tokens after Qwen's BPE)
-    and `eval_count` (completion tokens) per response, so the benchmark can
-    add up token-level communication cost without a separate tokenizer.
+    Ollama reports `prompt_eval_count` (real prompt tokens after the model's
+    BPE) and `eval_count` (completion tokens) per response, so the benchmark
+    can add up token-level communication cost without a separate tokenizer.
+
+    Default model is ``llama3:8b`` — the model the LLM report and docs describe
+    and the one that runs on the dev box's Ollama v0.1.32 (qwen2:7b's tokenizer
+    is unsupported there and produces garbled output).
     """
 
     name = "ollama"
 
     def __init__(
         self,
-        model: str = "qwen2:7b",
+        model: str = "llama3:8b",
         host: str = "http://127.0.0.1:11434",
         timeout: float = 120.0,
     ) -> None:

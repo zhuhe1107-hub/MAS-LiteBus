@@ -7,9 +7,13 @@ from mas_litebus.eval.metrics import Metrics
 from mas_litebus.llm.base import LLMBackend
 from mas_litebus.llm.parse import extract_json
 from mas_litebus.llm.prompts import RETRIEVER_SYSTEM, retriever_user_prompt
-from mas_litebus.memory.store import SharedMemoryStore
+from mas_litebus.memory.store import MEMORY_TOP_K, SharedMemoryStore, _content_terms, hit_to_dict
 from mas_litebus.runtime.protocol import Capability
-from mas_litebus.state.embedding import StateStore
+from mas_litebus.state.embedding import StateStore, cosine
+
+# Weight of the embedding-cosine term in local corpus ranking, relative to the
+# keyword/tag counts. Lets the query embedding drive semantic selection.
+SEMANTIC_WEIGHT = 4.0
 
 
 CORPUS = [
@@ -58,6 +62,14 @@ class RetrieverAgent(BaseAgent):
         self.memory = memory
         self.states = states
         self.llm = llm
+        # Precompute corpus embeddings once so the per-task ranking can score
+        # the query vector against each document without re-encoding the corpus.
+        self._corpus_vectors = [
+            self.states.embedder.encode(
+                " ".join([item["title"], item["text"], " ".join(item["tags"])])
+            )
+            for item in CORPUS
+        ]
 
     def capabilities(self) -> list[Capability]:
         return [
@@ -81,30 +93,38 @@ class RetrieverAgent(BaseAgent):
         use_memory: bool,
         skip_local: bool = False,
         *,
+        query_vector: list[float] | None = None,
+        precomputed_memory_hits: list[dict[str, object]] | None = None,
         llm_mode: str | None = None,
         plan_payload: object = None,
         metrics: Metrics | None = None,
     ) -> dict[str, object]:
-        query_vector = self.states.embedder.encode(" ".join([ctx.topic, ctx.request, *ctx.tags]))
-        memory_hits_raw = []
-        if use_memory:
-            memory_hits_raw = self.memory.search(ctx.request, ctx.tags, query_vector, top_k=3)
+        # query_vector is supplied by the IPC worker after attaching the
+        # coordinator's shared-memory query embedding by name (a genuine
+        # cross-process read), so the retriever does not re-derive it from the
+        # natural-language task text. In-process it is encoded locally.
+        if query_vector is None:
+            query_vector = self.states.embedder.encode(" ".join([ctx.topic, ctx.request, *ctx.tags]))
 
-        memory_hits = [
-            {
-                "memory_id": unit.memory_id,
-                "score": round(score, 4),
-                "reason": reason,
-                "summary": unit.summary,
-                "tags": unit.tags,
-            }
-            for unit, score, reason in memory_hits_raw
-        ]
+        # The coordinator already searched shared memory (once) to drive the
+        # plan and skip_local decision; reuse those hits instead of searching a
+        # second time, which would double-count searches and reuse counters.
+        if precomputed_memory_hits is not None:
+            memory_hits = [dict(hit) for hit in precomputed_memory_hits]
+        elif use_memory:
+            memory_hits = [
+                hit_to_dict(unit, score, reason)
+                for unit, score, reason in self.memory.search(
+                    ctx.request, ctx.tags, query_vector, top_k=MEMORY_TOP_K
+                )
+            ]
+        else:
+            memory_hits = []
 
         evidence = []
         if not skip_local:
             self._simulate_local_index_scan(ctx)
-            evidence = self._rank_corpus(ctx)
+            evidence = self._rank_corpus(ctx, query_vector)
             # Optional LLM rerank/selection. The scoring above runs first so
             # the LLM never sees the full corpus — it picks from a 3-item
             # shortlist, keeping the prompt length predictable.
@@ -129,15 +149,19 @@ class RetrieverAgent(BaseAgent):
             "state": state,
         }
 
-    def _rank_corpus(self, ctx: AgentContext) -> list[dict[str, object]]:
+    def _rank_corpus(
+        self, ctx: AgentContext, query_vector: list[float]
+    ) -> list[dict[str, object]]:
         scored = []
-        task_words = set((ctx.topic + " " + ctx.request + " " + " ".join(ctx.tags)).lower().split())
+        task_terms = _content_terms(" ".join([ctx.topic, ctx.request, " ".join(ctx.tags)]))
         tag_set = {tag.lower() for tag in ctx.tags}
-        for item in CORPUS:
-            haystack = " ".join([item["title"], item["text"], " ".join(item["tags"])]).lower()
-            keyword_score = sum(1 for word in task_words if word and word in haystack)
+        for idx, item in enumerate(CORPUS):
+            item_terms = _content_terms(" ".join([item["title"], item["text"], " ".join(item["tags"])]))
+            keyword_score = len(task_terms & item_terms)
             tag_score = len(tag_set.intersection({tag.lower() for tag in item["tags"]})) * 3
-            score = keyword_score + tag_score
+            # Semantic relevance from the (cross-process) query embedding.
+            semantic_score = cosine(query_vector, self._corpus_vectors[idx]) * SEMANTIC_WEIGHT
+            score = keyword_score + tag_score + semantic_score
             if score > 0:
                 scored.append((score, item))
         scored.sort(key=lambda pair: pair[0], reverse=True)

@@ -10,7 +10,7 @@ from mas_litebus.agents.retriever import RetrieverAgent
 from mas_litebus.agents.summarizer import SummarizerAgent
 from mas_litebus.eval.metrics import Metrics
 from mas_litebus.llm.base import LLMBackend
-from mas_litebus.memory.store import SharedMemoryStore
+from mas_litebus.memory.store import MEMORY_TOP_K, SharedMemoryStore, hit_to_dict
 from mas_litebus.runtime.bus import ProtocolBus
 from mas_litebus.runtime.protocol import ProtocolMessage, TextMessage
 from mas_litebus.runtime.task import Task
@@ -92,11 +92,12 @@ class MultiAgentRuntime:
         self.bus.record_state_bytes(query_state.size_bytes)
 
         self.metrics.memory_search_count += 1
-        memory_hits = self.memory.search(ctx.request, ctx.tags, query_state.vector, top_k=3)
+        memory_hits = self.memory.search(ctx.request, ctx.tags, query_state.vector, top_k=MEMORY_TOP_K)
         if memory_hits:
             self.metrics.memory_hit_count += 1
         memory_refs = [unit.memory_id for unit, _, _ in memory_hits]
         memory_summaries = [unit.summary for unit, _, _ in memory_hits]
+        memory_hit_dicts = [hit_to_dict(unit, score, reason) for unit, score, reason in memory_hits]
 
         plan = self.planner.plan(
             ctx, memory_refs,
@@ -122,6 +123,7 @@ class MultiAgentRuntime:
         skip_local = len(memory_refs) >= 2
         retrieval = self.retriever.retrieve(
             ctx, use_memory=True, skip_local=skip_local,
+            precomputed_memory_hits=memory_hit_dicts,
             llm_mode=self._llm_mode,
             plan_payload={"steps": [step["action"] for step in plan["steps"]], "topic": ctx.topic},
             metrics=self.metrics,
@@ -135,7 +137,7 @@ class MultiAgentRuntime:
                 sender="retriever",
                 receiver="executor",
                 task_id=ctx.task_id,
-                params={"query": ctx.request, "top_k": 3, "skip_local": skip_local},
+                params={"query": ctx.request, "top_k": MEMORY_TOP_K, "skip_local": skip_local},
                 result={
                     "items": [item["title"] for item in retrieval["items"]],
                     "memory_hits": [hit["memory_id"] for hit in retrieval["memory_hits"]],
@@ -337,11 +339,12 @@ class MultiAgentRuntime:
         # contribution of switching to structured protocol.
         query_vector = self.states.embedder.encode(" ".join([ctx.topic, ctx.request, *ctx.tags]))
         self.metrics.memory_search_count += 1
-        memory_hits = self.memory.search(ctx.request, ctx.tags, query_vector, top_k=3)
+        memory_hits = self.memory.search(ctx.request, ctx.tags, query_vector, top_k=MEMORY_TOP_K)
         if memory_hits:
             self.metrics.memory_hit_count += 1
         memory_refs = [unit.memory_id for unit, _, _ in memory_hits]
         memory_summaries = [unit.summary for unit, _, _ in memory_hits]
+        memory_hit_dicts = [hit_to_dict(unit, score, reason) for unit, score, reason in memory_hits]
         skip_local = len(memory_refs) >= 2
 
         plan = (
@@ -357,6 +360,7 @@ class MultiAgentRuntime:
 
         retrieval = self.retriever.retrieve(
             ctx, use_memory=True, skip_local=skip_local,
+            precomputed_memory_hits=memory_hit_dicts,
             llm_mode=self._llm_mode, plan_payload=plan, metrics=self.metrics,
         )
         if not skip_local:
@@ -435,7 +439,7 @@ class MultiAgentRuntime:
                 sender="retriever",
                 receiver="executor",
                 task_id=ctx.task_id,
-                params={"query": ctx.request, "top_k": 3, "skip_local": False},
+                params={"query": ctx.request, "top_k": MEMORY_TOP_K, "skip_local": False},
                 result={
                     "items": [item["title"] for item in retrieval["items"]],
                     "memory_hits": [],

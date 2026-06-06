@@ -109,7 +109,23 @@ def _handle_retrieve(
     ctx = _build_ctx(params, task_id)
     use_memory = bool(params.get("use_memory", True))
     skip_local = bool(params.get("skip_local", False))
-    result = agent.retrieve(ctx, use_memory=use_memory, skip_local=skip_local)
+    # Genuine cross-process read: attach the coordinator's query embedding from
+    # /dev/shm by name and use it as the semantic key, rather than re-encoding
+    # the query from the NL text we received over the socket.
+    query_vector = None
+    attached = 0
+    shm_name = params.get("query_shm_name")
+    if shm_name:
+        query_vector = states._shared.attach(shm_name, int(params["query_dim"]))
+        attached = 1
+    precomputed = params.get("memory_hits")
+    result = agent.retrieve(
+        ctx,
+        use_memory=use_memory,
+        skip_local=skip_local,
+        query_vector=query_vector,
+        precomputed_memory_hits=precomputed,
+    )
     state: WorkerStateHandle = result["state"]
     items = [
         {"title": str(item["title"]), "tags": list(item["tags"])}
@@ -118,6 +134,7 @@ def _handle_retrieve(
     return {
         "items": items,
         "memory_hits": result["memory_hits"],
+        "attached": attached,
         "retr_state": {
             "state_id": state.state_id,
             "shm_name": state.shm_name,

@@ -6,6 +6,7 @@ import platform
 import shutil
 import tempfile
 import time
+from multiprocessing import resource_tracker
 from pathlib import Path
 from typing import Any
 
@@ -14,7 +15,7 @@ from mas_litebus.eval.metrics import Metrics
 from mas_litebus.ipc.shm_store import SharedStateRef, SharedStateStore
 from mas_litebus.ipc.socket_bus import SocketClient, encode_frame
 from mas_litebus.ipc.worker import agent_worker_main
-from mas_litebus.memory.store import SharedMemoryStore
+from mas_litebus.memory.store import MEMORY_TOP_K, SharedMemoryStore, hit_to_dict
 from mas_litebus.runtime.bus import ProtocolBus
 from mas_litebus.runtime.protocol import ProtocolMessage
 from mas_litebus.runtime.task import Task
@@ -57,6 +58,16 @@ class IPCMultiAgentRuntime:
         self.task_results: list[dict[str, Any]] = []
         self._handshake_done = False
         self._closed = False
+        # Start the POSIX shared-memory resource_tracker in THIS process before
+        # forking any worker, so every worker inherits the same tracker. Without
+        # this, a worker's first attach() spawns its own tracker, which then
+        # reports the coordinator-unlinked blocks as "leaked shared_memory" at
+        # worker exit. One shared tracker makes worker attaches idempotent and
+        # lets the coordinator's unlink be the single source of cleanup.
+        try:
+            resource_tracker.ensure_running()
+        except Exception:
+            pass
         try:
             self._spawn_all_workers(str(memory_path))
         except Exception:
@@ -75,15 +86,24 @@ class IPCMultiAgentRuntime:
                 daemon=False,
             )
             proc.start()
-            deadline = time.time() + 5.0
-            while not os.path.exists(ready_path):
-                if time.time() > deadline:
-                    raise RuntimeError(f"{agent_type} worker did not become ready within 5s")
-                if not proc.is_alive():
-                    raise RuntimeError(f"{agent_type} worker exited before ready (code {proc.exitcode})")
-                time.sleep(0.01)
-            client = SocketClient(sock_path)
-            client.connect()
+            try:
+                deadline = time.time() + 5.0
+                while not os.path.exists(ready_path):
+                    if time.time() > deadline:
+                        raise RuntimeError(f"{agent_type} worker did not become ready within 5s")
+                    if not proc.is_alive():
+                        raise RuntimeError(f"{agent_type} worker exited before ready (code {proc.exitcode})")
+                    time.sleep(0.01)
+                client = SocketClient(sock_path)
+                client.connect()
+            except Exception:
+                # This worker started but never joined self.workers, so close()
+                # would not reap it. Terminate it here before propagating so a
+                # mid-spawn failure cannot leave an orphaned subprocess.
+                if proc.is_alive():
+                    proc.terminate()
+                proc.join(timeout=2)
+                raise
             self.workers[agent_type] = {
                 "proc": proc,
                 "client": client,
@@ -225,20 +245,11 @@ class IPCMultiAgentRuntime:
         self.bus.record_state_bytes(query_ref.size_bytes)
 
         self.metrics.memory_search_count += 1
-        memory_hits = self.memory.search(ctx.request, ctx.tags, query_vector, top_k=3)
+        memory_hits = self.memory.search(ctx.request, ctx.tags, query_vector, top_k=MEMORY_TOP_K)
         if memory_hits:
             self.metrics.memory_hit_count += 1
         memory_refs = [unit.memory_id for unit, _, _ in memory_hits]
-        memory_hits_payload = [
-            {
-                "memory_id": unit.memory_id,
-                "score": round(score, 4),
-                "reason": reason,
-                "summary": unit.summary,
-                "tags": list(unit.tags),
-            }
-            for unit, score, reason in memory_hits
-        ]
+        memory_hits_payload = [hit_to_dict(unit, score, reason) for unit, score, reason in memory_hits]
 
         # ---- planner -----------------------------------------------------
         plan_resp = self._ipc_call(
@@ -277,8 +288,13 @@ class IPCMultiAgentRuntime:
                 "topic": ctx.topic,
                 "request": ctx.request,
                 "tags": ctx.tags,
+                # Pass the query embedding by shm name only; the worker attaches
+                # it cross-process instead of re-encoding from the NL text.
                 "query_shm_name": query_ref.shm_name,
                 "query_dim": query_ref.dim,
+                # Coordinator already searched shared memory once; hand the hits
+                # down so the worker does not search (and double-count) again.
+                "memory_hits": memory_hits_payload,
                 "use_memory": True,
                 "skip_local": skip_local,
             },
@@ -286,6 +302,9 @@ class IPCMultiAgentRuntime:
         retr_result = retrieve_resp["result"]
         if not skip_local:
             self.metrics.retrieval_count += 1
+        # The retriever worker attached the query vector from /dev/shm by name —
+        # a real zero-copy cross-process read of the non-text state.
+        self.metrics.shm_attach_count += int(retr_result.get("attached", 0))
         retr_state_id = retr_result["retr_state"]["state_id"]
         retr_shm_name = retr_result["retr_state"]["shm_name"]
         retr_state_bytes = int(retr_result["retr_state"]["size_bytes"])
@@ -296,7 +315,7 @@ class IPCMultiAgentRuntime:
                 sender="retriever",
                 receiver="executor",
                 task_id=ctx.task_id,
-                params={"query": ctx.request, "top_k": 3, "skip_local": skip_local},
+                params={"query": ctx.request, "top_k": MEMORY_TOP_K, "skip_local": skip_local},
                 result={
                     "items": evidence_titles,
                     "memory_hits": [h["memory_id"] for h in retr_result["memory_hits"]],
