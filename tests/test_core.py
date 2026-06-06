@@ -38,6 +38,33 @@ class CoreTests(unittest.TestCase):
         c = embedder.encode("CSV missing values duplicates")
         self.assertGreater(cosine(a, b), cosine(a, c))
 
+    def test_embedding_no_single_bucket_collision(self) -> None:
+        # Multi-bucket count-sketch: two unrelated tokens must NOT collide to a
+        # perfect cosine of 1.0 the way single-bucket signed hashing did.
+        embedder = HashEmbedding(dim=64)
+        self.assertLess(cosine(embedder.encode("alpha"), embedder.encode("zulu")), 0.95)
+
+    def test_embedding_subword_robustness(self) -> None:
+        # Char-trigram features give morphological variants non-zero similarity.
+        embedder = HashEmbedding(dim=128)
+        self.assertGreater(cosine(embedder.encode("run"), embedder.encode("running")), 0.0)
+
+    def test_embedding_cjk_bigram(self) -> None:
+        # Adjacent-CJK bigrams give Chinese phrases shared sub-word signal.
+        embedder = HashEmbedding(dim=128)
+        self.assertGreater(cosine(embedder.encode("部署脚本"), embedder.encode("部署文档")), 0.0)
+
+    def test_tokenize_strips_trailing_punctuation(self) -> None:
+        from mas_litebus.state.embedding import tokenize
+        # "world" and "world." must map to the same token; identifiers preserved.
+        self.assertEqual(tokenize("world."), ["world"])
+        self.assertIn("3.9", tokenize("python 3.9"))
+        self.assertIn("af_unix", tokenize("af_unix socket"))
+        embedder = HashEmbedding(dim=64)
+        self.assertAlmostEqual(
+            cosine(embedder.encode("world"), embedder.encode("world.")), 1.0, places=6
+        )
+
     def test_state_store_creates_non_text_state(self) -> None:
         store = StateStore(HashEmbedding(dim=32))
         state = store.create("hello state", "tester", "T1")

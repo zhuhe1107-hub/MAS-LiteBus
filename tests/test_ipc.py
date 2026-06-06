@@ -115,8 +115,10 @@ class SharedStateStoreTests(unittest.TestCase):
             self.assertEqual(store.peak_bytes, 256)
         finally:
             store.close_all()
-        # Block must be unlinked after release.
-        self.assertFalse(any(n.startswith("mas_state_") for n in os.listdir("/dev/shm")))
+        # This run's specific block must be unlinked after release. (Scanning
+        # all of /dev/shm for the shared prefix would be flaky under parallel
+        # test runs that legitimately hold their own blocks.)
+        self.assertFalse(os.path.exists(f"/dev/shm/{ref.shm_name}"))
 
     def test_external_register_and_release(self) -> None:
         store = SharedStateStore(HashEmbedding(dim=32))
@@ -194,8 +196,16 @@ class IPCRuntimeTests(unittest.TestCase):
         self.assertGreater(metrics["ipc_send_count"], 0)
         self.assertEqual(metrics["ipc_send_count"], metrics["ipc_recv_count"])
         self.assertGreater(metrics["shm_alloc_count"], 0)
-        # All shm should be released by the time runtime.close() returns.
-        leftover = [n for n in os.listdir("/dev/shm") if n.startswith("mas_state_")]
+        # The retriever worker attached the query block cross-process each task
+        # (a genuine zero-copy read), so attach_count is one per task — not 0.
+        self.assertEqual(metrics["shm_attach_count"], 10)
+        self.assertEqual(metrics["memory_search_count"], 10)  # one search per task
+        # Every shm block THIS run created must be unlinked by close(). Check the
+        # run's own names (from each task result) rather than scanning the whole
+        # /dev/shm namespace, which would be flaky under parallel runs.
+        own_names = [n for t in result["tasks"] for n in t.get("shm_names", [])]
+        self.assertTrue(own_names)
+        leftover = [n for n in own_names if os.path.exists(f"/dev/shm/{n}")]
         self.assertEqual(leftover, [])
 
 
