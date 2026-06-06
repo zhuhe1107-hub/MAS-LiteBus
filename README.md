@@ -73,7 +73,7 @@ mas_litebus/
   sandbox/     CodeAct Executor 沙箱 (subprocess + setrlimit + timeout)
   state/       哈希语义向量 + 状态对象
   memory/      SQLite (WAL) 共享记忆存储与检索
-  eval/        指标 / 评测 / 6 列对比报告 / 记忆准确性 (P@3, R@3, F1, MRR)
+  eval/        指标 / 评测 / 6 列对比报告 / 记忆准确性 (P@k, R@k, F1, MRR; k=|gold|)
 tasks/         10 轮连续任务
 scripts/       命令行入口
 docs/          设计文档、部署文档、实验报告、演示脚本

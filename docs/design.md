@@ -102,11 +102,12 @@ MultiAgentRuntime
 }
 ```
 
-生成方式：
+生成方式（签名 count-sketch，纯标准库、确定性、无需模型下载）：
 
-1. 使用正则切分英文词、数字和中文单字。
-2. 使用 BLAKE2b 哈希映射到固定维度桶。
-3. 对向量做 L2 归一化。
+1. 使用正则切分英文词、数字和中文单字，并归一化首尾标点（`world.` → `world`）。
+2. **多哈希分桶**：每个整词用一份 BLAKE2b 摘要切出 k=2 个互不相交的 5 字节片，映射到 k 个独立的桶并带 ±1 符号（count-sketch），相比单桶签名哈希大幅降低无关词碰撞成同一向量的概率。
+3. **子词特征**：对 ASCII 词追加字符三元组（`#run#` → `#ru`/`run`/`un#`），对相邻中文字追加二元组（`部署`/`脚本`），让 `run~running`、`部署脚本~部署文档` 这类近义/形近串获得非零相似度。
+4. **sublinear TF 加权**（`1+log(tf)`）+ 小型停用词降权（IDF 近似），再做 L2 归一化。
 
 后续使用：
 
@@ -191,11 +192,11 @@ embedding 向量 (128 维 float32, 512 字节) 不经过 socket, 而是:
 
 1. 生产方 (coordinator 或 retriever/summarizer worker) 在 `multiprocessing.shared_memory` 创建一个命名块 `mas_state_<uuid16>`, 写入 `array.array('f', vec).tobytes()`.
 2. 协议消息只携带短字符串 `shm_name` (~20 字节) 作为引用.
-3. 消费方按名 `SharedMemory(name=...)` attach, 直接读 float32 字节, 不需要 JSON 反序列化.
+3. **消费方真的按名 attach**: coordinator 把 query embedding 的 `shm_name` 随 retrieve 请求发给 retriever worker, worker 用 `SharedMemory(name=...)` attach 读出 float32 向量, 作为本地语料**语义排序**的查询键, 而**不是**从收到的 NL 文本重新 encode. 每个任务一次跨进程零拷贝读, 计入 `shm_attach_count` (10 轮 = 10 次, 不再是测试专用数字).
 4. Coordinator 维护 `task_id → [shm_names]`, 任务结束时统一 `unlink`.
-5. Worker 创建的 shm 用 `resource_tracker.unregister` 标记"由 coordinator 接管", 避免 worker 退出时误删尚未消费的块.
+5. Coordinator 在 fork worker **之前**调用 `resource_tracker.ensure_running()`, 让所有 worker 继承同一个 resource_tracker; worker 创建的块用 `track=False` 交还所有权, 由 coordinator 统一 `unlink`, 避免 worker 退出时误删或重复清理尚未消费的块.
 
-这就是赛题要求的"非文本中间状态在 Agent 间直接交换": socket 上只跑 ~20 字节的引用, 实际 512 字节向量本体留在 `/dev/shm`, 评审现场可用 `ls /dev/shm` 验证.
+这就是赛题要求的"非文本中间状态在 Agent 间直接交换": socket 上只跑 ~20 字节的引用, 实际 512 字节向量本体留在 `/dev/shm`, 评审现场可用 `ls /dev/shm` 验证, 且 `shm_attach_count` 证明 worker 确实跨进程读取了它而非重算.
 
 ### 8.4 共享记忆并发
 
@@ -203,7 +204,7 @@ embedding 向量 (128 维 float32, 512 字节) 不经过 socket, 而是:
 
 ### 8.5 评测口径
 
-`protocol_ipc` 模式与 `protocol` 模式的 `message_count` / `state_transfer_count` / `state_bytes` / `protocol_chars` 全部对齐, 证明协议层结构化收益没有因 IPC 重构而改变. 多出的指标:
+`protocol_ipc` 模式与 `protocol` 模式的 `message_count` / `state_transfer_count` / `state_bytes` 完全对齐, 证明协议层结构化收益没有因 IPC 重构而改变; `protocol_chars` 仅相差 <1% (IPC 握手帧额外携带 `worker_pid` 字段且 `task_id` 标签不同), 不影响结论. 多出的指标:
 
 - `ipc_send_count`, `ipc_recv_count`, `ipc_bytes_sent` — 包含 4 字节长度头的实际 socket 流量.
 - `ipc_round_trip_us_sum`, `ipc_round_trip_avg_us` — coordinator 视角的请求-响应往返延迟.
@@ -229,7 +230,7 @@ mas_litebus/sandbox/
 
 每个 Agent 构造时接收可选 `llm: LLMBackend | None`:
 
-- `llm=None` (默认): 走原确定性模板, 兼容 11 个单元测试与无网评审环境.
+- `llm=None` (默认): 走原确定性模板, 兼容 47 个单元测试与无网评审环境.
 - `llm=OllamaBackend(...)`: 每轮任务每个 Agent 一次 LLM 调用, 真 BPE token 累加进 `Metrics.llm_prompt_tokens / llm_completion_tokens`.
 
 LLM 解析失败时自动回退到模板, 累加 `metrics.llm_parse_failures`, 流水线不中断.
@@ -241,17 +242,23 @@ LLM 解析失败时自动回退到模板, 累加 `metrics.llm_parse_failures`, �
 - text 模式: Agent N 的 LLM prompt 嵌入**累积 NL 上下文** (planner_text + retriever_text + executor_text + ...).
 - protocol 模式: Agent N 的 LLM prompt 只嵌入**紧凑 JSON 结构** (前一步 result + state_refs + memory_refs).
 
-两种模式下 LLM 输出 schema 相同 (统一 JSON), 差异完全来自输入端. 实测 llama3:8b 10 轮: `protocol (full)` 相对 `text_v2` prompt token 14096 → 6376 = **54.8% 节省**.
+两种模式下 LLM 输出 schema 相同 (统一 JSON), 差异完全来自输入端. 实测 llama3:8b 10 轮: `protocol (full)` 相对 `text_v2` prompt token 16329 → 8620 = **47.2% 节省** (total token 同为 47.2%).
 
 ### 9.4 CodeAct 沙箱
 
-LLM 模式的 Executor 走 CodeAct: LLM 输出 Python 代码, 投到 `sandbox/runner.py`:
+Executor 走 CodeAct: 把 Python 代码投到 `sandbox/runner.py` 的子进程沙箱执行。LLM 模式下代码由 LLM 生成；**离线模板模式下确定性的 CSV 分析代码也走同一个子进程沙箱** (自包含片段), 因此评审无网跑默认模式时也能看到沙箱被真实触发 (`sandbox_ok`)。
+
+隔离手段:
 
 - 独立 `python3` 子进程, 工作目录临时 tmpdir
-- `RLIMIT_CPU=4s` + `RLIMIT_AS=256MB` + `RLIMIT_NOFILE=32`
-- 父进程 `subprocess.timeout=5s` 二次兜底
-- 环境变量裁剪 (移除 `HTTP_PROXY`), 防止生成代码出网或泄露凭据
+- `RLIMIT_CPU` 软 4s / 硬 5s — **软<硬**, 使 `SIGXCPU` 处理器能在硬限 `SIGKILL` 前优雅 `exit(124)` (否则只会拿到 -9)
+- `RLIMIT_AS=512MB` (给解释器启动留余量) + `RLIMIT_NOFILE=64` + `RLIMIT_NPROC` (best-effort 防 fork 炸弹)
+- 父进程 `subprocess.timeout=5s` 墙钟二次兜底
+- Linux 上注入一个 (可绕过的) socket 拒绝桩, 降低意外出网概率
 - 子进程崩溃 / 超时不影响 coordinator
+- `resource` 模块按平台守卫, 缺失或某项 rlimit 不支持时静默跳过, 不崩
+
+**隔离边界 (诚实声明)**: 这是**资源与崩溃隔离**, 不是安全沙箱 — 没有 seccomp / namespace / chroot / 独立 UID, 因此**不阻止读取宿主文件系统** (片段仍可 `open('/etc/passwd')`), socket 拒绝桩也可被绕过。运行真正不可信的对抗代码需在此基础上加上述内核级隔离。沙箱运行期失败 (语法错误 / 超时 / OOM) 计入独立的 `metrics.sandbox_failures` (与"LLM 输出格式失败" `llm_parse_failures` 区分), 并自动回退到模板逻辑, 流水线不中断。
 
 回应赛题"鼓励"列表的 "**CodeAct 模式 + 轻量沙箱**" 项.
 

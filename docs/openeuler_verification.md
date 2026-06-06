@@ -2,6 +2,8 @@
 
 赛题硬性要求"代码需在 openEuler 24.03-LTS-SP3 操作系统版本上能够正常编译、运行和测试". 本文档说明项目在 openEuler 上的部署 + 运行 checklist, 并解释为什么开发期在 Ubuntu 上跑出的数据可以等价迁移到 openEuler.
 
+> 一份**实测捕获的验证日志**见 [`verification_log.md`](verification_log.md)（诚实标注捕获平台为 Ubuntu 18.04 开发机；在 openEuler 上原样重跑同样命令即得 openEuler 标注的等价日志）。
+
 ## 1. POSIX 等价性 (为什么 Ubuntu 测试数据可信)
 
 项目所有运行时依赖都是 **POSIX 标准接口**, 在 openEuler 和 Ubuntu 上行为一致:
@@ -11,9 +13,11 @@
 | Unix domain socket | `socket.AF_UNIX` / `SOCK_STREAM` | ✓ glibc 2.38 | ✓ glibc 2.27+ |
 | 子进程 fork | `os.fork()` via `multiprocessing.get_context("fork")` | ✓ | ✓ |
 | POSIX 命名共享内存 | `shm_open(3)` via `multiprocessing.shared_memory` | ✓ /dev/shm tmpfs | ✓ /dev/shm tmpfs |
-| 资源限制 | `resource.setrlimit()` / `RLIMIT_CPU` / `RLIMIT_AS` | ✓ | ✓ |
+| 沙箱资源限制 | `resource.setrlimit()` / `RLIMIT_CPU` / `RLIMIT_AS` / `RLIMIT_NOFILE` / `RLIMIT_NPROC` | ✓ | ✓ |
+| 跨进程 attach | `multiprocessing.shared_memory.SharedMemory(name=...)` (零拷贝读) | ✓ | ✓ |
 | SQLite WAL 并发 | `PRAGMA journal_mode=WAL` | ✓ sqlite >= 3.7 | ✓ |
-| 信号 | `signal.SIGXCPU` / `SIGTERM` | ✓ | ✓ |
+| 信号 | `signal.SIGXCPU` (CPU 软限优雅退出) / `SIGTERM` | ✓ | ✓ |
+| 共享 resource_tracker | `multiprocessing.resource_tracker.ensure_running()` (fork 前启动) | ✓ | ✓ |
 
 没有用到任何 Linux 发行版特定接口 (没有 eBPF, 没有 cgroups v2 API, 没有 io_uring). openEuler 和 Ubuntu 在这些 POSIX 接口上行为完全一致, 性能差异 < 5%.
 
@@ -33,7 +37,7 @@ python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt    # 空依赖文件, 兼容未来扩展
 
-# 4. 运行单元测试 (11 个测试, 包括 6 个 IPC 测试)
+# 4. 运行单元测试 (47 个测试, 包括 6 个 IPC 测试)
 python3 -m unittest discover -s tests -v
 
 # 5. 跑完整 benchmark (~30 秒)
@@ -99,7 +103,7 @@ docker run --rm -it --entrypoint /bin/bash mas-litebus:openeuler
 构建期内嵌的 smoke 检查会校验:
 
 - POSIX 依赖项 `import` 全部成功
-- 11 个单元测试通过
+- 47 个单元测试通过
 - `--mode all --rounds 3` 跑通, 生成 `benchmark_offline.md` 和 `benchmark_ipc.md`
 
 如果有任一步失败, `docker build` 会非零退出, 评审能立刻定位.
@@ -113,7 +117,7 @@ docker run --rm -it --entrypoint /bin/bash mas-litebus:openeuler
 cat /etc/os-release | grep -E '^(NAME|VERSION_ID)='
 python3 --version
 
-# 2. 单元测试 (11 个, ~1 秒)
+# 2. 单元测试 (47 个, ~4 秒)
 python3 -m unittest discover -s tests
 
 # 3. 全模式 benchmark (~30 秒)
@@ -125,11 +129,30 @@ cat outputs/benchmark_ipc.md
 test -f outputs/benchmark_llm.md && cat outputs/benchmark_llm.md   # 如果跑过 LLM mode
 
 # 5. IPC 机制可视化 (跑的时候在另一个终端)
-python3 scripts/run_benchmark.py --mode protocol_ipc --rounds 100 &
-ps -ef | grep agent_worker_main      # 应看到 4 个独立进程
-ls /dev/shm | grep mas_state_        # 应看到 0-3 个临时块
+# 注意: worker 是 fork() 出来的, cmdline 继承父进程, 所以用 pgrep run_benchmark
+# 而不是 grep agent_worker_main (后者抓不到 fork 子进程).
+python3 scripts/run_benchmark.py --mode protocol_ipc --rounds 10 &
+pgrep -fa run_benchmark              # coordinator + 4 个 fork worker = 5 行
+ls /dev/shm | grep mas_state_        # 应看到 1-3 个临时块
 wait
 ls /dev/shm | grep mas_state_        # 应为空, 验证清理
+# 注: 模板 IPC 10 个任务约 1.5 秒跑完, live 窗口短; 最稳的客观证据是下面第 6 步报告里的
+# shm_attach_count / ipc_send_count 等确定性指标, live 进程/shm 仅作辅助可视化.
+
+# 6. 跨进程 attach 是真的 (不是从 NL 文本重算向量)
+python3 scripts/run_benchmark.py --mode protocol_ipc --rounds 10 \
+  && python3 -c "import json; m=json.load(open('outputs/benchmark_summary_ipc.json'))['results']['protocol_ipc']['metrics']; \
+print('shm_attach_count =', m['shm_attach_count'], '(每任务一次跨进程零拷贝读)'); \
+print('memory_search_count =', m['memory_search_count'], '(coordinator 唯一搜索者, 每任务一次)')"
+
+# 7. CodeAct 沙箱可现场触发 (含拦截演示)
+python3 -c "from mas_litebus.sandbox.runner import run_python as r; \
+print('正常:', r('print(6*7)').stdout.strip()); \
+print('网络拦截:', not r('import socket; socket.socket()').ok); \
+print('CPU超限退出码:', r('while 1: pass', timeout_sec=20, cpu_seconds=1).exit_code)"  # 124, 非 -9
+
+# 8. 记忆复用准确性是 ground-truth (不是命中率)
+grep -A2 "记忆复用准确性" outputs/benchmark_offline.md   # P@k/R@k/F1@k/MRR vs gold_prior_task_ids
 ```
 
 ## 6. 已知差异

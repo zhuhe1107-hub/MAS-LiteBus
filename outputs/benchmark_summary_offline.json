@@ -3,66 +3,103 @@
     "text": {
       "mode": "text",
       "metrics": {
-        "state_bytes": 0,
-        "llm_avg_latency_ms": 0.0,
-        "ipc_round_trip_avg_us": 0.0,
-        "llm_call_count": 0,
-        "mode": "text",
-        "execution_count": 10,
-        "protocol_chars": 0,
-        "ipc_send_count": 0,
-        "memory_hit_rate": 0.0,
-        "shm_peak_bytes": 0,
-        "llm_completion_tokens": 0,
         "memory_search_count": 0,
-        "estimated_tokens": 28414,
-        "ipc_round_trip_us_sum": 0,
-        "state_transfer_count": 0,
-        "ipc_bytes_sent": 0,
-        "shm_attach_count": 0,
-        "ipc_recv_count": 0,
-        "text_chars": 51145,
-        "llm_total_tokens": 0,
-        "llm_parse_failures": 0,
-        "retrieval_count": 10,
-        "latency_seconds": 0.314879,
-        "memory_hit_count": 0,
-        "llm_cached_tokens": 0,
-        "llm_prompt_tokens": 0,
-        "message_count": 40,
+        "tasks_completed": 10,
         "shm_alloc_count": 0,
-        "tasks_completed": 10
+        "retrieval_count": 10,
+        "ipc_recv_count": 0,
+        "message_count": 40,
+        "state_transfer_count": 0,
+        "execution_count": 10,
+        "sandbox_failures": 0,
+        "memory_hit_count": 0,
+        "state_bytes": 0,
+        "latency_seconds": 0.581766,
+        "shm_peak_bytes": 0,
+        "memory_hit_rate": 0.0,
+        "shm_attach_count": 0,
+        "ipc_round_trip_us_sum": 0,
+        "ipc_send_count": 0,
+        "llm_call_count": 0,
+        "ipc_bytes_sent": 0,
+        "llm_parse_failures": 0,
+        "llm_model": "",
+        "text_chars": 53825,
+        "estimated_tokens": 29903,
+        "protocol_chars": 0,
+        "llm_total_tokens": 0,
+        "llm_avg_latency_ms": 0.0,
+        "llm_cached_tokens": 0,
+        "mode": "text",
+        "llm_prompt_tokens": 0,
+        "llm_completion_tokens": 0,
+        "ipc_round_trip_avg_us": 0.0
       },
       "metrics_std": {
-        "state_bytes": 0.0,
-        "llm_avg_latency_ms": 0.0,
-        "ipc_round_trip_avg_us": 0.0,
-        "llm_call_count": 0.0,
-        "mode": 0,
-        "execution_count": 0.0,
-        "protocol_chars": 0.0,
-        "ipc_send_count": 0.0,
-        "memory_hit_rate": 0.0,
-        "shm_peak_bytes": 0.0,
-        "llm_completion_tokens": 0.0,
         "memory_search_count": 0.0,
-        "estimated_tokens": 0.0,
-        "ipc_round_trip_us_sum": 0.0,
-        "state_transfer_count": 0.0,
-        "ipc_bytes_sent": 0.0,
-        "shm_attach_count": 0.0,
-        "ipc_recv_count": 0.0,
-        "text_chars": 0.0,
-        "llm_total_tokens": 0.0,
-        "llm_parse_failures": 0.0,
-        "retrieval_count": 0.0,
-        "latency_seconds": 0.023912,
-        "memory_hit_count": 0.0,
-        "llm_cached_tokens": 0.0,
-        "llm_prompt_tokens": 0.0,
-        "message_count": 0.0,
+        "tasks_completed": 0.0,
         "shm_alloc_count": 0.0,
-        "tasks_completed": 0.0
+        "retrieval_count": 0.0,
+        "ipc_recv_count": 0.0,
+        "message_count": 0.0,
+        "state_transfer_count": 0.0,
+        "execution_count": 0.0,
+        "sandbox_failures": 0.0,
+        "memory_hit_count": 0.0,
+        "state_bytes": 0.0,
+        "latency_seconds": 0.015905,
+        "shm_peak_bytes": 0.0,
+        "memory_hit_rate": 0.0,
+        "shm_attach_count": 0.0,
+        "ipc_round_trip_us_sum": 0.0,
+        "ipc_send_count": 0.0,
+        "llm_call_count": 0.0,
+        "ipc_bytes_sent": 0.0,
+        "llm_parse_failures": 0.0,
+        "llm_model": 0,
+        "text_chars": 0.0,
+        "estimated_tokens": 0.0,
+        "protocol_chars": 0.0,
+        "llm_total_tokens": 0.0,
+        "llm_avg_latency_ms": 0.0,
+        "llm_cached_tokens": 0.0,
+        "mode": 0,
+        "llm_prompt_tokens": 0.0,
+        "llm_completion_tokens": 0.0,
+        "ipc_round_trip_avg_us": 0.0
+      },
+      "metrics_ci95": {
+        "memory_search_count": 0.0,
+        "tasks_completed": 0.0,
+        "shm_alloc_count": 0.0,
+        "retrieval_count": 0.0,
+        "ipc_recv_count": 0.0,
+        "message_count": 0.0,
+        "state_transfer_count": 0.0,
+        "execution_count": 0.0,
+        "sandbox_failures": 0.0,
+        "memory_hit_count": 0.0,
+        "state_bytes": 0.0,
+        "latency_seconds": 0.039514,
+        "shm_peak_bytes": 0.0,
+        "memory_hit_rate": 0.0,
+        "shm_attach_count": 0.0,
+        "ipc_round_trip_us_sum": 0.0,
+        "ipc_send_count": 0.0,
+        "llm_call_count": 0.0,
+        "ipc_bytes_sent": 0.0,
+        "llm_parse_failures": 0.0,
+        "llm_model": 0,
+        "text_chars": 0.0,
+        "estimated_tokens": 0.0,
+        "protocol_chars": 0.0,
+        "llm_total_tokens": 0.0,
+        "llm_avg_latency_ms": 0.0,
+        "llm_cached_tokens": 0.0,
+        "mode": 0,
+        "llm_prompt_tokens": 0.0,
+        "llm_completion_tokens": 0.0,
+        "ipc_round_trip_avg_us": 0.0
       },
       "runs": 3,
       "tasks": [
@@ -71,7 +108,7 @@
           "topic": "openEuler 24.03 Python Web 服务部署调研",
           "mode": "text",
           "memory_refs": [],
-          "new_memory_id": "mem-42cd0fba01",
+          "new_memory_id": "mem-e798f01137",
           "state_refs": [],
           "summary": "openEuler 24.03 Python Web 服务部署调研: 完成任务拆解、证据检索和执行验证。关键证据包括 openEuler Python service deployment, Python dependency troubleshooting, systemd service checklist。执行产物类型为 deployment_script。 未命中可复用记忆，本轮产出将沉淀为新经验。",
           "skipped_local_retrieval": false
@@ -81,9 +118,9 @@
           "topic": "生成 Python Web 服务部署脚本",
           "mode": "text",
           "memory_refs": [],
-          "new_memory_id": "mem-5d9dc0da82",
+          "new_memory_id": "mem-e067a768c7",
           "state_refs": [],
-          "summary": "生成 Python Web 服务部署脚本: 完成任务拆解、证据检索和执行验证。关键证据包括 openEuler Python service deployment, systemd service checklist, Python dependency troubleshooting。执行产物类型为 deployment_script。 未命中可复用记忆，本轮产出将沉淀为新经验。",
+          "summary": "生成 Python Web 服务部署脚本: 完成任务拆解、证据检索和执行验证。关键证据包括 openEuler Python service deployment, Python dependency troubleshooting, systemd service checklist。执行产物类型为 deployment_script。 未命中可复用记忆，本轮产出将沉淀为新经验。",
           "skipped_local_retrieval": false
         },
         {
@@ -91,7 +128,7 @@
           "topic": "检查部署依赖和环境问题",
           "mode": "text",
           "memory_refs": [],
-          "new_memory_id": "mem-dcdfc2b4ac",
+          "new_memory_id": "mem-b837165460",
           "state_refs": [],
           "summary": "检查部署依赖和环境问题: 完成任务拆解、证据检索和执行验证。关键证据包括 Python dependency troubleshooting, openEuler Python service deployment, systemd service checklist。执行产物类型为 deployment_script。 未命中可复用记忆，本轮产出将沉淀为新经验。",
           "skipped_local_retrieval": false
@@ -101,9 +138,9 @@
           "topic": "生成 systemd 服务配置",
           "mode": "text",
           "memory_refs": [],
-          "new_memory_id": "mem-6c6559ac66",
+          "new_memory_id": "mem-5a93ff8d7f",
           "state_refs": [],
-          "summary": "生成 systemd 服务配置: 完成任务拆解、证据检索和执行验证。关键证据包括 openEuler Python service deployment, systemd service checklist, Python dependency troubleshooting。执行产物类型为 systemd_unit。 未命中可复用记忆，本轮产出将沉淀为新经验。",
+          "summary": "生成 systemd 服务配置: 完成任务拆解、证据检索和执行验证。关键证据包括 systemd service checklist, openEuler Python service deployment, Python dependency troubleshooting。执行产物类型为 systemd_unit。 未命中可复用记忆，本轮产出将沉淀为新经验。",
           "skipped_local_retrieval": false
         },
         {
@@ -111,7 +148,7 @@
           "topic": "生成完整部署文档",
           "mode": "text",
           "memory_refs": [],
-          "new_memory_id": "mem-346a2c872d",
+          "new_memory_id": "mem-9f0acf0968",
           "state_refs": [],
           "summary": "生成完整部署文档: 完成任务拆解、证据检索和执行验证。关键证据包括 openEuler Python service deployment, systemd service checklist, Python dependency troubleshooting。执行产物类型为 systemd_unit。 未命中可复用记忆，本轮产出将沉淀为新经验。",
           "skipped_local_retrieval": false
@@ -121,9 +158,9 @@
           "topic": "CSV 数据字段和质量分析",
           "mode": "text",
           "memory_refs": [],
-          "new_memory_id": "mem-2dbaf3e412",
+          "new_memory_id": "mem-a7c801ebe8",
           "state_refs": [],
-          "summary": "CSV 数据字段和质量分析: 完成任务拆解、证据检索和执行验证。关键证据包括 CSV quality analysis, Data cleaning strategy。执行产物类型为 csv_analysis。 未命中可复用记忆，本轮产出将沉淀为新经验。",
+          "summary": "CSV 数据字段和质量分析: 完成任务拆解、证据检索和执行验证。关键证据包括 CSV quality analysis, Data cleaning strategy, Report generation pattern。执行产物类型为 csv_analysis。 未命中可复用记忆，本轮产出将沉淀为新经验。",
           "skipped_local_retrieval": false
         },
         {
@@ -131,9 +168,9 @@
           "topic": "生成 CSV 数据清洗代码",
           "mode": "text",
           "memory_refs": [],
-          "new_memory_id": "mem-caf5ac2d6f",
+          "new_memory_id": "mem-3ee984687c",
           "state_refs": [],
-          "summary": "生成 CSV 数据清洗代码: 完成任务拆解、证据检索和执行验证。关键证据包括 Data cleaning strategy, CSV quality analysis, openEuler Python service deployment。执行产物类型为 csv_analysis。 未命中可复用记忆，本轮产出将沉淀为新经验。",
+          "summary": "生成 CSV 数据清洗代码: 完成任务拆解、证据检索和执行验证。关键证据包括 Data cleaning strategy, CSV quality analysis, Python dependency troubleshooting。执行产物类型为 csv_analysis。 未命中可复用记忆，本轮产出将沉淀为新经验。",
           "skipped_local_retrieval": false
         },
         {
@@ -141,9 +178,9 @@
           "topic": "执行统计分析并输出摘要",
           "mode": "text",
           "memory_refs": [],
-          "new_memory_id": "mem-6925ebc6df",
+          "new_memory_id": "mem-a6f67aef0a",
           "state_refs": [],
-          "summary": "执行统计分析并输出摘要: 完成任务拆解、证据检索和执行验证。关键证据包括 CSV quality analysis, Data cleaning strategy, openEuler Python service deployment。执行产物类型为 csv_analysis。 未命中可复用记忆，本轮产出将沉淀为新经验。",
+          "summary": "执行统计分析并输出摘要: 完成任务拆解、证据检索和执行验证。关键证据包括 CSV quality analysis, Data cleaning strategy, Report generation pattern。执行产物类型为 csv_analysis。 未命中可复用记忆，本轮产出将沉淀为新经验。",
           "skipped_local_retrieval": false
         },
         {
@@ -151,7 +188,7 @@
           "topic": "生成图表和报告结构",
           "mode": "text",
           "memory_refs": [],
-          "new_memory_id": "mem-05d59c7c0a",
+          "new_memory_id": "mem-ef0002f486",
           "state_refs": [],
           "summary": "生成图表和报告结构: 完成任务拆解、证据检索和执行验证。关键证据包括 Report generation pattern, CSV quality analysis, Data cleaning strategy。执行产物类型为 csv_analysis。 未命中可复用记忆，本轮产出将沉淀为新经验。",
           "skipped_local_retrieval": false
@@ -161,9 +198,9 @@
           "topic": "生成自动化数据分析模板",
           "mode": "text",
           "memory_refs": [],
-          "new_memory_id": "mem-e20ff6d08b",
+          "new_memory_id": "mem-8ff57f0b7d",
           "state_refs": [],
-          "summary": "生成自动化数据分析模板: 完成任务拆解、证据检索和执行验证。关键证据包括 Data cleaning strategy, Report generation pattern, openEuler Python service deployment。执行产物类型为 csv_analysis。 未命中可复用记忆，本轮产出将沉淀为新经验。",
+          "summary": "生成自动化数据分析模板: 完成任务拆解、证据检索和执行验证。关键证据包括 Report generation pattern, Data cleaning strategy, CSV quality analysis。执行产物类型为 csv_analysis。 未命中可复用记忆，本轮产出将沉淀为新经验。",
           "skipped_local_retrieval": false
         }
       ],
@@ -171,133 +208,133 @@
         {
           "mode": "text",
           "payload": {
-            "msg_id": "txt-85f9d8c5b6",
+            "msg_id": "txt-7d2ecfd506",
             "from": "planner",
             "to": "retriever",
             "task_id": "A1",
             "content": "任务 A1 的主题是“openEuler 24.03 Python Web 服务部署调研”。我将先理解用户请求：调研 openEuler 24.03 LTS SP3 上部署 Python Web 服务的基础流程、依赖和验证步骤。。接下来我会安排检索智能体收集相关背景资料、历史经验和证据；然后安排执行智能体根据任务类型运行必要的分析或代码；最后安排总结智能体整合检索证据、执行结果、风险提示和可复用经验，形成可交付结果。为了保持上下文完整，我会在文本模式中完整描述这些步骤、输入、预期输出和依赖关系。",
-            "timestamp": "2026-05-27T09:49:16"
+            "timestamp": "2026-06-06T03:05:26"
           }
         },
         {
           "mode": "text",
           "payload": {
-            "msg_id": "txt-f4627adf8c",
+            "msg_id": "txt-9cb1d9a8c6",
             "from": "retriever",
             "to": "executor",
             "task_id": "A1",
             "content": "任务 A1 的主题是“openEuler 24.03 Python Web 服务部署调研”。我将先理解用户请求：调研 openEuler 24.03 LTS SP3 上部署 Python Web 服务的基础流程、依赖和验证步骤。。接下来我会安排检索智能体收集相关背景资料、历史经验和证据；然后安排执行智能体根据任务类型运行必要的分析或代码；最后安排总结智能体整合检索证据、执行结果、风险提示和可复用经验，形成可交付结果。为了保持上下文完整，我会在文本模式中完整描述这些步骤、输入、预期输出和依赖关系。\n针对任务 A1“openEuler 24.03 Python Web 服务部署调研”，检索智能体完成了资料检索。证据 1：openEuler Python service deployment。内容：openEuler 24.03 上部署 Python Web 服务时，推荐使用 dnf 安装 python3、python3-pip 和 sqlite，创建 venv 固定依赖版本，并通过 systemd 管理长期运行服务。。标签：openEuler, Python, deployment, systemd。\n证据 2：Python dependency troubleshooting。内容：Python 部署排障应检查解释器版本、虚拟环境路径、pip 源、依赖锁定文件、端口占用和日志输出，优先保证可重复安装。。标签：Python, venv, dependency。\n证据 3：systemd service checklist。内容：systemd 单元通常包含 WorkingDirectory、ExecStart、Restart、Environment 和 User 字段，部署后使用 systemctl daemon-reload、enable、start、status 验证。。标签：systemd, deployment, testing。本轮没有可复用历史记忆，因此需要完整检索和重新整理证据。为了确保下游智能体不丢失语义，文本模式还会重复转述任务目标、约束条件、检索关键词 调研 openEuler 24.03 LTS SP3 上部署 Python Web 服务的基础流程、依赖和验证步骤。、标签集合 ['openEuler', 'Python', 'deployment', 'venv']、证据选择理由、后续执行建议和风险提示。这些自然语言说明在多轮协作中会反复出现，是文本基线通信开销较高的主要来源。这些内容将在文本模式中作为完整上下文传递给执行和总结智能体。",
-            "timestamp": "2026-05-27T09:49:16"
+            "timestamp": "2026-06-06T03:05:26"
           }
         },
         {
           "mode": "text",
           "payload": {
-            "msg_id": "txt-9ebfd8216a",
+            "msg_id": "txt-63820b83ee",
             "from": "executor",
             "to": "summarizer",
             "task_id": "A1",
             "content": "任务 A1 的主题是“openEuler 24.03 Python Web 服务部署调研”。我将先理解用户请求：调研 openEuler 24.03 LTS SP3 上部署 Python Web 服务的基础流程、依赖和验证步骤。。接下来我会安排检索智能体收集相关背景资料、历史经验和证据；然后安排执行智能体根据任务类型运行必要的分析或代码；最后安排总结智能体整合检索证据、执行结果、风险提示和可复用经验，形成可交付结果。为了保持上下文完整，我会在文本模式中完整描述这些步骤、输入、预期输出和依赖关系。\n针对任务 A1“openEuler 24.03 Python Web 服务部署调研”，检索智能体完成了资料检索。证据 1：openEuler Python service deployment。内容：openEuler 24.03 上部署 Python Web 服务时，推荐使用 dnf 安装 python3、python3-pip 和 sqlite，创建 venv 固定依赖版本，并通过 systemd 管理长期运行服务。。标签：openEuler, Python, deployment, systemd。\n证据 2：Python dependency troubleshooting。内容：Python 部署排障应检查解释器版本、虚拟环境路径、pip 源、依赖锁定文件、端口占用和日志输出，优先保证可重复安装。。标签：Python, venv, dependency。\n证据 3：systemd service checklist。内容：systemd 单元通常包含 WorkingDirectory、ExecStart、Restart、Environment 和 User 字段，部署后使用 systemctl daemon-reload、enable、start、status 验证。。标签：systemd, deployment, testing。本轮没有可复用历史记忆，因此需要完整检索和重新整理证据。为了确保下游智能体不丢失语义，文本模式还会重复转述任务目标、约束条件、检索关键词 调研 openEuler 24.03 LTS SP3 上部署 Python Web 服务的基础流程、依赖和验证步骤。、标签集合 ['openEuler', 'Python', 'deployment', 'venv']、证据选择理由、后续执行建议和风险提示。这些自然语言说明在多轮协作中会反复出现，是文本基线通信开销较高的主要来源。这些内容将在文本模式中作为完整上下文传递给执行和总结智能体。\n执行智能体处理任务 A1。执行状态：ok。执行输出：generated deployment_script with 5 fields。生成的结构化产物为：{'kind': 'deployment_script', 'commands': ['sudo dnf install -y python3 python3-pip sqlite', 'python3 -m venv .venv', 'source .venv/bin/activate', 'pip install -r requirements.txt', 'python app.py'], 'checks': ['python3 --version', 'pip --version', 'ss -lntp'], 'used_memory_refs': [], 'evidence_titles': ['openEuler Python service deployment', 'Python dependency troubleshooting', 'systemd service checklist']}。在文本模式中，这些命令、检查项、执行输出、证据标题和记忆引用都会完整展开，以便下游总结智能体无需读取外部状态即可理解整个执行过程。",
-            "timestamp": "2026-05-27T09:49:16"
+            "timestamp": "2026-06-06T03:05:26"
           }
         },
         {
           "mode": "text",
           "payload": {
-            "msg_id": "txt-8d71e6c8c8",
+            "msg_id": "txt-c147ae7112",
             "from": "summarizer",
             "to": "runtime",
             "task_id": "A1",
-            "content": "任务 A1 的主题是“openEuler 24.03 Python Web 服务部署调研”。我将先理解用户请求：调研 openEuler 24.03 LTS SP3 上部署 Python Web 服务的基础流程、依赖和验证步骤。。接下来我会安排检索智能体收集相关背景资料、历史经验和证据；然后安排执行智能体根据任务类型运行必要的分析或代码；最后安排总结智能体整合检索证据、执行结果、风险提示和可复用经验，形成可交付结果。为了保持上下文完整，我会在文本模式中完整描述这些步骤、输入、预期输出和依赖关系。\n针对任务 A1“openEuler 24.03 Python Web 服务部署调研”，检索智能体完成了资料检索。证据 1：openEuler Python service deployment。内容：openEuler 24.03 上部署 Python Web 服务时，推荐使用 dnf 安装 python3、python3-pip 和 sqlite，创建 venv 固定依赖版本，并通过 systemd 管理长期运行服务。。标签：openEuler, Python, deployment, systemd。\n证据 2：Python dependency troubleshooting。内容：Python 部署排障应检查解释器版本、虚拟环境路径、pip 源、依赖锁定文件、端口占用和日志输出，优先保证可重复安装。。标签：Python, venv, dependency。\n证据 3：systemd service checklist。内容：systemd 单元通常包含 WorkingDirectory、ExecStart、Restart、Environment 和 User 字段，部署后使用 systemctl daemon-reload、enable、start、status 验证。。标签：systemd, deployment, testing。本轮没有可复用历史记忆，因此需要完整检索和重新整理证据。为了确保下游智能体不丢失语义，文本模式还会重复转述任务目标、约束条件、检索关键词 调研 openEuler 24.03 LTS SP3 上部署 Python Web 服务的基础流程、依赖和验证步骤。、标签集合 ['openEuler', 'Python', 'deployment', 'venv']、证据选择理由、后续执行建议和风险提示。这些自然语言说明在多轮协作中会反复出现，是文本基线通信开销较高的主要来源。这些内容将在文本模式中作为完整上下文传递给执行和总结智能体。\n执行智能体处理任务 A1。执行状态：ok。执行输出：generated deployment_script with 5 fields。生成的结构化产物为：{'kind': 'deployment_script', 'commands': ['sudo dnf install -y python3 python3-pip sqlite', 'python3 -m venv .venv', 'source .venv/bin/activate', 'pip install -r requirements.txt', 'python app.py'], 'checks': ['python3 --version', 'pip --version', 'ss -lntp'], 'used_memory_refs': [], 'evidence_titles': ['openEuler Python service deployment', 'Python dependency troubleshooting', 'systemd service checklist']}。在文本模式中，这些命令、检查项、执行输出、证据标题和记忆引用都会完整展开，以便下游总结智能体无需读取外部状态即可理解整个执行过程。\n总结智能体完成任务 A1 的最终汇总。结论：openEuler 24.03 Python Web 服务部署调研: 完成任务拆解、证据检索和执行验证。关键证据包括 openEuler Python service deployment, Python dependency troubleshooting, systemd service checklist。执行产物类型为 deployment_script。 未命中可复用记忆，本轮产出将沉淀为新经验。。沉淀的可复用策略是：部署类任务优先固定 Python 环境、依赖安装命令和运行检查项。。新写入的共享记忆编号为 mem-42cd0fba01。这条记忆包含来源智能体、创建时间、任务主题、摘要描述、标签、证据链和向量状态，后续关联任务可通过关键词、标签或语义相似度直接复用。",
-            "timestamp": "2026-05-27T09:49:16"
+            "content": "任务 A1 的主题是“openEuler 24.03 Python Web 服务部署调研”。我将先理解用户请求：调研 openEuler 24.03 LTS SP3 上部署 Python Web 服务的基础流程、依赖和验证步骤。。接下来我会安排检索智能体收集相关背景资料、历史经验和证据；然后安排执行智能体根据任务类型运行必要的分析或代码；最后安排总结智能体整合检索证据、执行结果、风险提示和可复用经验，形成可交付结果。为了保持上下文完整，我会在文本模式中完整描述这些步骤、输入、预期输出和依赖关系。\n针对任务 A1“openEuler 24.03 Python Web 服务部署调研”，检索智能体完成了资料检索。证据 1：openEuler Python service deployment。内容：openEuler 24.03 上部署 Python Web 服务时，推荐使用 dnf 安装 python3、python3-pip 和 sqlite，创建 venv 固定依赖版本，并通过 systemd 管理长期运行服务。。标签：openEuler, Python, deployment, systemd。\n证据 2：Python dependency troubleshooting。内容：Python 部署排障应检查解释器版本、虚拟环境路径、pip 源、依赖锁定文件、端口占用和日志输出，优先保证可重复安装。。标签：Python, venv, dependency。\n证据 3：systemd service checklist。内容：systemd 单元通常包含 WorkingDirectory、ExecStart、Restart、Environment 和 User 字段，部署后使用 systemctl daemon-reload、enable、start、status 验证。。标签：systemd, deployment, testing。本轮没有可复用历史记忆，因此需要完整检索和重新整理证据。为了确保下游智能体不丢失语义，文本模式还会重复转述任务目标、约束条件、检索关键词 调研 openEuler 24.03 LTS SP3 上部署 Python Web 服务的基础流程、依赖和验证步骤。、标签集合 ['openEuler', 'Python', 'deployment', 'venv']、证据选择理由、后续执行建议和风险提示。这些自然语言说明在多轮协作中会反复出现，是文本基线通信开销较高的主要来源。这些内容将在文本模式中作为完整上下文传递给执行和总结智能体。\n执行智能体处理任务 A1。执行状态：ok。执行输出：generated deployment_script with 5 fields。生成的结构化产物为：{'kind': 'deployment_script', 'commands': ['sudo dnf install -y python3 python3-pip sqlite', 'python3 -m venv .venv', 'source .venv/bin/activate', 'pip install -r requirements.txt', 'python app.py'], 'checks': ['python3 --version', 'pip --version', 'ss -lntp'], 'used_memory_refs': [], 'evidence_titles': ['openEuler Python service deployment', 'Python dependency troubleshooting', 'systemd service checklist']}。在文本模式中，这些命令、检查项、执行输出、证据标题和记忆引用都会完整展开，以便下游总结智能体无需读取外部状态即可理解整个执行过程。\n总结智能体完成任务 A1 的最终汇总。结论：openEuler 24.03 Python Web 服务部署调研: 完成任务拆解、证据检索和执行验证。关键证据包括 openEuler Python service deployment, Python dependency troubleshooting, systemd service checklist。执行产物类型为 deployment_script。 未命中可复用记忆，本轮产出将沉淀为新经验。。沉淀的可复用策略是：部署类任务优先固定 Python 环境、依赖安装命令和运行检查项。。新写入的共享记忆编号为 mem-e798f01137。这条记忆包含来源智能体、创建时间、任务主题、摘要描述、标签、证据链和向量状态，后续关联任务可通过关键词、标签或语义相似度直接复用。",
+            "timestamp": "2026-06-06T03:05:26"
           }
         },
         {
           "mode": "text",
           "payload": {
-            "msg_id": "txt-22585f4e4d",
+            "msg_id": "txt-b49c833bee",
             "from": "planner",
             "to": "retriever",
             "task_id": "A2",
             "content": "任务 A2 的主题是“生成 Python Web 服务部署脚本”。我将先理解用户请求：基于上一轮部署调研，生成可复用的 Python Web 服务部署脚本和检查命令。。接下来我会安排检索智能体收集相关背景资料、历史经验和证据；然后安排执行智能体根据任务类型运行必要的分析或代码；最后安排总结智能体整合检索证据、执行结果、风险提示和可复用经验，形成可交付结果。为了保持上下文完整，我会在文本模式中完整描述这些步骤、输入、预期输出和依赖关系。",
-            "timestamp": "2026-05-27T09:49:16"
+            "timestamp": "2026-06-06T03:05:26"
           }
         },
         {
           "mode": "text",
           "payload": {
-            "msg_id": "txt-f1568610e8",
+            "msg_id": "txt-562dca31c2",
             "from": "retriever",
             "to": "executor",
             "task_id": "A2",
-            "content": "任务 A2 的主题是“生成 Python Web 服务部署脚本”。我将先理解用户请求：基于上一轮部署调研，生成可复用的 Python Web 服务部署脚本和检查命令。。接下来我会安排检索智能体收集相关背景资料、历史经验和证据；然后安排执行智能体根据任务类型运行必要的分析或代码；最后安排总结智能体整合检索证据、执行结果、风险提示和可复用经验，形成可交付结果。为了保持上下文完整，我会在文本模式中完整描述这些步骤、输入、预期输出和依赖关系。\n针对任务 A2“生成 Python Web 服务部署脚本”，检索智能体完成了资料检索。证据 1：openEuler Python service deployment。内容：openEuler 24.03 上部署 Python Web 服务时，推荐使用 dnf 安装 python3、python3-pip 和 sqlite，创建 venv 固定依赖版本，并通过 systemd 管理长期运行服务。。标签：openEuler, Python, deployment, systemd。\n证据 2：systemd service checklist。内容：systemd 单元通常包含 WorkingDirectory、ExecStart、Restart、Environment 和 User 字段，部署后使用 systemctl daemon-reload、enable、start、status 验证。。标签：systemd, deployment, testing。\n证据 3：Python dependency troubleshooting。内容：Python 部署排障应检查解释器版本、虚拟环境路径、pip 源、依赖锁定文件、端口占用和日志输出，优先保证可重复安装。。标签：Python, venv, dependency。本轮没有可复用历史记忆，因此需要完整检索和重新整理证据。为了确保下游智能体不丢失语义，文本模式还会重复转述任务目标、约束条件、检索关键词 基于上一轮部署调研，生成可复用的 Python Web 服务部署脚本和检查命令。、标签集合 ['openEuler', 'Python', 'deployment', 'script']、证据选择理由、后续执行建议和风险提示。这些自然语言说明在多轮协作中会反复出现，是文本基线通信开销较高的主要来源。这些内容将在文本模式中作为完整上下文传递给执行和总结智能体。",
-            "timestamp": "2026-05-27T09:49:16"
+            "content": "任务 A2 的主题是“生成 Python Web 服务部署脚本”。我将先理解用户请求：基于上一轮部署调研，生成可复用的 Python Web 服务部署脚本和检查命令。。接下来我会安排检索智能体收集相关背景资料、历史经验和证据；然后安排执行智能体根据任务类型运行必要的分析或代码；最后安排总结智能体整合检索证据、执行结果、风险提示和可复用经验，形成可交付结果。为了保持上下文完整，我会在文本模式中完整描述这些步骤、输入、预期输出和依赖关系。\n针对任务 A2“生成 Python Web 服务部署脚本”，检索智能体完成了资料检索。证据 1：openEuler Python service deployment。内容：openEuler 24.03 上部署 Python Web 服务时，推荐使用 dnf 安装 python3、python3-pip 和 sqlite，创建 venv 固定依赖版本，并通过 systemd 管理长期运行服务。。标签：openEuler, Python, deployment, systemd。\n证据 2：Python dependency troubleshooting。内容：Python 部署排障应检查解释器版本、虚拟环境路径、pip 源、依赖锁定文件、端口占用和日志输出，优先保证可重复安装。。标签：Python, venv, dependency。\n证据 3：systemd service checklist。内容：systemd 单元通常包含 WorkingDirectory、ExecStart、Restart、Environment 和 User 字段，部署后使用 systemctl daemon-reload、enable、start、status 验证。。标签：systemd, deployment, testing。本轮没有可复用历史记忆，因此需要完整检索和重新整理证据。为了确保下游智能体不丢失语义，文本模式还会重复转述任务目标、约束条件、检索关键词 基于上一轮部署调研，生成可复用的 Python Web 服务部署脚本和检查命令。、标签集合 ['openEuler', 'Python', 'deployment', 'script']、证据选择理由、后续执行建议和风险提示。这些自然语言说明在多轮协作中会反复出现，是文本基线通信开销较高的主要来源。这些内容将在文本模式中作为完整上下文传递给执行和总结智能体。",
+            "timestamp": "2026-06-06T03:05:26"
           }
         },
         {
           "mode": "text",
           "payload": {
-            "msg_id": "txt-52868707e2",
+            "msg_id": "txt-d7482eb35d",
             "from": "executor",
             "to": "summarizer",
             "task_id": "A2",
-            "content": "任务 A2 的主题是“生成 Python Web 服务部署脚本”。我将先理解用户请求：基于上一轮部署调研，生成可复用的 Python Web 服务部署脚本和检查命令。。接下来我会安排检索智能体收集相关背景资料、历史经验和证据；然后安排执行智能体根据任务类型运行必要的分析或代码；最后安排总结智能体整合检索证据、执行结果、风险提示和可复用经验，形成可交付结果。为了保持上下文完整，我会在文本模式中完整描述这些步骤、输入、预期输出和依赖关系。\n针对任务 A2“生成 Python Web 服务部署脚本”，检索智能体完成了资料检索。证据 1：openEuler Python service deployment。内容：openEuler 24.03 上部署 Python Web 服务时，推荐使用 dnf 安装 python3、python3-pip 和 sqlite，创建 venv 固定依赖版本，并通过 systemd 管理长期运行服务。。标签：openEuler, Python, deployment, systemd。\n证据 2：systemd service checklist。内容：systemd 单元通常包含 WorkingDirectory、ExecStart、Restart、Environment 和 User 字段，部署后使用 systemctl daemon-reload、enable、start、status 验证。。标签：systemd, deployment, testing。\n证据 3：Python dependency troubleshooting。内容：Python 部署排障应检查解释器版本、虚拟环境路径、pip 源、依赖锁定文件、端口占用和日志输出，优先保证可重复安装。。标签：Python, venv, dependency。本轮没有可复用历史记忆，因此需要完整检索和重新整理证据。为了确保下游智能体不丢失语义，文本模式还会重复转述任务目标、约束条件、检索关键词 基于上一轮部署调研，生成可复用的 Python Web 服务部署脚本和检查命令。、标签集合 ['openEuler', 'Python', 'deployment', 'script']、证据选择理由、后续执行建议和风险提示。这些自然语言说明在多轮协作中会反复出现，是文本基线通信开销较高的主要来源。这些内容将在文本模式中作为完整上下文传递给执行和总结智能体。\n执行智能体处理任务 A2。执行状态：ok。执行输出：generated deployment_script with 5 fields。生成的结构化产物为：{'kind': 'deployment_script', 'commands': ['sudo dnf install -y python3 python3-pip sqlite', 'python3 -m venv .venv', 'source .venv/bin/activate', 'pip install -r requirements.txt', 'python app.py'], 'checks': ['python3 --version', 'pip --version', 'ss -lntp'], 'used_memory_refs': [], 'evidence_titles': ['openEuler Python service deployment', 'systemd service checklist', 'Python dependency troubleshooting']}。在文本模式中，这些命令、检查项、执行输出、证据标题和记忆引用都会完整展开，以便下游总结智能体无需读取外部状态即可理解整个执行过程。",
-            "timestamp": "2026-05-27T09:49:16"
+            "content": "任务 A2 的主题是“生成 Python Web 服务部署脚本”。我将先理解用户请求：基于上一轮部署调研，生成可复用的 Python Web 服务部署脚本和检查命令。。接下来我会安排检索智能体收集相关背景资料、历史经验和证据；然后安排执行智能体根据任务类型运行必要的分析或代码；最后安排总结智能体整合检索证据、执行结果、风险提示和可复用经验，形成可交付结果。为了保持上下文完整，我会在文本模式中完整描述这些步骤、输入、预期输出和依赖关系。\n针对任务 A2“生成 Python Web 服务部署脚本”，检索智能体完成了资料检索。证据 1：openEuler Python service deployment。内容：openEuler 24.03 上部署 Python Web 服务时，推荐使用 dnf 安装 python3、python3-pip 和 sqlite，创建 venv 固定依赖版本，并通过 systemd 管理长期运行服务。。标签：openEuler, Python, deployment, systemd。\n证据 2：Python dependency troubleshooting。内容：Python 部署排障应检查解释器版本、虚拟环境路径、pip 源、依赖锁定文件、端口占用和日志输出，优先保证可重复安装。。标签：Python, venv, dependency。\n证据 3：systemd service checklist。内容：systemd 单元通常包含 WorkingDirectory、ExecStart、Restart、Environment 和 User 字段，部署后使用 systemctl daemon-reload、enable、start、status 验证。。标签：systemd, deployment, testing。本轮没有可复用历史记忆，因此需要完整检索和重新整理证据。为了确保下游智能体不丢失语义，文本模式还会重复转述任务目标、约束条件、检索关键词 基于上一轮部署调研，生成可复用的 Python Web 服务部署脚本和检查命令。、标签集合 ['openEuler', 'Python', 'deployment', 'script']、证据选择理由、后续执行建议和风险提示。这些自然语言说明在多轮协作中会反复出现，是文本基线通信开销较高的主要来源。这些内容将在文本模式中作为完整上下文传递给执行和总结智能体。\n执行智能体处理任务 A2。执行状态：ok。执行输出：generated deployment_script with 5 fields。生成的结构化产物为：{'kind': 'deployment_script', 'commands': ['sudo dnf install -y python3 python3-pip sqlite', 'python3 -m venv .venv', 'source .venv/bin/activate', 'pip install -r requirements.txt', 'python app.py'], 'checks': ['python3 --version', 'pip --version', 'ss -lntp'], 'used_memory_refs': [], 'evidence_titles': ['openEuler Python service deployment', 'Python dependency troubleshooting', 'systemd service checklist']}。在文本模式中，这些命令、检查项、执行输出、证据标题和记忆引用都会完整展开，以便下游总结智能体无需读取外部状态即可理解整个执行过程。",
+            "timestamp": "2026-06-06T03:05:26"
           }
         },
         {
           "mode": "text",
           "payload": {
-            "msg_id": "txt-501244a01a",
+            "msg_id": "txt-8d694e2d5d",
             "from": "summarizer",
             "to": "runtime",
             "task_id": "A2",
-            "content": "任务 A2 的主题是“生成 Python Web 服务部署脚本”。我将先理解用户请求：基于上一轮部署调研，生成可复用的 Python Web 服务部署脚本和检查命令。。接下来我会安排检索智能体收集相关背景资料、历史经验和证据；然后安排执行智能体根据任务类型运行必要的分析或代码；最后安排总结智能体整合检索证据、执行结果、风险提示和可复用经验，形成可交付结果。为了保持上下文完整，我会在文本模式中完整描述这些步骤、输入、预期输出和依赖关系。\n针对任务 A2“生成 Python Web 服务部署脚本”，检索智能体完成了资料检索。证据 1：openEuler Python service deployment。内容：openEuler 24.03 上部署 Python Web 服务时，推荐使用 dnf 安装 python3、python3-pip 和 sqlite，创建 venv 固定依赖版本，并通过 systemd 管理长期运行服务。。标签：openEuler, Python, deployment, systemd。\n证据 2：systemd service checklist。内容：systemd 单元通常包含 WorkingDirectory、ExecStart、Restart、Environment 和 User 字段，部署后使用 systemctl daemon-reload、enable、start、status 验证。。标签：systemd, deployment, testing。\n证据 3：Python dependency troubleshooting。内容：Python 部署排障应检查解释器版本、虚拟环境路径、pip 源、依赖锁定文件、端口占用和日志输出，优先保证可重复安装。。标签：Python, venv, dependency。本轮没有可复用历史记忆，因此需要完整检索和重新整理证据。为了确保下游智能体不丢失语义，文本模式还会重复转述任务目标、约束条件、检索关键词 基于上一轮部署调研，生成可复用的 Python Web 服务部署脚本和检查命令。、标签集合 ['openEuler', 'Python', 'deployment', 'script']、证据选择理由、后续执行建议和风险提示。这些自然语言说明在多轮协作中会反复出现，是文本基线通信开销较高的主要来源。这些内容将在文本模式中作为完整上下文传递给执行和总结智能体。\n执行智能体处理任务 A2。执行状态：ok。执行输出：generated deployment_script with 5 fields。生成的结构化产物为：{'kind': 'deployment_script', 'commands': ['sudo dnf install -y python3 python3-pip sqlite', 'python3 -m venv .venv', 'source .venv/bin/activate', 'pip install -r requirements.txt', 'python app.py'], 'checks': ['python3 --version', 'pip --version', 'ss -lntp'], 'used_memory_refs': [], 'evidence_titles': ['openEuler Python service deployment', 'systemd service checklist', 'Python dependency troubleshooting']}。在文本模式中，这些命令、检查项、执行输出、证据标题和记忆引用都会完整展开，以便下游总结智能体无需读取外部状态即可理解整个执行过程。\n总结智能体完成任务 A2 的最终汇总。结论：生成 Python Web 服务部署脚本: 完成任务拆解、证据检索和执行验证。关键证据包括 openEuler Python service deployment, systemd service checklist, Python dependency troubleshooting。执行产物类型为 deployment_script。 未命中可复用记忆，本轮产出将沉淀为新经验。。沉淀的可复用策略是：部署类任务优先固定 Python 环境、依赖安装命令和运行检查项。。新写入的共享记忆编号为 mem-5d9dc0da82。这条记忆包含来源智能体、创建时间、任务主题、摘要描述、标签、证据链和向量状态，后续关联任务可通过关键词、标签或语义相似度直接复用。",
-            "timestamp": "2026-05-27T09:49:16"
+            "content": "任务 A2 的主题是“生成 Python Web 服务部署脚本”。我将先理解用户请求：基于上一轮部署调研，生成可复用的 Python Web 服务部署脚本和检查命令。。接下来我会安排检索智能体收集相关背景资料、历史经验和证据；然后安排执行智能体根据任务类型运行必要的分析或代码；最后安排总结智能体整合检索证据、执行结果、风险提示和可复用经验，形成可交付结果。为了保持上下文完整，我会在文本模式中完整描述这些步骤、输入、预期输出和依赖关系。\n针对任务 A2“生成 Python Web 服务部署脚本”，检索智能体完成了资料检索。证据 1：openEuler Python service deployment。内容：openEuler 24.03 上部署 Python Web 服务时，推荐使用 dnf 安装 python3、python3-pip 和 sqlite，创建 venv 固定依赖版本，并通过 systemd 管理长期运行服务。。标签：openEuler, Python, deployment, systemd。\n证据 2：Python dependency troubleshooting。内容：Python 部署排障应检查解释器版本、虚拟环境路径、pip 源、依赖锁定文件、端口占用和日志输出，优先保证可重复安装。。标签：Python, venv, dependency。\n证据 3：systemd service checklist。内容：systemd 单元通常包含 WorkingDirectory、ExecStart、Restart、Environment 和 User 字段，部署后使用 systemctl daemon-reload、enable、start、status 验证。。标签：systemd, deployment, testing。本轮没有可复用历史记忆，因此需要完整检索和重新整理证据。为了确保下游智能体不丢失语义，文本模式还会重复转述任务目标、约束条件、检索关键词 基于上一轮部署调研，生成可复用的 Python Web 服务部署脚本和检查命令。、标签集合 ['openEuler', 'Python', 'deployment', 'script']、证据选择理由、后续执行建议和风险提示。这些自然语言说明在多轮协作中会反复出现，是文本基线通信开销较高的主要来源。这些内容将在文本模式中作为完整上下文传递给执行和总结智能体。\n执行智能体处理任务 A2。执行状态：ok。执行输出：generated deployment_script with 5 fields。生成的结构化产物为：{'kind': 'deployment_script', 'commands': ['sudo dnf install -y python3 python3-pip sqlite', 'python3 -m venv .venv', 'source .venv/bin/activate', 'pip install -r requirements.txt', 'python app.py'], 'checks': ['python3 --version', 'pip --version', 'ss -lntp'], 'used_memory_refs': [], 'evidence_titles': ['openEuler Python service deployment', 'Python dependency troubleshooting', 'systemd service checklist']}。在文本模式中，这些命令、检查项、执行输出、证据标题和记忆引用都会完整展开，以便下游总结智能体无需读取外部状态即可理解整个执行过程。\n总结智能体完成任务 A2 的最终汇总。结论：生成 Python Web 服务部署脚本: 完成任务拆解、证据检索和执行验证。关键证据包括 openEuler Python service deployment, Python dependency troubleshooting, systemd service checklist。执行产物类型为 deployment_script。 未命中可复用记忆，本轮产出将沉淀为新经验。。沉淀的可复用策略是：部署类任务优先固定 Python 环境、依赖安装命令和运行检查项。。新写入的共享记忆编号为 mem-e067a768c7。这条记忆包含来源智能体、创建时间、任务主题、摘要描述、标签、证据链和向量状态，后续关联任务可通过关键词、标签或语义相似度直接复用。",
+            "timestamp": "2026-06-06T03:05:26"
           }
         },
         {
           "mode": "text",
           "payload": {
-            "msg_id": "txt-5f99807b4d",
+            "msg_id": "txt-b5fe9737b7",
             "from": "planner",
             "to": "retriever",
             "task_id": "A3",
             "content": "任务 A3 的主题是“检查部署依赖和环境问题”。我将先理解用户请求：检查 Python 部署脚本中的解释器、pip、虚拟环境、依赖版本和端口占用风险。。接下来我会安排检索智能体收集相关背景资料、历史经验和证据；然后安排执行智能体根据任务类型运行必要的分析或代码；最后安排总结智能体整合检索证据、执行结果、风险提示和可复用经验，形成可交付结果。为了保持上下文完整，我会在文本模式中完整描述这些步骤、输入、预期输出和依赖关系。",
-            "timestamp": "2026-05-27T09:49:16"
+            "timestamp": "2026-06-06T03:05:26"
           }
         },
         {
           "mode": "text",
           "payload": {
-            "msg_id": "txt-5fac6d2117",
+            "msg_id": "txt-e18b1f57a4",
             "from": "retriever",
             "to": "executor",
             "task_id": "A3",
             "content": "任务 A3 的主题是“检查部署依赖和环境问题”。我将先理解用户请求：检查 Python 部署脚本中的解释器、pip、虚拟环境、依赖版本和端口占用风险。。接下来我会安排检索智能体收集相关背景资料、历史经验和证据；然后安排执行智能体根据任务类型运行必要的分析或代码；最后安排总结智能体整合检索证据、执行结果、风险提示和可复用经验，形成可交付结果。为了保持上下文完整，我会在文本模式中完整描述这些步骤、输入、预期输出和依赖关系。\n针对任务 A3“检查部署依赖和环境问题”，检索智能体完成了资料检索。证据 1：Python dependency troubleshooting。内容：Python 部署排障应检查解释器版本、虚拟环境路径、pip 源、依赖锁定文件、端口占用和日志输出，优先保证可重复安装。。标签：Python, venv, dependency。\n证据 2：openEuler Python service deployment。内容：openEuler 24.03 上部署 Python Web 服务时，推荐使用 dnf 安装 python3、python3-pip 和 sqlite，创建 venv 固定依赖版本，并通过 systemd 管理长期运行服务。。标签：openEuler, Python, deployment, systemd。\n证据 3：systemd service checklist。内容：systemd 单元通常包含 WorkingDirectory、ExecStart、Restart、Environment 和 User 字段，部署后使用 systemctl daemon-reload、enable、start、status 验证。。标签：systemd, deployment, testing。本轮没有可复用历史记忆，因此需要完整检索和重新整理证据。为了确保下游智能体不丢失语义，文本模式还会重复转述任务目标、约束条件、检索关键词 检查 Python 部署脚本中的解释器、pip、虚拟环境、依赖版本和端口占用风险。、标签集合 ['Python', 'dependency', 'venv', 'testing']、证据选择理由、后续执行建议和风险提示。这些自然语言说明在多轮协作中会反复出现，是文本基线通信开销较高的主要来源。这些内容将在文本模式中作为完整上下文传递给执行和总结智能体。",
-            "timestamp": "2026-05-27T09:49:16"
+            "timestamp": "2026-06-06T03:05:26"
           }
         },
         {
           "mode": "text",
           "payload": {
-            "msg_id": "txt-5861c22940",
+            "msg_id": "txt-840ba1fd7a",
             "from": "executor",
             "to": "summarizer",
             "task_id": "A3",
             "content": "任务 A3 的主题是“检查部署依赖和环境问题”。我将先理解用户请求：检查 Python 部署脚本中的解释器、pip、虚拟环境、依赖版本和端口占用风险。。接下来我会安排检索智能体收集相关背景资料、历史经验和证据；然后安排执行智能体根据任务类型运行必要的分析或代码；最后安排总结智能体整合检索证据、执行结果、风险提示和可复用经验，形成可交付结果。为了保持上下文完整，我会在文本模式中完整描述这些步骤、输入、预期输出和依赖关系。\n针对任务 A3“检查部署依赖和环境问题”，检索智能体完成了资料检索。证据 1：Python dependency troubleshooting。内容：Python 部署排障应检查解释器版本、虚拟环境路径、pip 源、依赖锁定文件、端口占用和日志输出，优先保证可重复安装。。标签：Python, venv, dependency。\n证据 2：openEuler Python service deployment。内容：openEuler 24.03 上部署 Python Web 服务时，推荐使用 dnf 安装 python3、python3-pip 和 sqlite，创建 venv 固定依赖版本，并通过 systemd 管理长期运行服务。。标签：openEuler, Python, deployment, systemd。\n证据 3：systemd service checklist。内容：systemd 单元通常包含 WorkingDirectory、ExecStart、Restart、Environment 和 User 字段，部署后使用 systemctl daemon-reload、enable、start、status 验证。。标签：systemd, deployment, testing。本轮没有可复用历史记忆，因此需要完整检索和重新整理证据。为了确保下游智能体不丢失语义，文本模式还会重复转述任务目标、约束条件、检索关键词 检查 Python 部署脚本中的解释器、pip、虚拟环境、依赖版本和端口占用风险。、标签集合 ['Python', 'dependency', 'venv', 'testing']、证据选择理由、后续执行建议和风险提示。这些自然语言说明在多轮协作中会反复出现，是文本基线通信开销较高的主要来源。这些内容将在文本模式中作为完整上下文传递给执行和总结智能体。\n执行智能体处理任务 A3。执行状态：ok。执行输出：generated deployment_script with 5 fields。生成的结构化产物为：{'kind': 'deployment_script', 'commands': ['sudo dnf install -y python3 python3-pip sqlite', 'python3 -m venv .venv', 'source .venv/bin/activate', 'pip install -r requirements.txt', 'python app.py'], 'checks': ['python3 --version', 'pip --version', 'ss -lntp'], 'used_memory_refs': [], 'evidence_titles': ['Python dependency troubleshooting', 'openEuler Python service deployment', 'systemd service checklist']}。在文本模式中，这些命令、检查项、执行输出、证据标题和记忆引用都会完整展开，以便下游总结智能体无需读取外部状态即可理解整个执行过程。",
-            "timestamp": "2026-05-27T09:49:16"
+            "timestamp": "2026-06-06T03:05:26"
           }
         },
         {
           "mode": "text",
           "payload": {
-            "msg_id": "txt-7b530938ee",
+            "msg_id": "txt-cbff029ecf",
             "from": "summarizer",
             "to": "runtime",
             "task_id": "A3",
-            "content": "任务 A3 的主题是“检查部署依赖和环境问题”。我将先理解用户请求：检查 Python 部署脚本中的解释器、pip、虚拟环境、依赖版本和端口占用风险。。接下来我会安排检索智能体收集相关背景资料、历史经验和证据；然后安排执行智能体根据任务类型运行必要的分析或代码；最后安排总结智能体整合检索证据、执行结果、风险提示和可复用经验，形成可交付结果。为了保持上下文完整，我会在文本模式中完整描述这些步骤、输入、预期输出和依赖关系。\n针对任务 A3“检查部署依赖和环境问题”，检索智能体完成了资料检索。证据 1：Python dependency troubleshooting。内容：Python 部署排障应检查解释器版本、虚拟环境路径、pip 源、依赖锁定文件、端口占用和日志输出，优先保证可重复安装。。标签：Python, venv, dependency。\n证据 2：openEuler Python service deployment。内容：openEuler 24.03 上部署 Python Web 服务时，推荐使用 dnf 安装 python3、python3-pip 和 sqlite，创建 venv 固定依赖版本，并通过 systemd 管理长期运行服务。。标签：openEuler, Python, deployment, systemd。\n证据 3：systemd service checklist。内容：systemd 单元通常包含 WorkingDirectory、ExecStart、Restart、Environment 和 User 字段，部署后使用 systemctl daemon-reload、enable、start、status 验证。。标签：systemd, deployment, testing。本轮没有可复用历史记忆，因此需要完整检索和重新整理证据。为了确保下游智能体不丢失语义，文本模式还会重复转述任务目标、约束条件、检索关键词 检查 Python 部署脚本中的解释器、pip、虚拟环境、依赖版本和端口占用风险。、标签集合 ['Python', 'dependency', 'venv', 'testing']、证据选择理由、后续执行建议和风险提示。这些自然语言说明在多轮协作中会反复出现，是文本基线通信开销较高的主要来源。这些内容将在文本模式中作为完整上下文传递给执行和总结智能体。\n执行智能体处理任务 A3。执行状态：ok。执行输出：generated deployment_script with 5 fields。生成的结构化产物为：{'kind': 'deployment_script', 'commands': ['sudo dnf install -y python3 python3-pip sqlite', 'python3 -m venv .venv', 'source .venv/bin/activate', 'pip install -r requirements.txt', 'python app.py'], 'checks': ['python3 --version', 'pip --version', 'ss -lntp'], 'used_memory_refs': [], 'evidence_titles': ['Python dependency troubleshooting', 'openEuler Python service deployment', 'systemd service checklist']}。在文本模式中，这些命令、检查项、执行输出、证据标题和记忆引用都会完整展开，以便下游总结智能体无需读取外部状态即可理解整个执行过程。\n总结智能体完成任务 A3 的最终汇总。结论：检查部署依赖和环境问题: 完成任务拆解、证据检索和执行验证。关键证据包括 Python dependency troubleshooting, openEuler Python service deployment, systemd service checklist。执行产物类型为 deployment_script。 未命中可复用记忆，本轮产出将沉淀为新经验。。沉淀的可复用策略是：部署类任务优先固定 Python 环境、依赖安装命令和运行检查项。。新写入的共享记忆编号为 mem-dcdfc2b4ac。这条记忆包含来源智能体、创建时间、任务主题、摘要描述、标签、证据链和向量状态，后续关联任务可通过关键词、标签或语义相似度直接复用。",
-            "timestamp": "2026-05-27T09:49:16"
+            "content": "任务 A3 的主题是“检查部署依赖和环境问题”。我将先理解用户请求：检查 Python 部署脚本中的解释器、pip、虚拟环境、依赖版本和端口占用风险。。接下来我会安排检索智能体收集相关背景资料、历史经验和证据；然后安排执行智能体根据任务类型运行必要的分析或代码；最后安排总结智能体整合检索证据、执行结果、风险提示和可复用经验，形成可交付结果。为了保持上下文完整，我会在文本模式中完整描述这些步骤、输入、预期输出和依赖关系。\n针对任务 A3“检查部署依赖和环境问题”，检索智能体完成了资料检索。证据 1：Python dependency troubleshooting。内容：Python 部署排障应检查解释器版本、虚拟环境路径、pip 源、依赖锁定文件、端口占用和日志输出，优先保证可重复安装。。标签：Python, venv, dependency。\n证据 2：openEuler Python service deployment。内容：openEuler 24.03 上部署 Python Web 服务时，推荐使用 dnf 安装 python3、python3-pip 和 sqlite，创建 venv 固定依赖版本，并通过 systemd 管理长期运行服务。。标签：openEuler, Python, deployment, systemd。\n证据 3：systemd service checklist。内容：systemd 单元通常包含 WorkingDirectory、ExecStart、Restart、Environment 和 User 字段，部署后使用 systemctl daemon-reload、enable、start、status 验证。。标签：systemd, deployment, testing。本轮没有可复用历史记忆，因此需要完整检索和重新整理证据。为了确保下游智能体不丢失语义，文本模式还会重复转述任务目标、约束条件、检索关键词 检查 Python 部署脚本中的解释器、pip、虚拟环境、依赖版本和端口占用风险。、标签集合 ['Python', 'dependency', 'venv', 'testing']、证据选择理由、后续执行建议和风险提示。这些自然语言说明在多轮协作中会反复出现，是文本基线通信开销较高的主要来源。这些内容将在文本模式中作为完整上下文传递给执行和总结智能体。\n执行智能体处理任务 A3。执行状态：ok。执行输出：generated deployment_script with 5 fields。生成的结构化产物为：{'kind': 'deployment_script', 'commands': ['sudo dnf install -y python3 python3-pip sqlite', 'python3 -m venv .venv', 'source .venv/bin/activate', 'pip install -r requirements.txt', 'python app.py'], 'checks': ['python3 --version', 'pip --version', 'ss -lntp'], 'used_memory_refs': [], 'evidence_titles': ['Python dependency troubleshooting', 'openEuler Python service deployment', 'systemd service checklist']}。在文本模式中，这些命令、检查项、执行输出、证据标题和记忆引用都会完整展开，以便下游总结智能体无需读取外部状态即可理解整个执行过程。\n总结智能体完成任务 A3 的最终汇总。结论：检查部署依赖和环境问题: 完成任务拆解、证据检索和执行验证。关键证据包括 Python dependency troubleshooting, openEuler Python service deployment, systemd service checklist。执行产物类型为 deployment_script。 未命中可复用记忆，本轮产出将沉淀为新经验。。沉淀的可复用策略是：部署类任务优先固定 Python 环境、依赖安装命令和运行检查项。。新写入的共享记忆编号为 mem-b837165460。这条记忆包含来源智能体、创建时间、任务主题、摘要描述、标签、证据链和向量状态，后续关联任务可通过关键词、标签或语义相似度直接复用。",
+            "timestamp": "2026-06-06T03:05:26"
           }
         }
       ]
@@ -305,66 +342,103 @@
     "text_v2": {
       "mode": "text_v2",
       "metrics": {
-        "state_bytes": 0,
-        "llm_avg_latency_ms": 0.0,
-        "ipc_round_trip_avg_us": 0.0,
-        "llm_call_count": 0,
-        "mode": "text_v2",
-        "execution_count": 10,
-        "protocol_chars": 0,
-        "ipc_send_count": 0,
-        "memory_hit_rate": 0.0,
-        "shm_peak_bytes": 0,
-        "llm_completion_tokens": 0,
         "memory_search_count": 0,
-        "estimated_tokens": 11911,
-        "ipc_round_trip_us_sum": 0,
-        "state_transfer_count": 0,
-        "ipc_bytes_sent": 0,
-        "shm_attach_count": 0,
-        "ipc_recv_count": 0,
-        "text_chars": 21440,
-        "llm_total_tokens": 0,
-        "llm_parse_failures": 0,
-        "retrieval_count": 10,
-        "latency_seconds": 0.323679,
-        "memory_hit_count": 0,
-        "llm_cached_tokens": 0,
-        "llm_prompt_tokens": 0,
-        "message_count": 40,
+        "tasks_completed": 10,
         "shm_alloc_count": 0,
-        "tasks_completed": 10
+        "retrieval_count": 10,
+        "ipc_recv_count": 0,
+        "message_count": 40,
+        "state_transfer_count": 0,
+        "execution_count": 10,
+        "sandbox_failures": 0,
+        "memory_hit_count": 0,
+        "state_bytes": 0,
+        "latency_seconds": 0.573492,
+        "shm_peak_bytes": 0,
+        "memory_hit_rate": 0.0,
+        "shm_attach_count": 0,
+        "ipc_round_trip_us_sum": 0,
+        "ipc_send_count": 0,
+        "llm_call_count": 0,
+        "ipc_bytes_sent": 0,
+        "llm_parse_failures": 0,
+        "llm_model": "",
+        "text_chars": 22849,
+        "estimated_tokens": 12694,
+        "protocol_chars": 0,
+        "llm_total_tokens": 0,
+        "llm_avg_latency_ms": 0.0,
+        "llm_cached_tokens": 0,
+        "mode": "text_v2",
+        "llm_prompt_tokens": 0,
+        "llm_completion_tokens": 0,
+        "ipc_round_trip_avg_us": 0.0
       },
       "metrics_std": {
-        "state_bytes": 0.0,
-        "llm_avg_latency_ms": 0.0,
-        "ipc_round_trip_avg_us": 0.0,
-        "llm_call_count": 0.0,
-        "mode": 0,
-        "execution_count": 0.0,
-        "protocol_chars": 0.0,
-        "ipc_send_count": 0.0,
-        "memory_hit_rate": 0.0,
-        "shm_peak_bytes": 0.0,
-        "llm_completion_tokens": 0.0,
         "memory_search_count": 0.0,
-        "estimated_tokens": 0.0,
-        "ipc_round_trip_us_sum": 0.0,
-        "state_transfer_count": 0.0,
-        "ipc_bytes_sent": 0.0,
-        "shm_attach_count": 0.0,
-        "ipc_recv_count": 0.0,
-        "text_chars": 0.0,
-        "llm_total_tokens": 0.0,
-        "llm_parse_failures": 0.0,
-        "retrieval_count": 0.0,
-        "latency_seconds": 0.009295,
-        "memory_hit_count": 0.0,
-        "llm_cached_tokens": 0.0,
-        "llm_prompt_tokens": 0.0,
-        "message_count": 0.0,
+        "tasks_completed": 0.0,
         "shm_alloc_count": 0.0,
-        "tasks_completed": 0.0
+        "retrieval_count": 0.0,
+        "ipc_recv_count": 0.0,
+        "message_count": 0.0,
+        "state_transfer_count": 0.0,
+        "execution_count": 0.0,
+        "sandbox_failures": 0.0,
+        "memory_hit_count": 0.0,
+        "state_bytes": 0.0,
+        "latency_seconds": 0.015566,
+        "shm_peak_bytes": 0.0,
+        "memory_hit_rate": 0.0,
+        "shm_attach_count": 0.0,
+        "ipc_round_trip_us_sum": 0.0,
+        "ipc_send_count": 0.0,
+        "llm_call_count": 0.0,
+        "ipc_bytes_sent": 0.0,
+        "llm_parse_failures": 0.0,
+        "llm_model": 0,
+        "text_chars": 0.0,
+        "estimated_tokens": 0.0,
+        "protocol_chars": 0.0,
+        "llm_total_tokens": 0.0,
+        "llm_avg_latency_ms": 0.0,
+        "llm_cached_tokens": 0.0,
+        "mode": 0,
+        "llm_prompt_tokens": 0.0,
+        "llm_completion_tokens": 0.0,
+        "ipc_round_trip_avg_us": 0.0
+      },
+      "metrics_ci95": {
+        "memory_search_count": 0.0,
+        "tasks_completed": 0.0,
+        "shm_alloc_count": 0.0,
+        "retrieval_count": 0.0,
+        "ipc_recv_count": 0.0,
+        "message_count": 0.0,
+        "state_transfer_count": 0.0,
+        "execution_count": 0.0,
+        "sandbox_failures": 0.0,
+        "memory_hit_count": 0.0,
+        "state_bytes": 0.0,
+        "latency_seconds": 0.038672,
+        "shm_peak_bytes": 0.0,
+        "memory_hit_rate": 0.0,
+        "shm_attach_count": 0.0,
+        "ipc_round_trip_us_sum": 0.0,
+        "ipc_send_count": 0.0,
+        "llm_call_count": 0.0,
+        "ipc_bytes_sent": 0.0,
+        "llm_parse_failures": 0.0,
+        "llm_model": 0,
+        "text_chars": 0.0,
+        "estimated_tokens": 0.0,
+        "protocol_chars": 0.0,
+        "llm_total_tokens": 0.0,
+        "llm_avg_latency_ms": 0.0,
+        "llm_cached_tokens": 0.0,
+        "mode": 0,
+        "llm_prompt_tokens": 0.0,
+        "llm_completion_tokens": 0.0,
+        "ipc_round_trip_avg_us": 0.0
       },
       "runs": 3,
       "tasks": [
@@ -373,7 +447,7 @@
           "topic": "openEuler 24.03 Python Web 服务部署调研",
           "mode": "text_v2",
           "memory_refs": [],
-          "new_memory_id": "mem-05f48660ea",
+          "new_memory_id": "mem-277e7e6fad",
           "state_refs": [],
           "summary": "openEuler 24.03 Python Web 服务部署调研: 完成任务拆解、证据检索和执行验证。关键证据包括 openEuler Python service deployment, Python dependency troubleshooting, systemd service checklist。执行产物类型为 deployment_script。 未命中可复用记忆，本轮产出将沉淀为新经验。",
           "skipped_local_retrieval": false
@@ -383,9 +457,9 @@
           "topic": "生成 Python Web 服务部署脚本",
           "mode": "text_v2",
           "memory_refs": [],
-          "new_memory_id": "mem-eceb0a56f2",
+          "new_memory_id": "mem-903de5e8cf",
           "state_refs": [],
-          "summary": "生成 Python Web 服务部署脚本: 完成任务拆解、证据检索和执行验证。关键证据包括 openEuler Python service deployment, systemd service checklist, Python dependency troubleshooting。执行产物类型为 deployment_script。 未命中可复用记忆，本轮产出将沉淀为新经验。",
+          "summary": "生成 Python Web 服务部署脚本: 完成任务拆解、证据检索和执行验证。关键证据包括 openEuler Python service deployment, Python dependency troubleshooting, systemd service checklist。执行产物类型为 deployment_script。 未命中可复用记忆，本轮产出将沉淀为新经验。",
           "skipped_local_retrieval": false
         },
         {
@@ -393,7 +467,7 @@
           "topic": "检查部署依赖和环境问题",
           "mode": "text_v2",
           "memory_refs": [],
-          "new_memory_id": "mem-6a57654644",
+          "new_memory_id": "mem-0b954509a6",
           "state_refs": [],
           "summary": "检查部署依赖和环境问题: 完成任务拆解、证据检索和执行验证。关键证据包括 Python dependency troubleshooting, openEuler Python service deployment, systemd service checklist。执行产物类型为 deployment_script。 未命中可复用记忆，本轮产出将沉淀为新经验。",
           "skipped_local_retrieval": false
@@ -403,9 +477,9 @@
           "topic": "生成 systemd 服务配置",
           "mode": "text_v2",
           "memory_refs": [],
-          "new_memory_id": "mem-3a753a7c21",
+          "new_memory_id": "mem-c12e0c4233",
           "state_refs": [],
-          "summary": "生成 systemd 服务配置: 完成任务拆解、证据检索和执行验证。关键证据包括 openEuler Python service deployment, systemd service checklist, Python dependency troubleshooting。执行产物类型为 systemd_unit。 未命中可复用记忆，本轮产出将沉淀为新经验。",
+          "summary": "生成 systemd 服务配置: 完成任务拆解、证据检索和执行验证。关键证据包括 systemd service checklist, openEuler Python service deployment, Python dependency troubleshooting。执行产物类型为 systemd_unit。 未命中可复用记忆，本轮产出将沉淀为新经验。",
           "skipped_local_retrieval": false
         },
         {
@@ -413,7 +487,7 @@
           "topic": "生成完整部署文档",
           "mode": "text_v2",
           "memory_refs": [],
-          "new_memory_id": "mem-f03053ad19",
+          "new_memory_id": "mem-8ecf102a89",
           "state_refs": [],
           "summary": "生成完整部署文档: 完成任务拆解、证据检索和执行验证。关键证据包括 openEuler Python service deployment, systemd service checklist, Python dependency troubleshooting。执行产物类型为 systemd_unit。 未命中可复用记忆，本轮产出将沉淀为新经验。",
           "skipped_local_retrieval": false
@@ -423,9 +497,9 @@
           "topic": "CSV 数据字段和质量分析",
           "mode": "text_v2",
           "memory_refs": [],
-          "new_memory_id": "mem-43a639c959",
+          "new_memory_id": "mem-209f271a9b",
           "state_refs": [],
-          "summary": "CSV 数据字段和质量分析: 完成任务拆解、证据检索和执行验证。关键证据包括 CSV quality analysis, Data cleaning strategy。执行产物类型为 csv_analysis。 未命中可复用记忆，本轮产出将沉淀为新经验。",
+          "summary": "CSV 数据字段和质量分析: 完成任务拆解、证据检索和执行验证。关键证据包括 CSV quality analysis, Data cleaning strategy, Report generation pattern。执行产物类型为 csv_analysis。 未命中可复用记忆，本轮产出将沉淀为新经验。",
           "skipped_local_retrieval": false
         },
         {
@@ -433,9 +507,9 @@
           "topic": "生成 CSV 数据清洗代码",
           "mode": "text_v2",
           "memory_refs": [],
-          "new_memory_id": "mem-4865e8e3a1",
+          "new_memory_id": "mem-324495b977",
           "state_refs": [],
-          "summary": "生成 CSV 数据清洗代码: 完成任务拆解、证据检索和执行验证。关键证据包括 Data cleaning strategy, CSV quality analysis, openEuler Python service deployment。执行产物类型为 csv_analysis。 未命中可复用记忆，本轮产出将沉淀为新经验。",
+          "summary": "生成 CSV 数据清洗代码: 完成任务拆解、证据检索和执行验证。关键证据包括 Data cleaning strategy, CSV quality analysis, Python dependency troubleshooting。执行产物类型为 csv_analysis。 未命中可复用记忆，本轮产出将沉淀为新经验。",
           "skipped_local_retrieval": false
         },
         {
@@ -443,9 +517,9 @@
           "topic": "执行统计分析并输出摘要",
           "mode": "text_v2",
           "memory_refs": [],
-          "new_memory_id": "mem-dd1456be9c",
+          "new_memory_id": "mem-d7dc98c90b",
           "state_refs": [],
-          "summary": "执行统计分析并输出摘要: 完成任务拆解、证据检索和执行验证。关键证据包括 CSV quality analysis, Data cleaning strategy, openEuler Python service deployment。执行产物类型为 csv_analysis。 未命中可复用记忆，本轮产出将沉淀为新经验。",
+          "summary": "执行统计分析并输出摘要: 完成任务拆解、证据检索和执行验证。关键证据包括 CSV quality analysis, Data cleaning strategy, Report generation pattern。执行产物类型为 csv_analysis。 未命中可复用记忆，本轮产出将沉淀为新经验。",
           "skipped_local_retrieval": false
         },
         {
@@ -453,7 +527,7 @@
           "topic": "生成图表和报告结构",
           "mode": "text_v2",
           "memory_refs": [],
-          "new_memory_id": "mem-cb67fc43ad",
+          "new_memory_id": "mem-cef60214e4",
           "state_refs": [],
           "summary": "生成图表和报告结构: 完成任务拆解、证据检索和执行验证。关键证据包括 Report generation pattern, CSV quality analysis, Data cleaning strategy。执行产物类型为 csv_analysis。 未命中可复用记忆，本轮产出将沉淀为新经验。",
           "skipped_local_retrieval": false
@@ -463,9 +537,9 @@
           "topic": "生成自动化数据分析模板",
           "mode": "text_v2",
           "memory_refs": [],
-          "new_memory_id": "mem-66ee5732d7",
+          "new_memory_id": "mem-a084f5282e",
           "state_refs": [],
-          "summary": "生成自动化数据分析模板: 完成任务拆解、证据检索和执行验证。关键证据包括 Data cleaning strategy, Report generation pattern, openEuler Python service deployment。执行产物类型为 csv_analysis。 未命中可复用记忆，本轮产出将沉淀为新经验。",
+          "summary": "生成自动化数据分析模板: 完成任务拆解、证据检索和执行验证。关键证据包括 Report generation pattern, Data cleaning strategy, CSV quality analysis。执行产物类型为 csv_analysis。 未命中可复用记忆，本轮产出将沉淀为新经验。",
           "skipped_local_retrieval": false
         }
       ],
@@ -473,133 +547,133 @@
         {
           "mode": "text",
           "payload": {
-            "msg_id": "txt-44b5c51567",
+            "msg_id": "txt-4c8b26ec6e",
             "from": "planner",
             "to": "retriever",
             "task_id": "A1",
             "content": "任务 A1 的主题是“openEuler 24.03 Python Web 服务部署调研”。我将先理解用户请求：调研 openEuler 24.03 LTS SP3 上部署 Python Web 服务的基础流程、依赖和验证步骤。。接下来我会安排检索智能体收集相关背景资料、历史经验和证据；然后安排执行智能体根据任务类型运行必要的分析或代码；最后安排总结智能体整合检索证据、执行结果、风险提示和可复用经验，形成可交付结果。为了保持上下文完整，我会在文本模式中完整描述这些步骤、输入、预期输出和依赖关系。",
-            "timestamp": "2026-05-27T09:49:17"
+            "timestamp": "2026-06-06T03:05:28"
           }
         },
         {
           "mode": "text",
           "payload": {
-            "msg_id": "txt-a14fb8b6c3",
+            "msg_id": "txt-865aaf828d",
             "from": "retriever",
             "to": "executor",
             "task_id": "A1",
             "content": "针对任务 A1“openEuler 24.03 Python Web 服务部署调研”，检索智能体完成了资料检索。证据 1：openEuler Python service deployment。内容：openEuler 24.03 上部署 Python Web 服务时，推荐使用 dnf 安装 python3、python3-pip 和 sqlite，创建 venv 固定依赖版本，并通过 systemd 管理长期运行服务。。标签：openEuler, Python, deployment, systemd。\n证据 2：Python dependency troubleshooting。内容：Python 部署排障应检查解释器版本、虚拟环境路径、pip 源、依赖锁定文件、端口占用和日志输出，优先保证可重复安装。。标签：Python, venv, dependency。\n证据 3：systemd service checklist。内容：systemd 单元通常包含 WorkingDirectory、ExecStart、Restart、Environment 和 User 字段，部署后使用 systemctl daemon-reload、enable、start、status 验证。。标签：systemd, deployment, testing。本轮没有可复用历史记忆，因此需要完整检索和重新整理证据。为了确保下游智能体不丢失语义，文本模式还会重复转述任务目标、约束条件、检索关键词 调研 openEuler 24.03 LTS SP3 上部署 Python Web 服务的基础流程、依赖和验证步骤。、标签集合 ['openEuler', 'Python', 'deployment', 'venv']、证据选择理由、后续执行建议和风险提示。这些自然语言说明在多轮协作中会反复出现，是文本基线通信开销较高的主要来源。这些内容将在文本模式中作为完整上下文传递给执行和总结智能体。",
-            "timestamp": "2026-05-27T09:49:17"
+            "timestamp": "2026-06-06T03:05:28"
           }
         },
         {
           "mode": "text",
           "payload": {
-            "msg_id": "txt-954128509d",
+            "msg_id": "txt-5054d44c08",
             "from": "executor",
             "to": "summarizer",
             "task_id": "A1",
             "content": "执行智能体处理任务 A1。执行状态：ok。执行输出：generated deployment_script with 5 fields。生成的结构化产物为：{'kind': 'deployment_script', 'commands': ['sudo dnf install -y python3 python3-pip sqlite', 'python3 -m venv .venv', 'source .venv/bin/activate', 'pip install -r requirements.txt', 'python app.py'], 'checks': ['python3 --version', 'pip --version', 'ss -lntp'], 'used_memory_refs': [], 'evidence_titles': ['openEuler Python service deployment', 'Python dependency troubleshooting', 'systemd service checklist']}。在文本模式中，这些命令、检查项、执行输出、证据标题和记忆引用都会完整展开，以便下游总结智能体无需读取外部状态即可理解整个执行过程。",
-            "timestamp": "2026-05-27T09:49:17"
+            "timestamp": "2026-06-06T03:05:28"
           }
         },
         {
           "mode": "text",
           "payload": {
-            "msg_id": "txt-ee0854b957",
+            "msg_id": "txt-8fc0a29140",
             "from": "summarizer",
             "to": "runtime",
             "task_id": "A1",
-            "content": "总结智能体完成任务 A1 的最终汇总。结论：openEuler 24.03 Python Web 服务部署调研: 完成任务拆解、证据检索和执行验证。关键证据包括 openEuler Python service deployment, Python dependency troubleshooting, systemd service checklist。执行产物类型为 deployment_script。 未命中可复用记忆，本轮产出将沉淀为新经验。。沉淀的可复用策略是：部署类任务优先固定 Python 环境、依赖安装命令和运行检查项。。新写入的共享记忆编号为 mem-05f48660ea。这条记忆包含来源智能体、创建时间、任务主题、摘要描述、标签、证据链和向量状态，后续关联任务可通过关键词、标签或语义相似度直接复用。",
-            "timestamp": "2026-05-27T09:49:17"
+            "content": "总结智能体完成任务 A1 的最终汇总。结论：openEuler 24.03 Python Web 服务部署调研: 完成任务拆解、证据检索和执行验证。关键证据包括 openEuler Python service deployment, Python dependency troubleshooting, systemd service checklist。执行产物类型为 deployment_script。 未命中可复用记忆，本轮产出将沉淀为新经验。。沉淀的可复用策略是：部署类任务优先固定 Python 环境、依赖安装命令和运行检查项。。新写入的共享记忆编号为 mem-277e7e6fad。这条记忆包含来源智能体、创建时间、任务主题、摘要描述、标签、证据链和向量状态，后续关联任务可通过关键词、标签或语义相似度直接复用。",
+            "timestamp": "2026-06-06T03:05:28"
           }
         },
         {
           "mode": "text",
           "payload": {
-            "msg_id": "txt-049e0083c9",
+            "msg_id": "txt-1ea4d43a31",
             "from": "planner",
             "to": "retriever",
             "task_id": "A2",
             "content": "任务 A2 的主题是“生成 Python Web 服务部署脚本”。我将先理解用户请求：基于上一轮部署调研，生成可复用的 Python Web 服务部署脚本和检查命令。。接下来我会安排检索智能体收集相关背景资料、历史经验和证据；然后安排执行智能体根据任务类型运行必要的分析或代码；最后安排总结智能体整合检索证据、执行结果、风险提示和可复用经验，形成可交付结果。为了保持上下文完整，我会在文本模式中完整描述这些步骤、输入、预期输出和依赖关系。",
-            "timestamp": "2026-05-27T09:49:17"
+            "timestamp": "2026-06-06T03:05:28"
           }
         },
         {
           "mode": "text",
           "payload": {
-            "msg_id": "txt-57ea2ea7fb",
+            "msg_id": "txt-a6a5e6fda4",
             "from": "retriever",
             "to": "executor",
             "task_id": "A2",
-            "content": "针对任务 A2“生成 Python Web 服务部署脚本”，检索智能体完成了资料检索。证据 1：openEuler Python service deployment。内容：openEuler 24.03 上部署 Python Web 服务时，推荐使用 dnf 安装 python3、python3-pip 和 sqlite，创建 venv 固定依赖版本，并通过 systemd 管理长期运行服务。。标签：openEuler, Python, deployment, systemd。\n证据 2：systemd service checklist。内容：systemd 单元通常包含 WorkingDirectory、ExecStart、Restart、Environment 和 User 字段，部署后使用 systemctl daemon-reload、enable、start、status 验证。。标签：systemd, deployment, testing。\n证据 3：Python dependency troubleshooting。内容：Python 部署排障应检查解释器版本、虚拟环境路径、pip 源、依赖锁定文件、端口占用和日志输出，优先保证可重复安装。。标签：Python, venv, dependency。本轮没有可复用历史记忆，因此需要完整检索和重新整理证据。为了确保下游智能体不丢失语义，文本模式还会重复转述任务目标、约束条件、检索关键词 基于上一轮部署调研，生成可复用的 Python Web 服务部署脚本和检查命令。、标签集合 ['openEuler', 'Python', 'deployment', 'script']、证据选择理由、后续执行建议和风险提示。这些自然语言说明在多轮协作中会反复出现，是文本基线通信开销较高的主要来源。这些内容将在文本模式中作为完整上下文传递给执行和总结智能体。",
-            "timestamp": "2026-05-27T09:49:17"
+            "content": "针对任务 A2“生成 Python Web 服务部署脚本”，检索智能体完成了资料检索。证据 1：openEuler Python service deployment。内容：openEuler 24.03 上部署 Python Web 服务时，推荐使用 dnf 安装 python3、python3-pip 和 sqlite，创建 venv 固定依赖版本，并通过 systemd 管理长期运行服务。。标签：openEuler, Python, deployment, systemd。\n证据 2：Python dependency troubleshooting。内容：Python 部署排障应检查解释器版本、虚拟环境路径、pip 源、依赖锁定文件、端口占用和日志输出，优先保证可重复安装。。标签：Python, venv, dependency。\n证据 3：systemd service checklist。内容：systemd 单元通常包含 WorkingDirectory、ExecStart、Restart、Environment 和 User 字段，部署后使用 systemctl daemon-reload、enable、start、status 验证。。标签：systemd, deployment, testing。本轮没有可复用历史记忆，因此需要完整检索和重新整理证据。为了确保下游智能体不丢失语义，文本模式还会重复转述任务目标、约束条件、检索关键词 基于上一轮部署调研，生成可复用的 Python Web 服务部署脚本和检查命令。、标签集合 ['openEuler', 'Python', 'deployment', 'script']、证据选择理由、后续执行建议和风险提示。这些自然语言说明在多轮协作中会反复出现，是文本基线通信开销较高的主要来源。这些内容将在文本模式中作为完整上下文传递给执行和总结智能体。",
+            "timestamp": "2026-06-06T03:05:28"
           }
         },
         {
           "mode": "text",
           "payload": {
-            "msg_id": "txt-90b0d595d7",
+            "msg_id": "txt-08d581bee2",
             "from": "executor",
             "to": "summarizer",
             "task_id": "A2",
-            "content": "执行智能体处理任务 A2。执行状态：ok。执行输出：generated deployment_script with 5 fields。生成的结构化产物为：{'kind': 'deployment_script', 'commands': ['sudo dnf install -y python3 python3-pip sqlite', 'python3 -m venv .venv', 'source .venv/bin/activate', 'pip install -r requirements.txt', 'python app.py'], 'checks': ['python3 --version', 'pip --version', 'ss -lntp'], 'used_memory_refs': [], 'evidence_titles': ['openEuler Python service deployment', 'systemd service checklist', 'Python dependency troubleshooting']}。在文本模式中，这些命令、检查项、执行输出、证据标题和记忆引用都会完整展开，以便下游总结智能体无需读取外部状态即可理解整个执行过程。",
-            "timestamp": "2026-05-27T09:49:17"
+            "content": "执行智能体处理任务 A2。执行状态：ok。执行输出：generated deployment_script with 5 fields。生成的结构化产物为：{'kind': 'deployment_script', 'commands': ['sudo dnf install -y python3 python3-pip sqlite', 'python3 -m venv .venv', 'source .venv/bin/activate', 'pip install -r requirements.txt', 'python app.py'], 'checks': ['python3 --version', 'pip --version', 'ss -lntp'], 'used_memory_refs': [], 'evidence_titles': ['openEuler Python service deployment', 'Python dependency troubleshooting', 'systemd service checklist']}。在文本模式中，这些命令、检查项、执行输出、证据标题和记忆引用都会完整展开，以便下游总结智能体无需读取外部状态即可理解整个执行过程。",
+            "timestamp": "2026-06-06T03:05:28"
           }
         },
         {
           "mode": "text",
           "payload": {
-            "msg_id": "txt-56dea53dc6",
+            "msg_id": "txt-e1e7c641c1",
             "from": "summarizer",
             "to": "runtime",
             "task_id": "A2",
-            "content": "总结智能体完成任务 A2 的最终汇总。结论：生成 Python Web 服务部署脚本: 完成任务拆解、证据检索和执行验证。关键证据包括 openEuler Python service deployment, systemd service checklist, Python dependency troubleshooting。执行产物类型为 deployment_script。 未命中可复用记忆，本轮产出将沉淀为新经验。。沉淀的可复用策略是：部署类任务优先固定 Python 环境、依赖安装命令和运行检查项。。新写入的共享记忆编号为 mem-eceb0a56f2。这条记忆包含来源智能体、创建时间、任务主题、摘要描述、标签、证据链和向量状态，后续关联任务可通过关键词、标签或语义相似度直接复用。",
-            "timestamp": "2026-05-27T09:49:17"
+            "content": "总结智能体完成任务 A2 的最终汇总。结论：生成 Python Web 服务部署脚本: 完成任务拆解、证据检索和执行验证。关键证据包括 openEuler Python service deployment, Python dependency troubleshooting, systemd service checklist。执行产物类型为 deployment_script。 未命中可复用记忆，本轮产出将沉淀为新经验。。沉淀的可复用策略是：部署类任务优先固定 Python 环境、依赖安装命令和运行检查项。。新写入的共享记忆编号为 mem-903de5e8cf。这条记忆包含来源智能体、创建时间、任务主题、摘要描述、标签、证据链和向量状态，后续关联任务可通过关键词、标签或语义相似度直接复用。",
+            "timestamp": "2026-06-06T03:05:28"
           }
         },
         {
           "mode": "text",
           "payload": {
-            "msg_id": "txt-9839ee3a70",
+            "msg_id": "txt-d7f277fcac",
             "from": "planner",
             "to": "retriever",
             "task_id": "A3",
             "content": "任务 A3 的主题是“检查部署依赖和环境问题”。我将先理解用户请求：检查 Python 部署脚本中的解释器、pip、虚拟环境、依赖版本和端口占用风险。。接下来我会安排检索智能体收集相关背景资料、历史经验和证据；然后安排执行智能体根据任务类型运行必要的分析或代码；最后安排总结智能体整合检索证据、执行结果、风险提示和可复用经验，形成可交付结果。为了保持上下文完整，我会在文本模式中完整描述这些步骤、输入、预期输出和依赖关系。",
-            "timestamp": "2026-05-27T09:49:17"
+            "timestamp": "2026-06-06T03:05:28"
           }
         },
         {
           "mode": "text",
           "payload": {
-            "msg_id": "txt-426baa4de6",
+            "msg_id": "txt-d5095a79e5",
             "from": "retriever",
             "to": "executor",
             "task_id": "A3",
             "content": "针对任务 A3“检查部署依赖和环境问题”，检索智能体完成了资料检索。证据 1：Python dependency troubleshooting。内容：Python 部署排障应检查解释器版本、虚拟环境路径、pip 源、依赖锁定文件、端口占用和日志输出，优先保证可重复安装。。标签：Python, venv, dependency。\n证据 2：openEuler Python service deployment。内容：openEuler 24.03 上部署 Python Web 服务时，推荐使用 dnf 安装 python3、python3-pip 和 sqlite，创建 venv 固定依赖版本，并通过 systemd 管理长期运行服务。。标签：openEuler, Python, deployment, systemd。\n证据 3：systemd service checklist。内容：systemd 单元通常包含 WorkingDirectory、ExecStart、Restart、Environment 和 User 字段，部署后使用 systemctl daemon-reload、enable、start、status 验证。。标签：systemd, deployment, testing。本轮没有可复用历史记忆，因此需要完整检索和重新整理证据。为了确保下游智能体不丢失语义，文本模式还会重复转述任务目标、约束条件、检索关键词 检查 Python 部署脚本中的解释器、pip、虚拟环境、依赖版本和端口占用风险。、标签集合 ['Python', 'dependency', 'venv', 'testing']、证据选择理由、后续执行建议和风险提示。这些自然语言说明在多轮协作中会反复出现，是文本基线通信开销较高的主要来源。这些内容将在文本模式中作为完整上下文传递给执行和总结智能体。",
-            "timestamp": "2026-05-27T09:49:17"
+            "timestamp": "2026-06-06T03:05:28"
           }
         },
         {
           "mode": "text",
           "payload": {
-            "msg_id": "txt-c7a1233e67",
+            "msg_id": "txt-332a6f5d7a",
             "from": "executor",
             "to": "summarizer",
             "task_id": "A3",
             "content": "执行智能体处理任务 A3。执行状态：ok。执行输出：generated deployment_script with 5 fields。生成的结构化产物为：{'kind': 'deployment_script', 'commands': ['sudo dnf install -y python3 python3-pip sqlite', 'python3 -m venv .venv', 'source .venv/bin/activate', 'pip install -r requirements.txt', 'python app.py'], 'checks': ['python3 --version', 'pip --version', 'ss -lntp'], 'used_memory_refs': [], 'evidence_titles': ['Python dependency troubleshooting', 'openEuler Python service deployment', 'systemd service checklist']}。在文本模式中，这些命令、检查项、执行输出、证据标题和记忆引用都会完整展开，以便下游总结智能体无需读取外部状态即可理解整个执行过程。",
-            "timestamp": "2026-05-27T09:49:17"
+            "timestamp": "2026-06-06T03:05:28"
           }
         },
         {
           "mode": "text",
           "payload": {
-            "msg_id": "txt-fe8014eedb",
+            "msg_id": "txt-e6d48b4569",
             "from": "summarizer",
             "to": "runtime",
             "task_id": "A3",
-            "content": "总结智能体完成任务 A3 的最终汇总。结论：检查部署依赖和环境问题: 完成任务拆解、证据检索和执行验证。关键证据包括 Python dependency troubleshooting, openEuler Python service deployment, systemd service checklist。执行产物类型为 deployment_script。 未命中可复用记忆，本轮产出将沉淀为新经验。。沉淀的可复用策略是：部署类任务优先固定 Python 环境、依赖安装命令和运行检查项。。新写入的共享记忆编号为 mem-6a57654644。这条记忆包含来源智能体、创建时间、任务主题、摘要描述、标签、证据链和向量状态，后续关联任务可通过关键词、标签或语义相似度直接复用。",
-            "timestamp": "2026-05-27T09:49:17"
+            "content": "总结智能体完成任务 A3 的最终汇总。结论：检查部署依赖和环境问题: 完成任务拆解、证据检索和执行验证。关键证据包括 Python dependency troubleshooting, openEuler Python service deployment, systemd service checklist。执行产物类型为 deployment_script。 未命中可复用记忆，本轮产出将沉淀为新经验。。沉淀的可复用策略是：部署类任务优先固定 Python 环境、依赖安装命令和运行检查项。。新写入的共享记忆编号为 mem-0b954509a6。这条记忆包含来源智能体、创建时间、任务主题、摘要描述、标签、证据链和向量状态，后续关联任务可通过关键词、标签或语义相似度直接复用。",
+            "timestamp": "2026-06-06T03:05:28"
           }
         }
       ]
@@ -607,66 +681,103 @@
     "text_with_memory": {
       "mode": "text_with_memory",
       "metrics": {
-        "state_bytes": 0,
-        "llm_avg_latency_ms": 0.0,
-        "ipc_round_trip_avg_us": 0.0,
-        "llm_call_count": 0,
-        "mode": "text_with_memory",
-        "execution_count": 10,
-        "protocol_chars": 0,
-        "ipc_send_count": 0,
-        "memory_hit_rate": 0.8,
-        "shm_peak_bytes": 0,
-        "llm_completion_tokens": 0,
         "memory_search_count": 10,
-        "estimated_tokens": 12400,
-        "ipc_round_trip_us_sum": 0,
-        "state_transfer_count": 0,
-        "ipc_bytes_sent": 0,
-        "shm_attach_count": 0,
-        "ipc_recv_count": 0,
-        "text_chars": 22320,
-        "llm_total_tokens": 0,
-        "llm_parse_failures": 0,
-        "retrieval_count": 3,
-        "latency_seconds": 0.418607,
-        "memory_hit_count": 8,
-        "llm_cached_tokens": 0,
-        "llm_prompt_tokens": 0,
-        "message_count": 40,
+        "tasks_completed": 10,
         "shm_alloc_count": 0,
-        "tasks_completed": 10
+        "retrieval_count": 2,
+        "ipc_recv_count": 0,
+        "message_count": 40,
+        "state_transfer_count": 0,
+        "execution_count": 10,
+        "sandbox_failures": 0,
+        "memory_hit_count": 9,
+        "state_bytes": 0,
+        "latency_seconds": 0.591523,
+        "shm_peak_bytes": 0,
+        "memory_hit_rate": 0.9,
+        "shm_attach_count": 0,
+        "ipc_round_trip_us_sum": 0,
+        "ipc_send_count": 0,
+        "llm_call_count": 0,
+        "ipc_bytes_sent": 0,
+        "llm_parse_failures": 0,
+        "llm_model": "",
+        "text_chars": 26615.666667,
+        "estimated_tokens": 14786.666667,
+        "protocol_chars": 0,
+        "llm_total_tokens": 0,
+        "llm_avg_latency_ms": 0.0,
+        "llm_cached_tokens": 0,
+        "mode": "text_with_memory",
+        "llm_prompt_tokens": 0,
+        "llm_completion_tokens": 0,
+        "ipc_round_trip_avg_us": 0.0
       },
       "metrics_std": {
-        "state_bytes": 0.0,
-        "llm_avg_latency_ms": 0.0,
-        "ipc_round_trip_avg_us": 0.0,
-        "llm_call_count": 0.0,
-        "mode": 0,
-        "execution_count": 0.0,
-        "protocol_chars": 0.0,
-        "ipc_send_count": 0.0,
-        "memory_hit_rate": 0.0,
-        "shm_peak_bytes": 0.0,
-        "llm_completion_tokens": 0.0,
         "memory_search_count": 0.0,
-        "estimated_tokens": 0.0,
-        "ipc_round_trip_us_sum": 0.0,
-        "state_transfer_count": 0.0,
-        "ipc_bytes_sent": 0.0,
-        "shm_attach_count": 0.0,
-        "ipc_recv_count": 0.0,
-        "text_chars": 0.0,
-        "llm_total_tokens": 0.0,
-        "llm_parse_failures": 0.0,
-        "retrieval_count": 0.0,
-        "latency_seconds": 0.026507,
-        "memory_hit_count": 0.0,
-        "llm_cached_tokens": 0.0,
-        "llm_prompt_tokens": 0.0,
-        "message_count": 0.0,
+        "tasks_completed": 0.0,
         "shm_alloc_count": 0.0,
-        "tasks_completed": 0.0
+        "retrieval_count": 0.0,
+        "ipc_recv_count": 0.0,
+        "message_count": 0.0,
+        "state_transfer_count": 0.0,
+        "execution_count": 0.0,
+        "sandbox_failures": 0.0,
+        "memory_hit_count": 0.0,
+        "state_bytes": 0.0,
+        "latency_seconds": 0.029661,
+        "shm_peak_bytes": 0.0,
+        "memory_hit_rate": 0.0,
+        "shm_attach_count": 0.0,
+        "ipc_round_trip_us_sum": 0.0,
+        "ipc_send_count": 0.0,
+        "llm_call_count": 0.0,
+        "ipc_bytes_sent": 0.0,
+        "llm_parse_failures": 0.0,
+        "llm_model": 0,
+        "text_chars": 163.967476,
+        "estimated_tokens": 91.221343,
+        "protocol_chars": 0.0,
+        "llm_total_tokens": 0.0,
+        "llm_avg_latency_ms": 0.0,
+        "llm_cached_tokens": 0.0,
+        "mode": 0,
+        "llm_prompt_tokens": 0.0,
+        "llm_completion_tokens": 0.0,
+        "ipc_round_trip_avg_us": 0.0
+      },
+      "metrics_ci95": {
+        "memory_search_count": 0.0,
+        "tasks_completed": 0.0,
+        "shm_alloc_count": 0.0,
+        "retrieval_count": 0.0,
+        "ipc_recv_count": 0.0,
+        "message_count": 0.0,
+        "state_transfer_count": 0.0,
+        "execution_count": 0.0,
+        "sandbox_failures": 0.0,
+        "memory_hit_count": 0.0,
+        "state_bytes": 0.0,
+        "latency_seconds": 0.073688,
+        "shm_peak_bytes": 0.0,
+        "memory_hit_rate": 0.0,
+        "shm_attach_count": 0.0,
+        "ipc_round_trip_us_sum": 0.0,
+        "ipc_send_count": 0.0,
+        "llm_call_count": 0.0,
+        "ipc_bytes_sent": 0.0,
+        "llm_parse_failures": 0.0,
+        "llm_model": 0,
+        "text_chars": 407.350667,
+        "estimated_tokens": 226.624667,
+        "protocol_chars": 0.0,
+        "llm_total_tokens": 0.0,
+        "llm_avg_latency_ms": 0.0,
+        "llm_cached_tokens": 0.0,
+        "mode": 0,
+        "llm_prompt_tokens": 0.0,
+        "llm_completion_tokens": 0.0,
+        "ipc_round_trip_avg_us": 0.0
       },
       "runs": 3,
       "tasks": [
@@ -675,7 +786,7 @@
           "topic": "openEuler 24.03 Python Web 服务部署调研",
           "mode": "text_with_memory",
           "memory_refs": [],
-          "new_memory_id": "mem-b90dd9905e",
+          "new_memory_id": "mem-2577b52757",
           "state_refs": [],
           "summary": "openEuler 24.03 Python Web 服务部署调研: 完成任务拆解、证据检索和执行验证。关键证据包括 openEuler Python service deployment, Python dependency troubleshooting, systemd service checklist。执行产物类型为 deployment_script。 未命中可复用记忆，本轮产出将沉淀为新经验。",
           "skipped_local_retrieval": false
@@ -685,11 +796,11 @@
           "topic": "生成 Python Web 服务部署脚本",
           "mode": "text_with_memory",
           "memory_refs": [
-            "mem-b90dd9905e"
+            "mem-2577b52757"
           ],
-          "new_memory_id": "mem-49b9be4f11",
+          "new_memory_id": "mem-d06d8a4099",
           "state_refs": [],
-          "summary": "生成 Python Web 服务部署脚本: 完成任务拆解、证据检索和执行验证。关键证据包括 openEuler Python service deployment, systemd service checklist, Python dependency troubleshooting。执行产物类型为 deployment_script。 复用了历史记忆 mem-b90dd9905e。",
+          "summary": "生成 Python Web 服务部署脚本: 完成任务拆解、证据检索和执行验证。关键证据包括 openEuler Python service deployment, Python dependency troubleshooting, systemd service checklist。执行产物类型为 deployment_script。 复用了历史记忆 mem-2577b52757。",
           "skipped_local_retrieval": false
         },
         {
@@ -697,12 +808,12 @@
           "topic": "检查部署依赖和环境问题",
           "mode": "text_with_memory",
           "memory_refs": [
-            "mem-b90dd9905e",
-            "mem-49b9be4f11"
+            "mem-2577b52757",
+            "mem-d06d8a4099"
           ],
-          "new_memory_id": "mem-fc264707cd",
+          "new_memory_id": "mem-64bf240f47",
           "state_refs": [],
-          "summary": "检查部署依赖和环境问题: 完成任务拆解、证据检索和执行验证。关键证据包括 无。执行产物类型为 deployment_script。 复用了历史记忆 mem-b90dd9905e, mem-49b9be4f11。",
+          "summary": "检查部署依赖和环境问题: 完成任务拆解、证据检索和执行验证。关键证据包括 无。执行产物类型为 deployment_script。 复用了历史记忆 mem-2577b52757, mem-d06d8a4099。",
           "skipped_local_retrieval": true
         },
         {
@@ -710,13 +821,13 @@
           "topic": "生成 systemd 服务配置",
           "mode": "text_with_memory",
           "memory_refs": [
-            "mem-49b9be4f11",
-            "mem-b90dd9905e",
-            "mem-fc264707cd"
+            "mem-2577b52757",
+            "mem-d06d8a4099",
+            "mem-64bf240f47"
           ],
-          "new_memory_id": "mem-b1eccade0b",
+          "new_memory_id": "mem-86fa1a2d7b",
           "state_refs": [],
-          "summary": "生成 systemd 服务配置: 完成任务拆解、证据检索和执行验证。关键证据包括 无。执行产物类型为 systemd_unit。 复用了历史记忆 mem-49b9be4f11, mem-b90dd9905e, mem-fc264707cd。",
+          "summary": "生成 systemd 服务配置: 完成任务拆解、证据检索和执行验证。关键证据包括 无。执行产物类型为 systemd_unit。 复用了历史记忆 mem-2577b52757, mem-d06d8a4099, mem-64bf240f47。",
           "skipped_local_retrieval": true
         },
         {
@@ -724,37 +835,43 @@
           "topic": "生成完整部署文档",
           "mode": "text_with_memory",
           "memory_refs": [
-            "mem-49b9be4f11",
-            "mem-b90dd9905e",
-            "mem-b1eccade0b"
+            "mem-d06d8a4099",
+            "mem-86fa1a2d7b",
+            "mem-2577b52757",
+            "mem-64bf240f47"
           ],
-          "new_memory_id": "mem-6d965d20ab",
+          "new_memory_id": "mem-24daacf1f6",
           "state_refs": [],
-          "summary": "生成完整部署文档: 完成任务拆解、证据检索和执行验证。关键证据包括 无。执行产物类型为 systemd_unit。 复用了历史记忆 mem-49b9be4f11, mem-b90dd9905e, mem-b1eccade0b。",
+          "summary": "生成完整部署文档: 完成任务拆解、证据检索和执行验证。关键证据包括 无。执行产物类型为 systemd_unit。 复用了历史记忆 mem-d06d8a4099, mem-86fa1a2d7b, mem-2577b52757, mem-64bf240f47。",
           "skipped_local_retrieval": true
         },
         {
           "task_id": "B1",
           "topic": "CSV 数据字段和质量分析",
           "mode": "text_with_memory",
-          "memory_refs": [],
-          "new_memory_id": "mem-69fca61194",
+          "memory_refs": [
+            "mem-86fa1a2d7b",
+            "mem-24daacf1f6"
+          ],
+          "new_memory_id": "mem-105dda7986",
           "state_refs": [],
-          "summary": "CSV 数据字段和质量分析: 完成任务拆解、证据检索和执行验证。关键证据包括 CSV quality analysis, Data cleaning strategy。执行产物类型为 csv_analysis。 未命中可复用记忆，本轮产出将沉淀为新经验。",
-          "skipped_local_retrieval": false
+          "summary": "CSV 数据字段和质量分析: 完成任务拆解、证据检索和执行验证。关键证据包括 无。执行产物类型为 csv_analysis。 复用了历史记忆 mem-86fa1a2d7b, mem-24daacf1f6。",
+          "skipped_local_retrieval": true
         },
         {
           "task_id": "B2",
           "topic": "生成 CSV 数据清洗代码",
           "mode": "text_with_memory",
           "memory_refs": [
-            "mem-69fca61194",
-            "mem-49b9be4f11",
-            "mem-6d965d20ab"
+            "mem-105dda7986",
+            "mem-24daacf1f6",
+            "mem-d06d8a4099",
+            "mem-2577b52757",
+            "mem-64bf240f47"
           ],
-          "new_memory_id": "mem-03914a0cfc",
+          "new_memory_id": "mem-d75a4765eb",
           "state_refs": [],
-          "summary": "生成 CSV 数据清洗代码: 完成任务拆解、证据检索和执行验证。关键证据包括 无。执行产物类型为 csv_analysis。 复用了历史记忆 mem-69fca61194, mem-49b9be4f11, mem-6d965d20ab。",
+          "summary": "生成 CSV 数据清洗代码: 完成任务拆解、证据检索和执行验证。关键证据包括 无。执行产物类型为 csv_analysis。 复用了历史记忆 mem-105dda7986, mem-24daacf1f6, mem-d06d8a4099, mem-2577b52757, mem-64bf240f47。",
           "skipped_local_retrieval": true
         },
         {
@@ -762,13 +879,15 @@
           "topic": "执行统计分析并输出摘要",
           "mode": "text_with_memory",
           "memory_refs": [
-            "mem-69fca61194",
-            "mem-03914a0cfc",
-            "mem-b90dd9905e"
+            "mem-105dda7986",
+            "mem-d75a4765eb",
+            "mem-24daacf1f6",
+            "mem-2577b52757",
+            "mem-d06d8a4099"
           ],
-          "new_memory_id": "mem-de8a890184",
+          "new_memory_id": "mem-f3ae6bf28d",
           "state_refs": [],
-          "summary": "执行统计分析并输出摘要: 完成任务拆解、证据检索和执行验证。关键证据包括 无。执行产物类型为 csv_analysis。 复用了历史记忆 mem-69fca61194, mem-03914a0cfc, mem-b90dd9905e。",
+          "summary": "执行统计分析并输出摘要: 完成任务拆解、证据检索和执行验证。关键证据包括 无。执行产物类型为 csv_analysis。 复用了历史记忆 mem-105dda7986, mem-d75a4765eb, mem-24daacf1f6, mem-2577b52757, mem-d06d8a4099。",
           "skipped_local_retrieval": true
         },
         {
@@ -776,13 +895,15 @@
           "topic": "生成图表和报告结构",
           "mode": "text_with_memory",
           "memory_refs": [
-            "mem-de8a890184",
-            "mem-03914a0cfc",
-            "mem-69fca61194"
+            "mem-f3ae6bf28d",
+            "mem-105dda7986",
+            "mem-d75a4765eb",
+            "mem-24daacf1f6",
+            "mem-86fa1a2d7b"
           ],
-          "new_memory_id": "mem-4f2180da14",
+          "new_memory_id": "mem-2485af66da",
           "state_refs": [],
-          "summary": "生成图表和报告结构: 完成任务拆解、证据检索和执行验证。关键证据包括 无。执行产物类型为 csv_analysis。 复用了历史记忆 mem-de8a890184, mem-03914a0cfc, mem-69fca61194。",
+          "summary": "生成图表和报告结构: 完成任务拆解、证据检索和执行验证。关键证据包括 无。执行产物类型为 csv_analysis。 复用了历史记忆 mem-f3ae6bf28d, mem-105dda7986, mem-d75a4765eb, mem-24daacf1f6, mem-86fa1a2d7b。",
           "skipped_local_retrieval": true
         },
         {
@@ -790,13 +911,15 @@
           "topic": "生成自动化数据分析模板",
           "mode": "text_with_memory",
           "memory_refs": [
-            "mem-4f2180da14",
-            "mem-03914a0cfc",
-            "mem-de8a890184"
+            "mem-2485af66da",
+            "mem-f3ae6bf28d",
+            "mem-d75a4765eb",
+            "mem-24daacf1f6",
+            "mem-105dda7986"
           ],
-          "new_memory_id": "mem-6068b0959a",
+          "new_memory_id": "mem-7c8890dd7a",
           "state_refs": [],
-          "summary": "生成自动化数据分析模板: 完成任务拆解、证据检索和执行验证。关键证据包括 无。执行产物类型为 csv_analysis。 复用了历史记忆 mem-4f2180da14, mem-03914a0cfc, mem-de8a890184。",
+          "summary": "生成自动化数据分析模板: 完成任务拆解、证据检索和执行验证。关键证据包括 无。执行产物类型为 csv_analysis。 复用了历史记忆 mem-2485af66da, mem-f3ae6bf28d, mem-d75a4765eb, mem-24daacf1f6, mem-105dda7986。",
           "skipped_local_retrieval": true
         }
       ],
@@ -804,133 +927,133 @@
         {
           "mode": "text",
           "payload": {
-            "msg_id": "txt-c9a7294e5a",
+            "msg_id": "txt-3c90bcbf17",
             "from": "planner",
             "to": "retriever",
             "task_id": "A1",
             "content": "任务 A1 的主题是“openEuler 24.03 Python Web 服务部署调研”。我将先理解用户请求：调研 openEuler 24.03 LTS SP3 上部署 Python Web 服务的基础流程、依赖和验证步骤。。接下来我会安排检索智能体收集相关背景资料、历史经验和证据；然后安排执行智能体根据任务类型运行必要的分析或代码；最后安排总结智能体整合检索证据、执行结果、风险提示和可复用经验，形成可交付结果。为了保持上下文完整，我会在文本模式中完整描述这些步骤、输入、预期输出和依赖关系。",
-            "timestamp": "2026-05-27T09:49:18"
+            "timestamp": "2026-06-06T03:05:29"
           }
         },
         {
           "mode": "text",
           "payload": {
-            "msg_id": "txt-e4594e648f",
+            "msg_id": "txt-e08c3d264f",
             "from": "retriever",
             "to": "executor",
             "task_id": "A1",
             "content": "针对任务 A1“openEuler 24.03 Python Web 服务部署调研”，检索智能体完成了资料检索。证据 1：openEuler Python service deployment。内容：openEuler 24.03 上部署 Python Web 服务时，推荐使用 dnf 安装 python3、python3-pip 和 sqlite，创建 venv 固定依赖版本，并通过 systemd 管理长期运行服务。。标签：openEuler, Python, deployment, systemd。\n证据 2：Python dependency troubleshooting。内容：Python 部署排障应检查解释器版本、虚拟环境路径、pip 源、依赖锁定文件、端口占用和日志输出，优先保证可重复安装。。标签：Python, venv, dependency。\n证据 3：systemd service checklist。内容：systemd 单元通常包含 WorkingDirectory、ExecStart、Restart、Environment 和 User 字段，部署后使用 systemctl daemon-reload、enable、start、status 验证。。标签：systemd, deployment, testing。本轮没有可复用历史记忆，因此需要完整检索和重新整理证据。为了确保下游智能体不丢失语义，文本模式还会重复转述任务目标、约束条件、检索关键词 调研 openEuler 24.03 LTS SP3 上部署 Python Web 服务的基础流程、依赖和验证步骤。、标签集合 ['openEuler', 'Python', 'deployment', 'venv']、证据选择理由、后续执行建议和风险提示。这些自然语言说明在多轮协作中会反复出现，是文本基线通信开销较高的主要来源。这些内容将在文本模式中作为完整上下文传递给执行和总结智能体。",
-            "timestamp": "2026-05-27T09:49:18"
+            "timestamp": "2026-06-06T03:05:29"
           }
         },
         {
           "mode": "text",
           "payload": {
-            "msg_id": "txt-79a814f590",
+            "msg_id": "txt-198c7080a6",
             "from": "executor",
             "to": "summarizer",
             "task_id": "A1",
             "content": "执行智能体处理任务 A1。执行状态：ok。执行输出：generated deployment_script with 5 fields。生成的结构化产物为：{'kind': 'deployment_script', 'commands': ['sudo dnf install -y python3 python3-pip sqlite', 'python3 -m venv .venv', 'source .venv/bin/activate', 'pip install -r requirements.txt', 'python app.py'], 'checks': ['python3 --version', 'pip --version', 'ss -lntp'], 'used_memory_refs': [], 'evidence_titles': ['openEuler Python service deployment', 'Python dependency troubleshooting', 'systemd service checklist']}。在文本模式中，这些命令、检查项、执行输出、证据标题和记忆引用都会完整展开，以便下游总结智能体无需读取外部状态即可理解整个执行过程。",
-            "timestamp": "2026-05-27T09:49:18"
+            "timestamp": "2026-06-06T03:05:29"
           }
         },
         {
           "mode": "text",
           "payload": {
-            "msg_id": "txt-0ed41ed3ac",
+            "msg_id": "txt-32275aba26",
             "from": "summarizer",
             "to": "runtime",
             "task_id": "A1",
-            "content": "总结智能体完成任务 A1 的最终汇总。结论：openEuler 24.03 Python Web 服务部署调研: 完成任务拆解、证据检索和执行验证。关键证据包括 openEuler Python service deployment, Python dependency troubleshooting, systemd service checklist。执行产物类型为 deployment_script。 未命中可复用记忆，本轮产出将沉淀为新经验。。沉淀的可复用策略是：部署类任务优先固定 Python 环境、依赖安装命令和运行检查项。。新写入的共享记忆编号为 mem-b90dd9905e。这条记忆包含来源智能体、创建时间、任务主题、摘要描述、标签、证据链和向量状态，后续关联任务可通过关键词、标签或语义相似度直接复用。",
-            "timestamp": "2026-05-27T09:49:19"
+            "content": "总结智能体完成任务 A1 的最终汇总。结论：openEuler 24.03 Python Web 服务部署调研: 完成任务拆解、证据检索和执行验证。关键证据包括 openEuler Python service deployment, Python dependency troubleshooting, systemd service checklist。执行产物类型为 deployment_script。 未命中可复用记忆，本轮产出将沉淀为新经验。。沉淀的可复用策略是：部署类任务优先固定 Python 环境、依赖安装命令和运行检查项。。新写入的共享记忆编号为 mem-2577b52757。这条记忆包含来源智能体、创建时间、任务主题、摘要描述、标签、证据链和向量状态，后续关联任务可通过关键词、标签或语义相似度直接复用。",
+            "timestamp": "2026-06-06T03:05:29"
           }
         },
         {
           "mode": "text",
           "payload": {
-            "msg_id": "txt-0cabf136bd",
+            "msg_id": "txt-8184d65e01",
             "from": "planner",
             "to": "retriever",
             "task_id": "A2",
             "content": "任务 A2 的主题是“生成 Python Web 服务部署脚本”。我将先理解用户请求：基于上一轮部署调研，生成可复用的 Python Web 服务部署脚本和检查命令。。接下来我会安排检索智能体收集相关背景资料、历史经验和证据；然后安排执行智能体根据任务类型运行必要的分析或代码；最后安排总结智能体整合检索证据、执行结果、风险提示和可复用经验，形成可交付结果。为了保持上下文完整，我会在文本模式中完整描述这些步骤、输入、预期输出和依赖关系。",
-            "timestamp": "2026-05-27T09:49:19"
+            "timestamp": "2026-06-06T03:05:29"
           }
         },
         {
           "mode": "text",
           "payload": {
-            "msg_id": "txt-e8c46ff588",
+            "msg_id": "txt-e2d4672505",
             "from": "retriever",
             "to": "executor",
             "task_id": "A2",
-            "content": "针对任务 A2“生成 Python Web 服务部署脚本”，检索智能体完成了资料检索。证据 1：openEuler Python service deployment。内容：openEuler 24.03 上部署 Python Web 服务时，推荐使用 dnf 安装 python3、python3-pip 和 sqlite，创建 venv 固定依赖版本，并通过 systemd 管理长期运行服务。。标签：openEuler, Python, deployment, systemd。\n证据 2：systemd service checklist。内容：systemd 单元通常包含 WorkingDirectory、ExecStart、Restart、Environment 和 User 字段，部署后使用 systemctl daemon-reload、enable、start、status 验证。。标签：systemd, deployment, testing。\n证据 3：Python dependency troubleshooting。内容：Python 部署排障应检查解释器版本、虚拟环境路径、pip 源、依赖锁定文件、端口占用和日志输出，优先保证可重复安装。。标签：Python, venv, dependency。历史记忆 1：mem-b90dd9905e，命中原因 keyword，摘要：openEuler 24.03 Python Web 服务部署调研: 完成任务拆解、证据检索和执行验证。关键证据包括 openEuler Python service deployment, Python dependency troubleshooting, systemd service checklist。执行产物类型为 deployment_script。 未命中可复用记忆，本轮产出将沉淀为新经验。 可复用策略：部署类任务优先固定 Python 环境、依赖安装命令和运行检查项。。为了确保下游智能体不丢失语义，文本模式还会重复转述任务目标、约束条件、检索关键词 基于上一轮部署调研，生成可复用的 Python Web 服务部署脚本和检查命令。、标签集合 ['openEuler', 'Python', 'deployment', 'script']、证据选择理由、后续执行建议和风险提示。这些自然语言说明在多轮协作中会反复出现，是文本基线通信开销较高的主要来源。这些内容将在文本模式中作为完整上下文传递给执行和总结智能体。",
-            "timestamp": "2026-05-27T09:49:19"
+            "content": "针对任务 A2“生成 Python Web 服务部署脚本”，检索智能体完成了资料检索。证据 1：openEuler Python service deployment。内容：openEuler 24.03 上部署 Python Web 服务时，推荐使用 dnf 安装 python3、python3-pip 和 sqlite，创建 venv 固定依赖版本，并通过 systemd 管理长期运行服务。。标签：openEuler, Python, deployment, systemd。\n证据 2：Python dependency troubleshooting。内容：Python 部署排障应检查解释器版本、虚拟环境路径、pip 源、依赖锁定文件、端口占用和日志输出，优先保证可重复安装。。标签：Python, venv, dependency。\n证据 3：systemd service checklist。内容：systemd 单元通常包含 WorkingDirectory、ExecStart、Restart、Environment 和 User 字段，部署后使用 systemctl daemon-reload、enable、start、status 验证。。标签：systemd, deployment, testing。历史记忆 1：mem-2577b52757，命中原因 keyword，摘要：openEuler 24.03 Python Web 服务部署调研: 完成任务拆解、证据检索和执行验证。关键证据包括 openEuler Python service deployment, Python dependency troubleshooting, systemd service checklist。执行产物类型为 deployment_script。 未命中可复用记忆，本轮产出将沉淀为新经验。 可复用策略：部署类任务优先固定 Python 环境、依赖安装命令和运行检查项。。为了确保下游智能体不丢失语义，文本模式还会重复转述任务目标、约束条件、检索关键词 基于上一轮部署调研，生成可复用的 Python Web 服务部署脚本和检查命令。、标签集合 ['openEuler', 'Python', 'deployment', 'script']、证据选择理由、后续执行建议和风险提示。这些自然语言说明在多轮协作中会反复出现，是文本基线通信开销较高的主要来源。这些内容将在文本模式中作为完整上下文传递给执行和总结智能体。",
+            "timestamp": "2026-06-06T03:05:29"
           }
         },
         {
           "mode": "text",
           "payload": {
-            "msg_id": "txt-7abd40755e",
+            "msg_id": "txt-25f2517be7",
             "from": "executor",
             "to": "summarizer",
             "task_id": "A2",
-            "content": "执行智能体处理任务 A2。执行状态：ok。执行输出：generated deployment_script with 5 fields。生成的结构化产物为：{'kind': 'deployment_script', 'commands': ['sudo dnf install -y python3 python3-pip sqlite', 'python3 -m venv .venv', 'source .venv/bin/activate', 'pip install -r requirements.txt', 'python app.py'], 'checks': ['python3 --version', 'pip --version', 'ss -lntp'], 'used_memory_refs': ['mem-b90dd9905e'], 'evidence_titles': ['openEuler Python service deployment', 'systemd service checklist', 'Python dependency troubleshooting']}。在文本模式中，这些命令、检查项、执行输出、证据标题和记忆引用都会完整展开，以便下游总结智能体无需读取外部状态即可理解整个执行过程。",
-            "timestamp": "2026-05-27T09:49:19"
+            "content": "执行智能体处理任务 A2。执行状态：ok。执行输出：generated deployment_script with 5 fields。生成的结构化产物为：{'kind': 'deployment_script', 'commands': ['sudo dnf install -y python3 python3-pip sqlite', 'python3 -m venv .venv', 'source .venv/bin/activate', 'pip install -r requirements.txt', 'python app.py'], 'checks': ['python3 --version', 'pip --version', 'ss -lntp'], 'used_memory_refs': ['mem-2577b52757'], 'evidence_titles': ['openEuler Python service deployment', 'Python dependency troubleshooting', 'systemd service checklist']}。在文本模式中，这些命令、检查项、执行输出、证据标题和记忆引用都会完整展开，以便下游总结智能体无需读取外部状态即可理解整个执行过程。",
+            "timestamp": "2026-06-06T03:05:29"
           }
         },
         {
           "mode": "text",
           "payload": {
-            "msg_id": "txt-bc3af8a463",
+            "msg_id": "txt-47f5f5687f",
             "from": "summarizer",
             "to": "runtime",
             "task_id": "A2",
-            "content": "总结智能体完成任务 A2 的最终汇总。结论：生成 Python Web 服务部署脚本: 完成任务拆解、证据检索和执行验证。关键证据包括 openEuler Python service deployment, systemd service checklist, Python dependency troubleshooting。执行产物类型为 deployment_script。 复用了历史记忆 mem-b90dd9905e。。沉淀的可复用策略是：部署类任务优先固定 Python 环境、依赖安装命令和运行检查项。。新写入的共享记忆编号为 mem-49b9be4f11。这条记忆包含来源智能体、创建时间、任务主题、摘要描述、标签、证据链和向量状态，后续关联任务可通过关键词、标签或语义相似度直接复用。",
-            "timestamp": "2026-05-27T09:49:19"
+            "content": "总结智能体完成任务 A2 的最终汇总。结论：生成 Python Web 服务部署脚本: 完成任务拆解、证据检索和执行验证。关键证据包括 openEuler Python service deployment, Python dependency troubleshooting, systemd service checklist。执行产物类型为 deployment_script。 复用了历史记忆 mem-2577b52757。。沉淀的可复用策略是：部署类任务优先固定 Python 环境、依赖安装命令和运行检查项。。新写入的共享记忆编号为 mem-d06d8a4099。这条记忆包含来源智能体、创建时间、任务主题、摘要描述、标签、证据链和向量状态，后续关联任务可通过关键词、标签或语义相似度直接复用。",
+            "timestamp": "2026-06-06T03:05:29"
           }
         },
         {
           "mode": "text",
           "payload": {
-            "msg_id": "txt-879ef78b85",
+            "msg_id": "txt-18551a5821",
             "from": "planner",
             "to": "retriever",
             "task_id": "A3",
             "content": "任务 A3 的主题是“检查部署依赖和环境问题”。我将先理解用户请求：检查 Python 部署脚本中的解释器、pip、虚拟环境、依赖版本和端口占用风险。。接下来我会安排检索智能体收集相关背景资料、历史经验和证据；然后安排执行智能体根据任务类型运行必要的分析或代码；最后安排总结智能体整合检索证据、执行结果、风险提示和可复用经验，形成可交付结果。为了保持上下文完整，我会在文本模式中完整描述这些步骤、输入、预期输出和依赖关系。",
-            "timestamp": "2026-05-27T09:49:19"
+            "timestamp": "2026-06-06T03:05:29"
           }
         },
         {
           "mode": "text",
           "payload": {
-            "msg_id": "txt-5a8b1bb9d2",
+            "msg_id": "txt-beb6bc4a1f",
             "from": "retriever",
             "to": "executor",
             "task_id": "A3",
-            "content": "针对任务 A3“检查部署依赖和环境问题”，检索智能体完成了资料检索。历史记忆 1：mem-b90dd9905e，命中原因 keyword，摘要：openEuler 24.03 Python Web 服务部署调研: 完成任务拆解、证据检索和执行验证。关键证据包括 openEuler Python service deployment, Python dependency troubleshooting, systemd service checklist。执行产物类型为 deployment_script。 未命中可复用记忆，本轮产出将沉淀为新经验。 可复用策略：部署类任务优先固定 Python 环境、依赖安装命令和运行检查项。。\n历史记忆 2：mem-49b9be4f11，命中原因 keyword，摘要：生成 Python Web 服务部署脚本: 完成任务拆解、证据检索和执行验证。关键证据包括 openEuler Python service deployment, systemd service checklist, Python dependency troubleshooting。执行产物类型为 deployment_script。 复用了历史记忆 mem-b90dd9905e。 可复用策略：部署类任务优先固定 Python 环境、依赖安装命令和运行检查项。。为了确保下游智能体不丢失语义，文本模式还会重复转述任务目标、约束条件、检索关键词 检查 Python 部署脚本中的解释器、pip、虚拟环境、依赖版本和端口占用风险。、标签集合 ['Python', 'dependency', 'venv', 'testing']、证据选择理由、后续执行建议和风险提示。这些自然语言说明在多轮协作中会反复出现，是文本基线通信开销较高的主要来源。这些内容将在文本模式中作为完整上下文传递给执行和总结智能体。",
-            "timestamp": "2026-05-27T09:49:19"
+            "content": "针对任务 A3“检查部署依赖和环境问题”，检索智能体完成了资料检索。历史记忆 1：mem-2577b52757，命中原因 keyword，摘要：openEuler 24.03 Python Web 服务部署调研: 完成任务拆解、证据检索和执行验证。关键证据包括 openEuler Python service deployment, Python dependency troubleshooting, systemd service checklist。执行产物类型为 deployment_script。 未命中可复用记忆，本轮产出将沉淀为新经验。 可复用策略：部署类任务优先固定 Python 环境、依赖安装命令和运行检查项。。\n历史记忆 2：mem-d06d8a4099，命中原因 keyword，摘要：生成 Python Web 服务部署脚本: 完成任务拆解、证据检索和执行验证。关键证据包括 openEuler Python service deployment, Python dependency troubleshooting, systemd service checklist。执行产物类型为 deployment_script。 复用了历史记忆 mem-2577b52757。 可复用策略：部署类任务优先固定 Python 环境、依赖安装命令和运行检查项。。为了确保下游智能体不丢失语义，文本模式还会重复转述任务目标、约束条件、检索关键词 检查 Python 部署脚本中的解释器、pip、虚拟环境、依赖版本和端口占用风险。、标签集合 ['Python', 'dependency', 'venv', 'testing']、证据选择理由、后续执行建议和风险提示。这些自然语言说明在多轮协作中会反复出现，是文本基线通信开销较高的主要来源。这些内容将在文本模式中作为完整上下文传递给执行和总结智能体。",
+            "timestamp": "2026-06-06T03:05:29"
           }
         },
         {
           "mode": "text",
           "payload": {
-            "msg_id": "txt-6cbaf0d592",
+            "msg_id": "txt-ff4aa39318",
             "from": "executor",
             "to": "summarizer",
             "task_id": "A3",
-            "content": "执行智能体处理任务 A3。执行状态：ok。执行输出：generated deployment_script with 5 fields。生成的结构化产物为：{'kind': 'deployment_script', 'commands': ['sudo dnf install -y python3 python3-pip sqlite', 'python3 -m venv .venv', 'source .venv/bin/activate', 'pip install -r requirements.txt', 'python app.py'], 'checks': ['python3 --version', 'pip --version', 'ss -lntp'], 'used_memory_refs': ['mem-b90dd9905e', 'mem-49b9be4f11'], 'evidence_titles': []}。在文本模式中，这些命令、检查项、执行输出、证据标题和记忆引用都会完整展开，以便下游总结智能体无需读取外部状态即可理解整个执行过程。",
-            "timestamp": "2026-05-27T09:49:19"
+            "content": "执行智能体处理任务 A3。执行状态：ok。执行输出：generated deployment_script with 5 fields。生成的结构化产物为：{'kind': 'deployment_script', 'commands': ['sudo dnf install -y python3 python3-pip sqlite', 'python3 -m venv .venv', 'source .venv/bin/activate', 'pip install -r requirements.txt', 'python app.py'], 'checks': ['python3 --version', 'pip --version', 'ss -lntp'], 'used_memory_refs': ['mem-2577b52757', 'mem-d06d8a4099'], 'evidence_titles': []}。在文本模式中，这些命令、检查项、执行输出、证据标题和记忆引用都会完整展开，以便下游总结智能体无需读取外部状态即可理解整个执行过程。",
+            "timestamp": "2026-06-06T03:05:29"
           }
         },
         {
           "mode": "text",
           "payload": {
-            "msg_id": "txt-e6a7838261",
+            "msg_id": "txt-89c5ee31e7",
             "from": "summarizer",
             "to": "runtime",
             "task_id": "A3",
-            "content": "总结智能体完成任务 A3 的最终汇总。结论：检查部署依赖和环境问题: 完成任务拆解、证据检索和执行验证。关键证据包括 无。执行产物类型为 deployment_script。 复用了历史记忆 mem-b90dd9905e, mem-49b9be4f11。。沉淀的可复用策略是：部署类任务优先固定 Python 环境、依赖安装命令和运行检查项。。新写入的共享记忆编号为 mem-fc264707cd。这条记忆包含来源智能体、创建时间、任务主题、摘要描述、标签、证据链和向量状态，后续关联任务可通过关键词、标签或语义相似度直接复用。",
-            "timestamp": "2026-05-27T09:49:19"
+            "content": "总结智能体完成任务 A3 的最终汇总。结论：检查部署依赖和环境问题: 完成任务拆解、证据检索和执行验证。关键证据包括 无。执行产物类型为 deployment_script。 复用了历史记忆 mem-2577b52757, mem-d06d8a4099。。沉淀的可复用策略是：部署类任务优先固定 Python 环境、依赖安装命令和运行检查项。。新写入的共享记忆编号为 mem-64bf240f47。这条记忆包含来源智能体、创建时间、任务主题、摘要描述、标签、证据链和向量状态，后续关联任务可通过关键词、标签或语义相似度直接复用。",
+            "timestamp": "2026-06-06T03:05:29"
           }
         }
       ],
@@ -938,10 +1061,18 @@
         "summary": {
           "scored_tasks": 8,
           "total_tasks_with_gold": 8,
-          "macro_precision_at_3": 0.875,
-          "macro_recall_at_3": 0.8875,
-          "macro_f1_at_3": 0.8455,
+          "macro_precision_at_k": 1.0,
+          "macro_recall_at_k": 1.0,
+          "macro_f1_at_k": 1.0,
           "mrr": 1.0
+        },
+        "summary_std": {
+          "scored_tasks": 0.0,
+          "total_tasks_with_gold": 0.0,
+          "macro_precision_at_k": 0.0,
+          "macro_recall_at_k": 0.0,
+          "macro_f1_at_k": 0.0,
+          "mrr": 0.0
         },
         "per_task": [
           {
@@ -954,14 +1085,18 @@
           },
           {
             "task_id": "A2",
+            "k": 1,
             "gold_prior_task_ids": [
               "A1"
             ],
             "gold_memory_ids": [
-              "mem-b90dd9905e"
+              "mem-2577b52757"
             ],
             "retrieved": [
-              "mem-b90dd9905e"
+              "mem-2577b52757"
+            ],
+            "retrieved_at_k": [
+              "mem-2577b52757"
             ],
             "tp": 1,
             "precision": 1.0,
@@ -972,17 +1107,22 @@
           },
           {
             "task_id": "A3",
+            "k": 2,
             "gold_prior_task_ids": [
               "A1",
               "A2"
             ],
             "gold_memory_ids": [
-              "mem-49b9be4f11",
-              "mem-b90dd9905e"
+              "mem-2577b52757",
+              "mem-d06d8a4099"
             ],
             "retrieved": [
-              "mem-b90dd9905e",
-              "mem-49b9be4f11"
+              "mem-2577b52757",
+              "mem-d06d8a4099"
+            ],
+            "retrieved_at_k": [
+              "mem-2577b52757",
+              "mem-d06d8a4099"
             ],
             "tp": 2,
             "precision": 1.0,
@@ -993,20 +1133,26 @@
           },
           {
             "task_id": "A4",
+            "k": 3,
             "gold_prior_task_ids": [
               "A1",
               "A2",
               "A3"
             ],
             "gold_memory_ids": [
-              "mem-49b9be4f11",
-              "mem-b90dd9905e",
-              "mem-fc264707cd"
+              "mem-2577b52757",
+              "mem-64bf240f47",
+              "mem-d06d8a4099"
             ],
             "retrieved": [
-              "mem-49b9be4f11",
-              "mem-b90dd9905e",
-              "mem-fc264707cd"
+              "mem-2577b52757",
+              "mem-d06d8a4099",
+              "mem-64bf240f47"
+            ],
+            "retrieved_at_k": [
+              "mem-2577b52757",
+              "mem-d06d8a4099",
+              "mem-64bf240f47"
             ],
             "tp": 3,
             "precision": 1.0,
@@ -1017,6 +1163,7 @@
           },
           {
             "task_id": "A5",
+            "k": 4,
             "gold_prior_task_ids": [
               "A1",
               "A2",
@@ -1024,20 +1171,27 @@
               "A4"
             ],
             "gold_memory_ids": [
-              "mem-49b9be4f11",
-              "mem-b1eccade0b",
-              "mem-b90dd9905e",
-              "mem-fc264707cd"
+              "mem-2577b52757",
+              "mem-64bf240f47",
+              "mem-86fa1a2d7b",
+              "mem-d06d8a4099"
             ],
             "retrieved": [
-              "mem-49b9be4f11",
-              "mem-b90dd9905e",
-              "mem-b1eccade0b"
+              "mem-d06d8a4099",
+              "mem-86fa1a2d7b",
+              "mem-2577b52757",
+              "mem-64bf240f47"
             ],
-            "tp": 3,
+            "retrieved_at_k": [
+              "mem-d06d8a4099",
+              "mem-86fa1a2d7b",
+              "mem-2577b52757",
+              "mem-64bf240f47"
+            ],
+            "tp": 4,
             "precision": 1.0,
-            "recall": 0.75,
-            "f1": 0.8571,
+            "recall": 1.0,
+            "f1": 1.0,
             "reciprocal_rank": 1.0,
             "skipped": false
           },
@@ -1045,54 +1199,71 @@
             "task_id": "B1",
             "gold_prior_task_ids": [],
             "gold_memory_ids": [],
-            "retrieved": [],
+            "retrieved": [
+              "mem-86fa1a2d7b",
+              "mem-24daacf1f6"
+            ],
             "skipped": true,
             "reason": "cold start (no gold prior)"
           },
           {
             "task_id": "B2",
+            "k": 1,
             "gold_prior_task_ids": [
               "B1"
             ],
             "gold_memory_ids": [
-              "mem-69fca61194"
+              "mem-105dda7986"
             ],
             "retrieved": [
-              "mem-69fca61194",
-              "mem-49b9be4f11",
-              "mem-6d965d20ab"
+              "mem-105dda7986",
+              "mem-24daacf1f6",
+              "mem-d06d8a4099",
+              "mem-2577b52757",
+              "mem-64bf240f47"
+            ],
+            "retrieved_at_k": [
+              "mem-105dda7986"
             ],
             "tp": 1,
-            "precision": 0.3333,
+            "precision": 1.0,
             "recall": 1.0,
-            "f1": 0.5,
+            "f1": 1.0,
             "reciprocal_rank": 1.0,
             "skipped": false
           },
           {
             "task_id": "B3",
+            "k": 2,
             "gold_prior_task_ids": [
               "B1",
               "B2"
             ],
             "gold_memory_ids": [
-              "mem-03914a0cfc",
-              "mem-69fca61194"
+              "mem-105dda7986",
+              "mem-d75a4765eb"
             ],
             "retrieved": [
-              "mem-69fca61194",
-              "mem-03914a0cfc",
-              "mem-b90dd9905e"
+              "mem-105dda7986",
+              "mem-d75a4765eb",
+              "mem-24daacf1f6",
+              "mem-2577b52757",
+              "mem-d06d8a4099"
+            ],
+            "retrieved_at_k": [
+              "mem-105dda7986",
+              "mem-d75a4765eb"
             ],
             "tp": 2,
-            "precision": 0.6667,
+            "precision": 1.0,
             "recall": 1.0,
-            "f1": 0.8,
+            "f1": 1.0,
             "reciprocal_rank": 1.0,
             "skipped": false
           },
           {
             "task_id": "B4",
+            "k": 4,
             "gold_prior_task_ids": [
               "B1",
               "B2",
@@ -1100,25 +1271,34 @@
               "A5"
             ],
             "gold_memory_ids": [
-              "mem-03914a0cfc",
-              "mem-69fca61194",
-              "mem-6d965d20ab",
-              "mem-de8a890184"
+              "mem-105dda7986",
+              "mem-24daacf1f6",
+              "mem-d75a4765eb",
+              "mem-f3ae6bf28d"
             ],
             "retrieved": [
-              "mem-de8a890184",
-              "mem-03914a0cfc",
-              "mem-69fca61194"
+              "mem-f3ae6bf28d",
+              "mem-105dda7986",
+              "mem-d75a4765eb",
+              "mem-24daacf1f6",
+              "mem-86fa1a2d7b"
             ],
-            "tp": 3,
+            "retrieved_at_k": [
+              "mem-f3ae6bf28d",
+              "mem-105dda7986",
+              "mem-d75a4765eb",
+              "mem-24daacf1f6"
+            ],
+            "tp": 4,
             "precision": 1.0,
-            "recall": 0.75,
-            "f1": 0.8571,
+            "recall": 1.0,
+            "f1": 1.0,
             "reciprocal_rank": 1.0,
             "skipped": false
           },
           {
             "task_id": "B5",
+            "k": 5,
             "gold_prior_task_ids": [
               "B1",
               "B2",
@@ -1127,90 +1307,137 @@
               "A5"
             ],
             "gold_memory_ids": [
-              "mem-03914a0cfc",
-              "mem-4f2180da14",
-              "mem-69fca61194",
-              "mem-6d965d20ab",
-              "mem-de8a890184"
+              "mem-105dda7986",
+              "mem-2485af66da",
+              "mem-24daacf1f6",
+              "mem-d75a4765eb",
+              "mem-f3ae6bf28d"
             ],
             "retrieved": [
-              "mem-4f2180da14",
-              "mem-03914a0cfc",
-              "mem-de8a890184"
+              "mem-2485af66da",
+              "mem-f3ae6bf28d",
+              "mem-d75a4765eb",
+              "mem-24daacf1f6",
+              "mem-105dda7986"
             ],
-            "tp": 3,
+            "retrieved_at_k": [
+              "mem-2485af66da",
+              "mem-f3ae6bf28d",
+              "mem-d75a4765eb",
+              "mem-24daacf1f6",
+              "mem-105dda7986"
+            ],
+            "tp": 5,
             "precision": 1.0,
-            "recall": 0.6,
-            "f1": 0.75,
+            "recall": 1.0,
+            "f1": 1.0,
             "reciprocal_rank": 1.0,
             "skipped": false
           }
-        ]
+        ],
+        "runs": 3
       }
     },
     "protocol_no_memory": {
       "mode": "protocol_no_memory",
       "metrics": {
-        "state_bytes": 25600,
-        "llm_avg_latency_ms": 0.0,
-        "ipc_round_trip_avg_us": 0.0,
-        "llm_call_count": 0,
-        "mode": "protocol_no_memory",
-        "execution_count": 10,
-        "protocol_chars": 15379,
-        "ipc_send_count": 0,
-        "memory_hit_rate": 0.0,
-        "shm_peak_bytes": 0,
-        "llm_completion_tokens": 0,
         "memory_search_count": 0,
-        "estimated_tokens": 8544,
-        "ipc_round_trip_us_sum": 0,
-        "state_transfer_count": 40,
-        "ipc_bytes_sent": 0,
-        "shm_attach_count": 0,
-        "ipc_recv_count": 0,
-        "text_chars": 0,
-        "llm_total_tokens": 0,
-        "llm_parse_failures": 0,
-        "retrieval_count": 10,
-        "latency_seconds": 0.175716,
-        "memory_hit_count": 0,
-        "llm_cached_tokens": 0,
-        "llm_prompt_tokens": 0,
-        "message_count": 44,
+        "tasks_completed": 10,
         "shm_alloc_count": 0,
-        "tasks_completed": 10
+        "retrieval_count": 10,
+        "ipc_recv_count": 0,
+        "message_count": 44,
+        "state_transfer_count": 40,
+        "execution_count": 10,
+        "sandbox_failures": 0,
+        "memory_hit_count": 0,
+        "state_bytes": 25600,
+        "latency_seconds": 0.458832,
+        "shm_peak_bytes": 0,
+        "memory_hit_rate": 0.0,
+        "shm_attach_count": 0,
+        "ipc_round_trip_us_sum": 0,
+        "ipc_send_count": 0,
+        "llm_call_count": 0,
+        "ipc_bytes_sent": 0,
+        "llm_parse_failures": 0,
+        "llm_model": "",
+        "text_chars": 0,
+        "estimated_tokens": 8544,
+        "protocol_chars": 15380,
+        "llm_total_tokens": 0,
+        "llm_avg_latency_ms": 0.0,
+        "llm_cached_tokens": 0,
+        "mode": "protocol_no_memory",
+        "llm_prompt_tokens": 0,
+        "llm_completion_tokens": 0,
+        "ipc_round_trip_avg_us": 0.0
       },
       "metrics_std": {
-        "state_bytes": 0.0,
-        "llm_avg_latency_ms": 0.0,
-        "ipc_round_trip_avg_us": 0.0,
-        "llm_call_count": 0.0,
-        "mode": 0,
-        "execution_count": 0.0,
-        "protocol_chars": 0.0,
-        "ipc_send_count": 0.0,
-        "memory_hit_rate": 0.0,
-        "shm_peak_bytes": 0.0,
-        "llm_completion_tokens": 0.0,
         "memory_search_count": 0.0,
-        "estimated_tokens": 0.0,
-        "ipc_round_trip_us_sum": 0.0,
-        "state_transfer_count": 0.0,
-        "ipc_bytes_sent": 0.0,
-        "shm_attach_count": 0.0,
-        "ipc_recv_count": 0.0,
-        "text_chars": 0.0,
-        "llm_total_tokens": 0.0,
-        "llm_parse_failures": 0.0,
-        "retrieval_count": 0.0,
-        "latency_seconds": 0.020784,
-        "memory_hit_count": 0.0,
-        "llm_cached_tokens": 0.0,
-        "llm_prompt_tokens": 0.0,
-        "message_count": 0.0,
+        "tasks_completed": 0.0,
         "shm_alloc_count": 0.0,
-        "tasks_completed": 0.0
+        "retrieval_count": 0.0,
+        "ipc_recv_count": 0.0,
+        "message_count": 0.0,
+        "state_transfer_count": 0.0,
+        "execution_count": 0.0,
+        "sandbox_failures": 0.0,
+        "memory_hit_count": 0.0,
+        "state_bytes": 0.0,
+        "latency_seconds": 0.011159,
+        "shm_peak_bytes": 0.0,
+        "memory_hit_rate": 0.0,
+        "shm_attach_count": 0.0,
+        "ipc_round_trip_us_sum": 0.0,
+        "ipc_send_count": 0.0,
+        "llm_call_count": 0.0,
+        "ipc_bytes_sent": 0.0,
+        "llm_parse_failures": 0.0,
+        "llm_model": 0,
+        "text_chars": 0.0,
+        "estimated_tokens": 0.0,
+        "protocol_chars": 0.0,
+        "llm_total_tokens": 0.0,
+        "llm_avg_latency_ms": 0.0,
+        "llm_cached_tokens": 0.0,
+        "mode": 0,
+        "llm_prompt_tokens": 0.0,
+        "llm_completion_tokens": 0.0,
+        "ipc_round_trip_avg_us": 0.0
+      },
+      "metrics_ci95": {
+        "memory_search_count": 0.0,
+        "tasks_completed": 0.0,
+        "shm_alloc_count": 0.0,
+        "retrieval_count": 0.0,
+        "ipc_recv_count": 0.0,
+        "message_count": 0.0,
+        "state_transfer_count": 0.0,
+        "execution_count": 0.0,
+        "sandbox_failures": 0.0,
+        "memory_hit_count": 0.0,
+        "state_bytes": 0.0,
+        "latency_seconds": 0.027722,
+        "shm_peak_bytes": 0.0,
+        "memory_hit_rate": 0.0,
+        "shm_attach_count": 0.0,
+        "ipc_round_trip_us_sum": 0.0,
+        "ipc_send_count": 0.0,
+        "llm_call_count": 0.0,
+        "ipc_bytes_sent": 0.0,
+        "llm_parse_failures": 0.0,
+        "llm_model": 0,
+        "text_chars": 0.0,
+        "estimated_tokens": 0.0,
+        "protocol_chars": 0.0,
+        "llm_total_tokens": 0.0,
+        "llm_avg_latency_ms": 0.0,
+        "llm_cached_tokens": 0.0,
+        "mode": 0,
+        "llm_prompt_tokens": 0.0,
+        "llm_completion_tokens": 0.0,
+        "ipc_round_trip_avg_us": 0.0
       },
       "runs": 3,
       "tasks": [
@@ -1221,9 +1448,9 @@
           "memory_refs": [],
           "new_memory_id": "",
           "state_refs": [
-            "state-609c2675a3",
-            "state-d8888602c6",
-            "state-33cd80a3bf"
+            "state-8771c81f6f",
+            "state-866f08c86f",
+            "state-368eed4a82"
           ],
           "summary": "openEuler 24.03 Python Web 服务部署调研: 完成任务拆解、证据检索和执行验证。关键证据包括 openEuler Python service deployment, Python dependency troubleshooting, systemd service checklist。执行产物类型为 deployment_script。 未命中可复用记忆，本轮产出将沉淀为新经验。",
           "skipped_local_retrieval": false
@@ -1235,11 +1462,11 @@
           "memory_refs": [],
           "new_memory_id": "",
           "state_refs": [
-            "state-f5ed4b5d11",
-            "state-c3d00c912a",
-            "state-82bdf0cfb1"
+            "state-fa1b3aea83",
+            "state-9f5a612b77",
+            "state-edb0b162ff"
           ],
-          "summary": "生成 Python Web 服务部署脚本: 完成任务拆解、证据检索和执行验证。关键证据包括 openEuler Python service deployment, systemd service checklist, Python dependency troubleshooting。执行产物类型为 deployment_script。 未命中可复用记忆，本轮产出将沉淀为新经验。",
+          "summary": "生成 Python Web 服务部署脚本: 完成任务拆解、证据检索和执行验证。关键证据包括 openEuler Python service deployment, Python dependency troubleshooting, systemd service checklist。执行产物类型为 deployment_script。 未命中可复用记忆，本轮产出将沉淀为新经验。",
           "skipped_local_retrieval": false
         },
         {
@@ -1249,9 +1476,9 @@
           "memory_refs": [],
           "new_memory_id": "",
           "state_refs": [
-            "state-2300f28f9a",
-            "state-cf29480961",
-            "state-7119d9f403"
+            "state-36e42761a4",
+            "state-9262471010",
+            "state-682d4a21d6"
           ],
           "summary": "检查部署依赖和环境问题: 完成任务拆解、证据检索和执行验证。关键证据包括 Python dependency troubleshooting, openEuler Python service deployment, systemd service checklist。执行产物类型为 deployment_script。 未命中可复用记忆，本轮产出将沉淀为新经验。",
           "skipped_local_retrieval": false
@@ -1263,11 +1490,11 @@
           "memory_refs": [],
           "new_memory_id": "",
           "state_refs": [
-            "state-dda28284e4",
-            "state-6d261fc467",
-            "state-90bfd501c5"
+            "state-16b1cb8706",
+            "state-72160c1d4c",
+            "state-155dd25aeb"
           ],
-          "summary": "生成 systemd 服务配置: 完成任务拆解、证据检索和执行验证。关键证据包括 openEuler Python service deployment, systemd service checklist, Python dependency troubleshooting。执行产物类型为 systemd_unit。 未命中可复用记忆，本轮产出将沉淀为新经验。",
+          "summary": "生成 systemd 服务配置: 完成任务拆解、证据检索和执行验证。关键证据包括 systemd service checklist, openEuler Python service deployment, Python dependency troubleshooting。执行产物类型为 systemd_unit。 未命中可复用记忆，本轮产出将沉淀为新经验。",
           "skipped_local_retrieval": false
         },
         {
@@ -1277,9 +1504,9 @@
           "memory_refs": [],
           "new_memory_id": "",
           "state_refs": [
-            "state-bc14390ca1",
-            "state-554b9d5016",
-            "state-4d41a91d0c"
+            "state-343aeaa173",
+            "state-39ce52fd82",
+            "state-ba83c1a69b"
           ],
           "summary": "生成完整部署文档: 完成任务拆解、证据检索和执行验证。关键证据包括 openEuler Python service deployment, systemd service checklist, Python dependency troubleshooting。执行产物类型为 systemd_unit。 未命中可复用记忆，本轮产出将沉淀为新经验。",
           "skipped_local_retrieval": false
@@ -1291,11 +1518,11 @@
           "memory_refs": [],
           "new_memory_id": "",
           "state_refs": [
-            "state-c9efab516d",
-            "state-55caa75918",
-            "state-235199ebd2"
+            "state-95a8bdcc57",
+            "state-5b60cdda83",
+            "state-a2935ebca2"
           ],
-          "summary": "CSV 数据字段和质量分析: 完成任务拆解、证据检索和执行验证。关键证据包括 CSV quality analysis, Data cleaning strategy。执行产物类型为 csv_analysis。 未命中可复用记忆，本轮产出将沉淀为新经验。",
+          "summary": "CSV 数据字段和质量分析: 完成任务拆解、证据检索和执行验证。关键证据包括 CSV quality analysis, Data cleaning strategy, Report generation pattern。执行产物类型为 csv_analysis。 未命中可复用记忆，本轮产出将沉淀为新经验。",
           "skipped_local_retrieval": false
         },
         {
@@ -1305,11 +1532,11 @@
           "memory_refs": [],
           "new_memory_id": "",
           "state_refs": [
-            "state-23c3c9ae4a",
-            "state-9afdb11294",
-            "state-43fa7c6e16"
+            "state-03b21f5d31",
+            "state-d9c3b17d5f",
+            "state-becffa6c7f"
           ],
-          "summary": "生成 CSV 数据清洗代码: 完成任务拆解、证据检索和执行验证。关键证据包括 Data cleaning strategy, CSV quality analysis, openEuler Python service deployment。执行产物类型为 csv_analysis。 未命中可复用记忆，本轮产出将沉淀为新经验。",
+          "summary": "生成 CSV 数据清洗代码: 完成任务拆解、证据检索和执行验证。关键证据包括 Data cleaning strategy, CSV quality analysis, Python dependency troubleshooting。执行产物类型为 csv_analysis。 未命中可复用记忆，本轮产出将沉淀为新经验。",
           "skipped_local_retrieval": false
         },
         {
@@ -1319,11 +1546,11 @@
           "memory_refs": [],
           "new_memory_id": "",
           "state_refs": [
-            "state-c8f4a3af4d",
-            "state-32037a0828",
-            "state-0b62874936"
+            "state-b46eb39c56",
+            "state-047fc31b1b",
+            "state-fdcd933366"
           ],
-          "summary": "执行统计分析并输出摘要: 完成任务拆解、证据检索和执行验证。关键证据包括 CSV quality analysis, Data cleaning strategy, openEuler Python service deployment。执行产物类型为 csv_analysis。 未命中可复用记忆，本轮产出将沉淀为新经验。",
+          "summary": "执行统计分析并输出摘要: 完成任务拆解、证据检索和执行验证。关键证据包括 CSV quality analysis, Data cleaning strategy, Report generation pattern。执行产物类型为 csv_analysis。 未命中可复用记忆，本轮产出将沉淀为新经验。",
           "skipped_local_retrieval": false
         },
         {
@@ -1333,9 +1560,9 @@
           "memory_refs": [],
           "new_memory_id": "",
           "state_refs": [
-            "state-b7797d284e",
-            "state-deb544204e",
-            "state-e817f61ff5"
+            "state-21d368d782",
+            "state-82b9cf4ba9",
+            "state-4dbac62d49"
           ],
           "summary": "生成图表和报告结构: 完成任务拆解、证据检索和执行验证。关键证据包括 Report generation pattern, CSV quality analysis, Data cleaning strategy。执行产物类型为 csv_analysis。 未命中可复用记忆，本轮产出将沉淀为新经验。",
           "skipped_local_retrieval": false
@@ -1347,11 +1574,11 @@
           "memory_refs": [],
           "new_memory_id": "",
           "state_refs": [
-            "state-a7ef06d4e9",
-            "state-a8a846e1ec",
-            "state-06991aaf03"
+            "state-8de1658081",
+            "state-afaf2396cd",
+            "state-1ed89e43eb"
           ],
-          "summary": "生成自动化数据分析模板: 完成任务拆解、证据检索和执行验证。关键证据包括 Data cleaning strategy, Report generation pattern, openEuler Python service deployment。执行产物类型为 csv_analysis。 未命中可复用记忆，本轮产出将沉淀为新经验。",
+          "summary": "生成自动化数据分析模板: 完成任务拆解、证据检索和执行验证。关键证据包括 Report generation pattern, Data cleaning strategy, CSV quality analysis。执行产物类型为 csv_analysis。 未命中可复用记忆，本轮产出将沉淀为新经验。",
           "skipped_local_retrieval": false
         }
       ],
@@ -1359,7 +1586,7 @@
         {
           "mode": "protocol",
           "payload": {
-            "msg_id": "msg-634d2afdc7",
+            "msg_id": "msg-c4ac560e6c",
             "task_id": "runtime",
             "from": "planner",
             "to": "runtime",
@@ -1375,13 +1602,13 @@
             "capability_required": [],
             "state_refs": [],
             "memory_refs": [],
-            "timestamp": "2026-05-27T09:49:19"
+            "timestamp": "2026-06-06T03:05:31"
           }
         },
         {
           "mode": "protocol",
           "payload": {
-            "msg_id": "msg-e83e4b5808",
+            "msg_id": "msg-e9e4e7f6a2",
             "task_id": "runtime",
             "from": "retriever",
             "to": "runtime",
@@ -1397,13 +1624,13 @@
             "capability_required": [],
             "state_refs": [],
             "memory_refs": [],
-            "timestamp": "2026-05-27T09:49:19"
+            "timestamp": "2026-06-06T03:05:31"
           }
         },
         {
           "mode": "protocol",
           "payload": {
-            "msg_id": "msg-1f7b847673",
+            "msg_id": "msg-ef219477be",
             "task_id": "runtime",
             "from": "executor",
             "to": "runtime",
@@ -1419,13 +1646,13 @@
             "capability_required": [],
             "state_refs": [],
             "memory_refs": [],
-            "timestamp": "2026-05-27T09:49:19"
+            "timestamp": "2026-06-06T03:05:31"
           }
         },
         {
           "mode": "protocol",
           "payload": {
-            "msg_id": "msg-508ef939bd",
+            "msg_id": "msg-940a9cb120",
             "task_id": "runtime",
             "from": "summarizer",
             "to": "runtime",
@@ -1441,13 +1668,13 @@
             "capability_required": [],
             "state_refs": [],
             "memory_refs": [],
-            "timestamp": "2026-05-27T09:49:19"
+            "timestamp": "2026-06-06T03:05:31"
           }
         },
         {
           "mode": "protocol",
           "payload": {
-            "msg_id": "msg-500d41533f",
+            "msg_id": "msg-6136696758",
             "task_id": "A1",
             "from": "planner",
             "to": "runtime",
@@ -1464,33 +1691,33 @@
               "task_decomposition"
             ],
             "state_refs": [
-              "state-609c2675a3"
+              "state-8771c81f6f"
             ],
             "memory_refs": [],
-            "timestamp": "2026-05-27T09:49:19"
+            "timestamp": "2026-06-06T03:05:31"
           }
         },
         {
           "mode": "protocol",
           "payload": {
-            "msg_id": "msg-a93a9569a5",
+            "msg_id": "msg-ca29793af8",
             "task_id": "A1",
             "from": "retriever",
             "to": "executor",
             "action": "retrieve.result",
             "params": {
               "query": "调研 openEuler 24.03 LTS SP3 上部署 Python Web 服务的基础流程、依赖和验证步骤。",
-              "top_k": 3,
+              "top_k": 5,
               "skip_local": false
             },
             "capability_required": [
               "keyword_search"
             ],
             "state_refs": [
-              "state-d8888602c6"
+              "state-866f08c86f"
             ],
             "memory_refs": [],
-            "timestamp": "2026-05-27T09:49:19",
+            "timestamp": "2026-06-06T03:05:31",
             "result": {
               "items": [
                 "openEuler Python service deployment",
@@ -1504,7 +1731,7 @@
         {
           "mode": "protocol",
           "payload": {
-            "msg_id": "msg-07c11bfb8a",
+            "msg_id": "msg-8fe94e9481",
             "task_id": "A1",
             "from": "executor",
             "to": "summarizer",
@@ -1515,10 +1742,10 @@
               "template_render"
             ],
             "state_refs": [
-              "state-d8888602c6"
+              "state-866f08c86f"
             ],
             "memory_refs": [],
-            "timestamp": "2026-05-27T09:49:19",
+            "timestamp": "2026-06-06T03:05:31",
             "result": {
               "status": "ok",
               "artifact_kind": "deployment_script",
@@ -1529,7 +1756,7 @@
         {
           "mode": "protocol",
           "payload": {
-            "msg_id": "msg-f4c789a474",
+            "msg_id": "msg-e083380375",
             "task_id": "A1",
             "from": "summarizer",
             "to": "runtime",
@@ -1539,10 +1766,10 @@
               "summary_generation"
             ],
             "state_refs": [
-              "state-33cd80a3bf"
+              "state-368eed4a82"
             ],
             "memory_refs": [],
-            "timestamp": "2026-05-27T09:49:19",
+            "timestamp": "2026-06-06T03:05:31",
             "result": {
               "memory_id": "",
               "summary_chars": 205,
@@ -1553,7 +1780,7 @@
         {
           "mode": "protocol",
           "payload": {
-            "msg_id": "msg-5f066520c5",
+            "msg_id": "msg-ae86230425",
             "task_id": "A2",
             "from": "planner",
             "to": "runtime",
@@ -1570,38 +1797,38 @@
               "task_decomposition"
             ],
             "state_refs": [
-              "state-f5ed4b5d11"
+              "state-fa1b3aea83"
             ],
             "memory_refs": [],
-            "timestamp": "2026-05-27T09:49:19"
+            "timestamp": "2026-06-06T03:05:31"
           }
         },
         {
           "mode": "protocol",
           "payload": {
-            "msg_id": "msg-1522d785ea",
+            "msg_id": "msg-c30f7d4572",
             "task_id": "A2",
             "from": "retriever",
             "to": "executor",
             "action": "retrieve.result",
             "params": {
               "query": "基于上一轮部署调研，生成可复用的 Python Web 服务部署脚本和检查命令。",
-              "top_k": 3,
+              "top_k": 5,
               "skip_local": false
             },
             "capability_required": [
               "keyword_search"
             ],
             "state_refs": [
-              "state-c3d00c912a"
+              "state-9f5a612b77"
             ],
             "memory_refs": [],
-            "timestamp": "2026-05-27T09:49:19",
+            "timestamp": "2026-06-06T03:05:31",
             "result": {
               "items": [
                 "openEuler Python service deployment",
-                "systemd service checklist",
-                "Python dependency troubleshooting"
+                "Python dependency troubleshooting",
+                "systemd service checklist"
               ],
               "memory_hits": []
             }
@@ -1610,7 +1837,7 @@
         {
           "mode": "protocol",
           "payload": {
-            "msg_id": "msg-9829c0437e",
+            "msg_id": "msg-110a824de6",
             "task_id": "A2",
             "from": "executor",
             "to": "summarizer",
@@ -1621,10 +1848,10 @@
               "template_render"
             ],
             "state_refs": [
-              "state-c3d00c912a"
+              "state-9f5a612b77"
             ],
             "memory_refs": [],
-            "timestamp": "2026-05-27T09:49:19",
+            "timestamp": "2026-06-06T03:05:31",
             "result": {
               "status": "ok",
               "artifact_kind": "deployment_script",
@@ -1635,7 +1862,7 @@
         {
           "mode": "protocol",
           "payload": {
-            "msg_id": "msg-6a7c6e1a10",
+            "msg_id": "msg-8c2ea2ae9b",
             "task_id": "A2",
             "from": "summarizer",
             "to": "runtime",
@@ -1645,10 +1872,10 @@
               "summary_generation"
             ],
             "state_refs": [
-              "state-82bdf0cfb1"
+              "state-edb0b162ff"
             ],
             "memory_refs": [],
-            "timestamp": "2026-05-27T09:49:19",
+            "timestamp": "2026-06-06T03:05:31",
             "result": {
               "memory_id": "",
               "summary_chars": 192,
@@ -1661,66 +1888,103 @@
     "protocol": {
       "mode": "protocol",
       "metrics": {
-        "state_bytes": 25600,
-        "llm_avg_latency_ms": 0.0,
-        "ipc_round_trip_avg_us": 0.0,
-        "llm_call_count": 0,
-        "mode": "protocol",
-        "execution_count": 10,
-        "protocol_chars": 16950,
-        "ipc_send_count": 0,
-        "memory_hit_rate": 0.8,
-        "shm_peak_bytes": 0,
-        "llm_completion_tokens": 0,
         "memory_search_count": 10,
-        "estimated_tokens": 9417,
-        "ipc_round_trip_us_sum": 0,
-        "state_transfer_count": 40,
-        "ipc_bytes_sent": 0,
-        "shm_attach_count": 0,
-        "ipc_recv_count": 0,
-        "text_chars": 0,
-        "llm_total_tokens": 0,
-        "llm_parse_failures": 0,
-        "retrieval_count": 3,
-        "latency_seconds": 0.420917,
-        "memory_hit_count": 8,
-        "llm_cached_tokens": 0,
-        "llm_prompt_tokens": 0,
-        "message_count": 44,
+        "tasks_completed": 10,
         "shm_alloc_count": 0,
-        "tasks_completed": 10
+        "retrieval_count": 2,
+        "ipc_recv_count": 0,
+        "message_count": 44,
+        "state_transfer_count": 40,
+        "execution_count": 10,
+        "sandbox_failures": 0,
+        "memory_hit_count": 9,
+        "state_bytes": 25600,
+        "latency_seconds": 0.591441,
+        "shm_peak_bytes": 0,
+        "memory_hit_rate": 0.9,
+        "shm_attach_count": 0,
+        "ipc_round_trip_us_sum": 0,
+        "ipc_send_count": 0,
+        "llm_call_count": 0,
+        "ipc_bytes_sent": 0,
+        "llm_parse_failures": 0,
+        "llm_model": "",
+        "text_chars": 0,
+        "estimated_tokens": 9812,
+        "protocol_chars": 17661,
+        "llm_total_tokens": 0,
+        "llm_avg_latency_ms": 0.0,
+        "llm_cached_tokens": 0,
+        "mode": "protocol",
+        "llm_prompt_tokens": 0,
+        "llm_completion_tokens": 0,
+        "ipc_round_trip_avg_us": 0.0
       },
       "metrics_std": {
-        "state_bytes": 0.0,
-        "llm_avg_latency_ms": 0.0,
-        "ipc_round_trip_avg_us": 0.0,
-        "llm_call_count": 0.0,
-        "mode": 0,
-        "execution_count": 0.0,
-        "protocol_chars": 0.0,
-        "ipc_send_count": 0.0,
-        "memory_hit_rate": 0.0,
-        "shm_peak_bytes": 0.0,
-        "llm_completion_tokens": 0.0,
         "memory_search_count": 0.0,
-        "estimated_tokens": 0.0,
-        "ipc_round_trip_us_sum": 0.0,
-        "state_transfer_count": 0.0,
-        "ipc_bytes_sent": 0.0,
-        "shm_attach_count": 0.0,
-        "ipc_recv_count": 0.0,
-        "text_chars": 0.0,
-        "llm_total_tokens": 0.0,
-        "llm_parse_failures": 0.0,
-        "retrieval_count": 0.0,
-        "latency_seconds": 0.008294,
-        "memory_hit_count": 0.0,
-        "llm_cached_tokens": 0.0,
-        "llm_prompt_tokens": 0.0,
-        "message_count": 0.0,
+        "tasks_completed": 0.0,
         "shm_alloc_count": 0.0,
-        "tasks_completed": 0.0
+        "retrieval_count": 0.0,
+        "ipc_recv_count": 0.0,
+        "message_count": 0.0,
+        "state_transfer_count": 0.0,
+        "execution_count": 0.0,
+        "sandbox_failures": 0.0,
+        "memory_hit_count": 0.0,
+        "state_bytes": 0.0,
+        "latency_seconds": 0.045162,
+        "shm_peak_bytes": 0.0,
+        "memory_hit_rate": 0.0,
+        "shm_attach_count": 0.0,
+        "ipc_round_trip_us_sum": 0.0,
+        "ipc_send_count": 0.0,
+        "llm_call_count": 0.0,
+        "ipc_bytes_sent": 0.0,
+        "llm_parse_failures": 0.0,
+        "llm_model": 0,
+        "text_chars": 0.0,
+        "estimated_tokens": 0.0,
+        "protocol_chars": 0.0,
+        "llm_total_tokens": 0.0,
+        "llm_avg_latency_ms": 0.0,
+        "llm_cached_tokens": 0.0,
+        "mode": 0,
+        "llm_prompt_tokens": 0.0,
+        "llm_completion_tokens": 0.0,
+        "ipc_round_trip_avg_us": 0.0
+      },
+      "metrics_ci95": {
+        "memory_search_count": 0.0,
+        "tasks_completed": 0.0,
+        "shm_alloc_count": 0.0,
+        "retrieval_count": 0.0,
+        "ipc_recv_count": 0.0,
+        "message_count": 0.0,
+        "state_transfer_count": 0.0,
+        "execution_count": 0.0,
+        "sandbox_failures": 0.0,
+        "memory_hit_count": 0.0,
+        "state_bytes": 0.0,
+        "latency_seconds": 0.112197,
+        "shm_peak_bytes": 0.0,
+        "memory_hit_rate": 0.0,
+        "shm_attach_count": 0.0,
+        "ipc_round_trip_us_sum": 0.0,
+        "ipc_send_count": 0.0,
+        "llm_call_count": 0.0,
+        "ipc_bytes_sent": 0.0,
+        "llm_parse_failures": 0.0,
+        "llm_model": 0,
+        "text_chars": 0.0,
+        "estimated_tokens": 0.0,
+        "protocol_chars": 0.0,
+        "llm_total_tokens": 0.0,
+        "llm_avg_latency_ms": 0.0,
+        "llm_cached_tokens": 0.0,
+        "mode": 0,
+        "llm_prompt_tokens": 0.0,
+        "llm_completion_tokens": 0.0,
+        "ipc_round_trip_avg_us": 0.0
       },
       "runs": 3,
       "tasks": [
@@ -1729,11 +1993,11 @@
           "topic": "openEuler 24.03 Python Web 服务部署调研",
           "mode": "protocol",
           "memory_refs": [],
-          "new_memory_id": "mem-9c4c29333e",
+          "new_memory_id": "mem-55b5bffac3",
           "state_refs": [
-            "state-421f2fb739",
-            "state-f2c0e8f737",
-            "state-5353597e58"
+            "state-4f1124316e",
+            "state-8e6e9672ab",
+            "state-974c2abb19"
           ],
           "summary": "openEuler 24.03 Python Web 服务部署调研: 完成任务拆解、证据检索和执行验证。关键证据包括 openEuler Python service deployment, Python dependency troubleshooting, systemd service checklist。执行产物类型为 deployment_script。 未命中可复用记忆，本轮产出将沉淀为新经验。",
           "skipped_local_retrieval": false
@@ -1743,15 +2007,15 @@
           "topic": "生成 Python Web 服务部署脚本",
           "mode": "protocol",
           "memory_refs": [
-            "mem-9c4c29333e"
+            "mem-55b5bffac3"
           ],
-          "new_memory_id": "mem-2afaded910",
+          "new_memory_id": "mem-840c2bb517",
           "state_refs": [
-            "state-d0601fa093",
-            "state-449a68cdb0",
-            "state-3081059df7"
+            "state-77554f298e",
+            "state-27a568fee9",
+            "state-8239b9e4b4"
           ],
-          "summary": "生成 Python Web 服务部署脚本: 完成任务拆解、证据检索和执行验证。关键证据包括 openEuler Python service deployment, systemd service checklist, Python dependency troubleshooting。执行产物类型为 deployment_script。 复用了历史记忆 mem-9c4c29333e。",
+          "summary": "生成 Python Web 服务部署脚本: 完成任务拆解、证据检索和执行验证。关键证据包括 openEuler Python service deployment, Python dependency troubleshooting, systemd service checklist。执行产物类型为 deployment_script。 复用了历史记忆 mem-55b5bffac3。",
           "skipped_local_retrieval": false
         },
         {
@@ -1759,16 +2023,16 @@
           "topic": "检查部署依赖和环境问题",
           "mode": "protocol",
           "memory_refs": [
-            "mem-9c4c29333e",
-            "mem-2afaded910"
+            "mem-55b5bffac3",
+            "mem-840c2bb517"
           ],
-          "new_memory_id": "mem-bfe6e9ebdc",
+          "new_memory_id": "mem-9de7b048b3",
           "state_refs": [
-            "state-5844de132c",
-            "state-1c20b52e2d",
-            "state-7be514a872"
+            "state-150fec6db6",
+            "state-4a6c59d8b3",
+            "state-60d06c0b6c"
           ],
-          "summary": "检查部署依赖和环境问题: 完成任务拆解、证据检索和执行验证。关键证据包括 无。执行产物类型为 deployment_script。 复用了历史记忆 mem-9c4c29333e, mem-2afaded910。",
+          "summary": "检查部署依赖和环境问题: 完成任务拆解、证据检索和执行验证。关键证据包括 无。执行产物类型为 deployment_script。 复用了历史记忆 mem-55b5bffac3, mem-840c2bb517。",
           "skipped_local_retrieval": true
         },
         {
@@ -1776,17 +2040,17 @@
           "topic": "生成 systemd 服务配置",
           "mode": "protocol",
           "memory_refs": [
-            "mem-2afaded910",
-            "mem-9c4c29333e",
-            "mem-bfe6e9ebdc"
+            "mem-55b5bffac3",
+            "mem-840c2bb517",
+            "mem-9de7b048b3"
           ],
-          "new_memory_id": "mem-1394bd34ce",
+          "new_memory_id": "mem-8490db46be",
           "state_refs": [
-            "state-c0f1651b79",
-            "state-dc036b1d09",
-            "state-c3132e4709"
+            "state-5f1f15f364",
+            "state-c3760cb95c",
+            "state-2a08affba1"
           ],
-          "summary": "生成 systemd 服务配置: 完成任务拆解、证据检索和执行验证。关键证据包括 无。执行产物类型为 systemd_unit。 复用了历史记忆 mem-2afaded910, mem-9c4c29333e, mem-bfe6e9ebdc。",
+          "summary": "生成 systemd 服务配置: 完成任务拆解、证据检索和执行验证。关键证据包括 无。执行产物类型为 systemd_unit。 复用了历史记忆 mem-55b5bffac3, mem-840c2bb517, mem-9de7b048b3。",
           "skipped_local_retrieval": true
         },
         {
@@ -1794,49 +2058,55 @@
           "topic": "生成完整部署文档",
           "mode": "protocol",
           "memory_refs": [
-            "mem-2afaded910",
-            "mem-9c4c29333e",
-            "mem-1394bd34ce"
+            "mem-840c2bb517",
+            "mem-8490db46be",
+            "mem-55b5bffac3",
+            "mem-9de7b048b3"
           ],
-          "new_memory_id": "mem-960a573d69",
+          "new_memory_id": "mem-a49bc77d78",
           "state_refs": [
-            "state-e14220acd7",
-            "state-c940a1b270",
-            "state-e20a3fcb70"
+            "state-43eb444955",
+            "state-83d8de987a",
+            "state-9c8bf5b496"
           ],
-          "summary": "生成完整部署文档: 完成任务拆解、证据检索和执行验证。关键证据包括 无。执行产物类型为 systemd_unit。 复用了历史记忆 mem-2afaded910, mem-9c4c29333e, mem-1394bd34ce。",
+          "summary": "生成完整部署文档: 完成任务拆解、证据检索和执行验证。关键证据包括 无。执行产物类型为 systemd_unit。 复用了历史记忆 mem-840c2bb517, mem-8490db46be, mem-55b5bffac3, mem-9de7b048b3。",
           "skipped_local_retrieval": true
         },
         {
           "task_id": "B1",
           "topic": "CSV 数据字段和质量分析",
           "mode": "protocol",
-          "memory_refs": [],
-          "new_memory_id": "mem-f2b10645fd",
-          "state_refs": [
-            "state-b81e73d181",
-            "state-13d69a0c21",
-            "state-b07dd3cfb5"
+          "memory_refs": [
+            "mem-8490db46be",
+            "mem-a49bc77d78"
           ],
-          "summary": "CSV 数据字段和质量分析: 完成任务拆解、证据检索和执行验证。关键证据包括 CSV quality analysis, Data cleaning strategy。执行产物类型为 csv_analysis。 未命中可复用记忆，本轮产出将沉淀为新经验。",
-          "skipped_local_retrieval": false
+          "new_memory_id": "mem-95f71a95ec",
+          "state_refs": [
+            "state-1a77c3259b",
+            "state-be58f810ed",
+            "state-7d172444b8"
+          ],
+          "summary": "CSV 数据字段和质量分析: 完成任务拆解、证据检索和执行验证。关键证据包括 无。执行产物类型为 csv_analysis。 复用了历史记忆 mem-8490db46be, mem-a49bc77d78。",
+          "skipped_local_retrieval": true
         },
         {
           "task_id": "B2",
           "topic": "生成 CSV 数据清洗代码",
           "mode": "protocol",
           "memory_refs": [
-            "mem-f2b10645fd",
-            "mem-2afaded910",
-            "mem-960a573d69"
+            "mem-95f71a95ec",
+            "mem-a49bc77d78",
+            "mem-840c2bb517",
+            "mem-55b5bffac3",
+            "mem-9de7b048b3"
           ],
-          "new_memory_id": "mem-446bb73e26",
+          "new_memory_id": "mem-ad53d8ab70",
           "state_refs": [
-            "state-97020f9960",
-            "state-355c76111c",
-            "state-e1fb85af39"
+            "state-0cf4f02c36",
+            "state-6846124662",
+            "state-3357596c23"
           ],
-          "summary": "生成 CSV 数据清洗代码: 完成任务拆解、证据检索和执行验证。关键证据包括 无。执行产物类型为 csv_analysis。 复用了历史记忆 mem-f2b10645fd, mem-2afaded910, mem-960a573d69。",
+          "summary": "生成 CSV 数据清洗代码: 完成任务拆解、证据检索和执行验证。关键证据包括 无。执行产物类型为 csv_analysis。 复用了历史记忆 mem-95f71a95ec, mem-a49bc77d78, mem-840c2bb517, mem-55b5bffac3, mem-9de7b048b3。",
           "skipped_local_retrieval": true
         },
         {
@@ -1844,17 +2114,19 @@
           "topic": "执行统计分析并输出摘要",
           "mode": "protocol",
           "memory_refs": [
-            "mem-f2b10645fd",
-            "mem-446bb73e26",
-            "mem-9c4c29333e"
+            "mem-95f71a95ec",
+            "mem-ad53d8ab70",
+            "mem-55b5bffac3",
+            "mem-a49bc77d78",
+            "mem-840c2bb517"
           ],
-          "new_memory_id": "mem-acf12bd887",
+          "new_memory_id": "mem-0a03f9abce",
           "state_refs": [
-            "state-1d32e7aa1f",
-            "state-f0a8df1742",
-            "state-3881c3a947"
+            "state-e409364ecb",
+            "state-56c2d152f3",
+            "state-82909033bf"
           ],
-          "summary": "执行统计分析并输出摘要: 完成任务拆解、证据检索和执行验证。关键证据包括 无。执行产物类型为 csv_analysis。 复用了历史记忆 mem-f2b10645fd, mem-446bb73e26, mem-9c4c29333e。",
+          "summary": "执行统计分析并输出摘要: 完成任务拆解、证据检索和执行验证。关键证据包括 无。执行产物类型为 csv_analysis。 复用了历史记忆 mem-95f71a95ec, mem-ad53d8ab70, mem-55b5bffac3, mem-a49bc77d78, mem-840c2bb517。",
           "skipped_local_retrieval": true
         },
         {
@@ -1862,17 +2134,19 @@
           "topic": "生成图表和报告结构",
           "mode": "protocol",
           "memory_refs": [
-            "mem-acf12bd887",
-            "mem-446bb73e26",
-            "mem-f2b10645fd"
+            "mem-0a03f9abce",
+            "mem-95f71a95ec",
+            "mem-ad53d8ab70",
+            "mem-a49bc77d78",
+            "mem-8490db46be"
           ],
-          "new_memory_id": "mem-69f5d9d64c",
+          "new_memory_id": "mem-4eda1dda22",
           "state_refs": [
-            "state-96812b8155",
-            "state-4f2a6558c6",
-            "state-07481718ab"
+            "state-b8914b7a83",
+            "state-1f336e933e",
+            "state-db449885f6"
           ],
-          "summary": "生成图表和报告结构: 完成任务拆解、证据检索和执行验证。关键证据包括 无。执行产物类型为 csv_analysis。 复用了历史记忆 mem-acf12bd887, mem-446bb73e26, mem-f2b10645fd。",
+          "summary": "生成图表和报告结构: 完成任务拆解、证据检索和执行验证。关键证据包括 无。执行产物类型为 csv_analysis。 复用了历史记忆 mem-0a03f9abce, mem-95f71a95ec, mem-ad53d8ab70, mem-a49bc77d78, mem-8490db46be。",
           "skipped_local_retrieval": true
         },
         {
@@ -1880,17 +2154,19 @@
           "topic": "生成自动化数据分析模板",
           "mode": "protocol",
           "memory_refs": [
-            "mem-69f5d9d64c",
-            "mem-446bb73e26",
-            "mem-acf12bd887"
+            "mem-4eda1dda22",
+            "mem-0a03f9abce",
+            "mem-ad53d8ab70",
+            "mem-a49bc77d78",
+            "mem-95f71a95ec"
           ],
-          "new_memory_id": "mem-d9ac9595d8",
+          "new_memory_id": "mem-1f8e519b40",
           "state_refs": [
-            "state-1c19129892",
-            "state-2c9f9178e1",
-            "state-22dad7cee7"
+            "state-8944f25e66",
+            "state-2335b6ac77",
+            "state-4cb6ba5bdd"
           ],
-          "summary": "生成自动化数据分析模板: 完成任务拆解、证据检索和执行验证。关键证据包括 无。执行产物类型为 csv_analysis。 复用了历史记忆 mem-69f5d9d64c, mem-446bb73e26, mem-acf12bd887。",
+          "summary": "生成自动化数据分析模板: 完成任务拆解、证据检索和执行验证。关键证据包括 无。执行产物类型为 csv_analysis。 复用了历史记忆 mem-4eda1dda22, mem-0a03f9abce, mem-ad53d8ab70, mem-a49bc77d78, mem-95f71a95ec。",
           "skipped_local_retrieval": true
         }
       ],
@@ -1898,7 +2174,7 @@
         {
           "mode": "protocol",
           "payload": {
-            "msg_id": "msg-20068ebd74",
+            "msg_id": "msg-a6bcea8be9",
             "task_id": "runtime",
             "from": "planner",
             "to": "runtime",
@@ -1914,13 +2190,13 @@
             "capability_required": [],
             "state_refs": [],
             "memory_refs": [],
-            "timestamp": "2026-05-27T09:49:20"
+            "timestamp": "2026-06-06T03:05:33"
           }
         },
         {
           "mode": "protocol",
           "payload": {
-            "msg_id": "msg-16bc03730a",
+            "msg_id": "msg-d8c519a564",
             "task_id": "runtime",
             "from": "retriever",
             "to": "runtime",
@@ -1936,13 +2212,13 @@
             "capability_required": [],
             "state_refs": [],
             "memory_refs": [],
-            "timestamp": "2026-05-27T09:49:20"
+            "timestamp": "2026-06-06T03:05:33"
           }
         },
         {
           "mode": "protocol",
           "payload": {
-            "msg_id": "msg-43171ec108",
+            "msg_id": "msg-d195bcde7e",
             "task_id": "runtime",
             "from": "executor",
             "to": "runtime",
@@ -1958,13 +2234,13 @@
             "capability_required": [],
             "state_refs": [],
             "memory_refs": [],
-            "timestamp": "2026-05-27T09:49:20"
+            "timestamp": "2026-06-06T03:05:33"
           }
         },
         {
           "mode": "protocol",
           "payload": {
-            "msg_id": "msg-e1c15f5127",
+            "msg_id": "msg-c5c0822416",
             "task_id": "runtime",
             "from": "summarizer",
             "to": "runtime",
@@ -1980,13 +2256,13 @@
             "capability_required": [],
             "state_refs": [],
             "memory_refs": [],
-            "timestamp": "2026-05-27T09:49:20"
+            "timestamp": "2026-06-06T03:05:33"
           }
         },
         {
           "mode": "protocol",
           "payload": {
-            "msg_id": "msg-317b344bdf",
+            "msg_id": "msg-9ea053f2da",
             "task_id": "A1",
             "from": "planner",
             "to": "runtime",
@@ -2003,23 +2279,23 @@
               "task_decomposition"
             ],
             "state_refs": [
-              "state-421f2fb739"
+              "state-4f1124316e"
             ],
             "memory_refs": [],
-            "timestamp": "2026-05-27T09:49:20"
+            "timestamp": "2026-06-06T03:05:33"
           }
         },
         {
           "mode": "protocol",
           "payload": {
-            "msg_id": "msg-dc3497c0d0",
+            "msg_id": "msg-dd4df4875c",
             "task_id": "A1",
             "from": "retriever",
             "to": "executor",
             "action": "retrieve.result",
             "params": {
               "query": "调研 openEuler 24.03 LTS SP3 上部署 Python Web 服务的基础流程、依赖和验证步骤。",
-              "top_k": 3,
+              "top_k": 5,
               "skip_local": false
             },
             "capability_required": [
@@ -2027,10 +2303,10 @@
               "semantic_memory_search"
             ],
             "state_refs": [
-              "state-f2c0e8f737"
+              "state-8e6e9672ab"
             ],
             "memory_refs": [],
-            "timestamp": "2026-05-27T09:49:20",
+            "timestamp": "2026-06-06T03:05:33",
             "result": {
               "items": [
                 "openEuler Python service deployment",
@@ -2044,7 +2320,7 @@
         {
           "mode": "protocol",
           "payload": {
-            "msg_id": "msg-71b2b77b5a",
+            "msg_id": "msg-f3fc62e3ef",
             "task_id": "A1",
             "from": "executor",
             "to": "summarizer",
@@ -2055,10 +2331,10 @@
               "template_render"
             ],
             "state_refs": [
-              "state-f2c0e8f737"
+              "state-8e6e9672ab"
             ],
             "memory_refs": [],
-            "timestamp": "2026-05-27T09:49:20",
+            "timestamp": "2026-06-06T03:05:33",
             "result": {
               "status": "ok",
               "artifact_kind": "deployment_script",
@@ -2069,7 +2345,7 @@
         {
           "mode": "protocol",
           "payload": {
-            "msg_id": "msg-ca9c7a9a03",
+            "msg_id": "msg-45e875c19b",
             "task_id": "A1",
             "from": "summarizer",
             "to": "runtime",
@@ -2080,14 +2356,14 @@
               "memory_write"
             ],
             "state_refs": [
-              "state-5353597e58"
+              "state-974c2abb19"
             ],
             "memory_refs": [
-              "mem-9c4c29333e"
+              "mem-55b5bffac3"
             ],
-            "timestamp": "2026-05-27T09:49:20",
+            "timestamp": "2026-06-06T03:05:33",
             "result": {
-              "memory_id": "mem-9c4c29333e",
+              "memory_id": "mem-55b5bffac3",
               "summary_chars": 205,
               "strategy_code": "deployment_script"
             }
@@ -2096,7 +2372,7 @@
         {
           "mode": "protocol",
           "payload": {
-            "msg_id": "msg-e8372d8ba9",
+            "msg_id": "msg-a59c8dbf6f",
             "task_id": "A2",
             "from": "planner",
             "to": "runtime",
@@ -2114,25 +2390,25 @@
               "task_decomposition"
             ],
             "state_refs": [
-              "state-d0601fa093"
+              "state-77554f298e"
             ],
             "memory_refs": [
-              "mem-9c4c29333e"
+              "mem-55b5bffac3"
             ],
-            "timestamp": "2026-05-27T09:49:20"
+            "timestamp": "2026-06-06T03:05:33"
           }
         },
         {
           "mode": "protocol",
           "payload": {
-            "msg_id": "msg-c9699c0b35",
+            "msg_id": "msg-2c36b8f929",
             "task_id": "A2",
             "from": "retriever",
             "to": "executor",
             "action": "retrieve.result",
             "params": {
               "query": "基于上一轮部署调研，生成可复用的 Python Web 服务部署脚本和检查命令。",
-              "top_k": 3,
+              "top_k": 5,
               "skip_local": false
             },
             "capability_required": [
@@ -2140,20 +2416,20 @@
               "semantic_memory_search"
             ],
             "state_refs": [
-              "state-449a68cdb0"
+              "state-27a568fee9"
             ],
             "memory_refs": [
-              "mem-9c4c29333e"
+              "mem-55b5bffac3"
             ],
-            "timestamp": "2026-05-27T09:49:20",
+            "timestamp": "2026-06-06T03:05:33",
             "result": {
               "items": [
                 "openEuler Python service deployment",
-                "systemd service checklist",
-                "Python dependency troubleshooting"
+                "Python dependency troubleshooting",
+                "systemd service checklist"
               ],
               "memory_hits": [
-                "mem-9c4c29333e"
+                "mem-55b5bffac3"
               ]
             }
           }
@@ -2161,7 +2437,7 @@
         {
           "mode": "protocol",
           "payload": {
-            "msg_id": "msg-d837b9194f",
+            "msg_id": "msg-3a6dbd5271",
             "task_id": "A2",
             "from": "executor",
             "to": "summarizer",
@@ -2172,12 +2448,12 @@
               "template_render"
             ],
             "state_refs": [
-              "state-449a68cdb0"
+              "state-27a568fee9"
             ],
             "memory_refs": [
-              "mem-9c4c29333e"
+              "mem-55b5bffac3"
             ],
-            "timestamp": "2026-05-27T09:49:20",
+            "timestamp": "2026-06-06T03:05:33",
             "result": {
               "status": "ok",
               "artifact_kind": "deployment_script",
@@ -2188,7 +2464,7 @@
         {
           "mode": "protocol",
           "payload": {
-            "msg_id": "msg-d27f13aa7f",
+            "msg_id": "msg-1f683ed0ea",
             "task_id": "A2",
             "from": "summarizer",
             "to": "runtime",
@@ -2199,14 +2475,14 @@
               "memory_write"
             ],
             "state_refs": [
-              "state-3081059df7"
+              "state-8239b9e4b4"
             ],
             "memory_refs": [
-              "mem-2afaded910"
+              "mem-840c2bb517"
             ],
-            "timestamp": "2026-05-27T09:49:20",
+            "timestamp": "2026-06-06T03:05:33",
             "result": {
-              "memory_id": "mem-2afaded910",
+              "memory_id": "mem-840c2bb517",
               "summary_chars": 194,
               "strategy_code": "deployment_script"
             }
@@ -2217,10 +2493,18 @@
         "summary": {
           "scored_tasks": 8,
           "total_tasks_with_gold": 8,
-          "macro_precision_at_3": 0.875,
-          "macro_recall_at_3": 0.8875,
-          "macro_f1_at_3": 0.8455,
+          "macro_precision_at_k": 1.0,
+          "macro_recall_at_k": 1.0,
+          "macro_f1_at_k": 1.0,
           "mrr": 1.0
+        },
+        "summary_std": {
+          "scored_tasks": 0.0,
+          "total_tasks_with_gold": 0.0,
+          "macro_precision_at_k": 0.0,
+          "macro_recall_at_k": 0.0,
+          "macro_f1_at_k": 0.0,
+          "mrr": 0.0
         },
         "per_task": [
           {
@@ -2233,14 +2517,18 @@
           },
           {
             "task_id": "A2",
+            "k": 1,
             "gold_prior_task_ids": [
               "A1"
             ],
             "gold_memory_ids": [
-              "mem-9c4c29333e"
+              "mem-55b5bffac3"
             ],
             "retrieved": [
-              "mem-9c4c29333e"
+              "mem-55b5bffac3"
+            ],
+            "retrieved_at_k": [
+              "mem-55b5bffac3"
             ],
             "tp": 1,
             "precision": 1.0,
@@ -2251,17 +2539,22 @@
           },
           {
             "task_id": "A3",
+            "k": 2,
             "gold_prior_task_ids": [
               "A1",
               "A2"
             ],
             "gold_memory_ids": [
-              "mem-2afaded910",
-              "mem-9c4c29333e"
+              "mem-55b5bffac3",
+              "mem-840c2bb517"
             ],
             "retrieved": [
-              "mem-9c4c29333e",
-              "mem-2afaded910"
+              "mem-55b5bffac3",
+              "mem-840c2bb517"
+            ],
+            "retrieved_at_k": [
+              "mem-55b5bffac3",
+              "mem-840c2bb517"
             ],
             "tp": 2,
             "precision": 1.0,
@@ -2272,20 +2565,26 @@
           },
           {
             "task_id": "A4",
+            "k": 3,
             "gold_prior_task_ids": [
               "A1",
               "A2",
               "A3"
             ],
             "gold_memory_ids": [
-              "mem-2afaded910",
-              "mem-9c4c29333e",
-              "mem-bfe6e9ebdc"
+              "mem-55b5bffac3",
+              "mem-840c2bb517",
+              "mem-9de7b048b3"
             ],
             "retrieved": [
-              "mem-2afaded910",
-              "mem-9c4c29333e",
-              "mem-bfe6e9ebdc"
+              "mem-55b5bffac3",
+              "mem-840c2bb517",
+              "mem-9de7b048b3"
+            ],
+            "retrieved_at_k": [
+              "mem-55b5bffac3",
+              "mem-840c2bb517",
+              "mem-9de7b048b3"
             ],
             "tp": 3,
             "precision": 1.0,
@@ -2296,6 +2595,7 @@
           },
           {
             "task_id": "A5",
+            "k": 4,
             "gold_prior_task_ids": [
               "A1",
               "A2",
@@ -2303,20 +2603,27 @@
               "A4"
             ],
             "gold_memory_ids": [
-              "mem-1394bd34ce",
-              "mem-2afaded910",
-              "mem-9c4c29333e",
-              "mem-bfe6e9ebdc"
+              "mem-55b5bffac3",
+              "mem-840c2bb517",
+              "mem-8490db46be",
+              "mem-9de7b048b3"
             ],
             "retrieved": [
-              "mem-2afaded910",
-              "mem-9c4c29333e",
-              "mem-1394bd34ce"
+              "mem-840c2bb517",
+              "mem-8490db46be",
+              "mem-55b5bffac3",
+              "mem-9de7b048b3"
             ],
-            "tp": 3,
+            "retrieved_at_k": [
+              "mem-840c2bb517",
+              "mem-8490db46be",
+              "mem-55b5bffac3",
+              "mem-9de7b048b3"
+            ],
+            "tp": 4,
             "precision": 1.0,
-            "recall": 0.75,
-            "f1": 0.8571,
+            "recall": 1.0,
+            "f1": 1.0,
             "reciprocal_rank": 1.0,
             "skipped": false
           },
@@ -2324,54 +2631,71 @@
             "task_id": "B1",
             "gold_prior_task_ids": [],
             "gold_memory_ids": [],
-            "retrieved": [],
+            "retrieved": [
+              "mem-8490db46be",
+              "mem-a49bc77d78"
+            ],
             "skipped": true,
             "reason": "cold start (no gold prior)"
           },
           {
             "task_id": "B2",
+            "k": 1,
             "gold_prior_task_ids": [
               "B1"
             ],
             "gold_memory_ids": [
-              "mem-f2b10645fd"
+              "mem-95f71a95ec"
             ],
             "retrieved": [
-              "mem-f2b10645fd",
-              "mem-2afaded910",
-              "mem-960a573d69"
+              "mem-95f71a95ec",
+              "mem-a49bc77d78",
+              "mem-840c2bb517",
+              "mem-55b5bffac3",
+              "mem-9de7b048b3"
+            ],
+            "retrieved_at_k": [
+              "mem-95f71a95ec"
             ],
             "tp": 1,
-            "precision": 0.3333,
+            "precision": 1.0,
             "recall": 1.0,
-            "f1": 0.5,
+            "f1": 1.0,
             "reciprocal_rank": 1.0,
             "skipped": false
           },
           {
             "task_id": "B3",
+            "k": 2,
             "gold_prior_task_ids": [
               "B1",
               "B2"
             ],
             "gold_memory_ids": [
-              "mem-446bb73e26",
-              "mem-f2b10645fd"
+              "mem-95f71a95ec",
+              "mem-ad53d8ab70"
             ],
             "retrieved": [
-              "mem-f2b10645fd",
-              "mem-446bb73e26",
-              "mem-9c4c29333e"
+              "mem-95f71a95ec",
+              "mem-ad53d8ab70",
+              "mem-55b5bffac3",
+              "mem-a49bc77d78",
+              "mem-840c2bb517"
+            ],
+            "retrieved_at_k": [
+              "mem-95f71a95ec",
+              "mem-ad53d8ab70"
             ],
             "tp": 2,
-            "precision": 0.6667,
+            "precision": 1.0,
             "recall": 1.0,
-            "f1": 0.8,
+            "f1": 1.0,
             "reciprocal_rank": 1.0,
             "skipped": false
           },
           {
             "task_id": "B4",
+            "k": 4,
             "gold_prior_task_ids": [
               "B1",
               "B2",
@@ -2379,25 +2703,34 @@
               "A5"
             ],
             "gold_memory_ids": [
-              "mem-446bb73e26",
-              "mem-960a573d69",
-              "mem-acf12bd887",
-              "mem-f2b10645fd"
+              "mem-0a03f9abce",
+              "mem-95f71a95ec",
+              "mem-a49bc77d78",
+              "mem-ad53d8ab70"
             ],
             "retrieved": [
-              "mem-acf12bd887",
-              "mem-446bb73e26",
-              "mem-f2b10645fd"
+              "mem-0a03f9abce",
+              "mem-95f71a95ec",
+              "mem-ad53d8ab70",
+              "mem-a49bc77d78",
+              "mem-8490db46be"
             ],
-            "tp": 3,
+            "retrieved_at_k": [
+              "mem-0a03f9abce",
+              "mem-95f71a95ec",
+              "mem-ad53d8ab70",
+              "mem-a49bc77d78"
+            ],
+            "tp": 4,
             "precision": 1.0,
-            "recall": 0.75,
-            "f1": 0.8571,
+            "recall": 1.0,
+            "f1": 1.0,
             "reciprocal_rank": 1.0,
             "skipped": false
           },
           {
             "task_id": "B5",
+            "k": 5,
             "gold_prior_task_ids": [
               "B1",
               "B2",
@@ -2406,224 +2739,249 @@
               "A5"
             ],
             "gold_memory_ids": [
-              "mem-446bb73e26",
-              "mem-69f5d9d64c",
-              "mem-960a573d69",
-              "mem-acf12bd887",
-              "mem-f2b10645fd"
+              "mem-0a03f9abce",
+              "mem-4eda1dda22",
+              "mem-95f71a95ec",
+              "mem-a49bc77d78",
+              "mem-ad53d8ab70"
             ],
             "retrieved": [
-              "mem-69f5d9d64c",
-              "mem-446bb73e26",
-              "mem-acf12bd887"
+              "mem-4eda1dda22",
+              "mem-0a03f9abce",
+              "mem-ad53d8ab70",
+              "mem-a49bc77d78",
+              "mem-95f71a95ec"
             ],
-            "tp": 3,
+            "retrieved_at_k": [
+              "mem-4eda1dda22",
+              "mem-0a03f9abce",
+              "mem-ad53d8ab70",
+              "mem-a49bc77d78",
+              "mem-95f71a95ec"
+            ],
+            "tp": 5,
             "precision": 1.0,
-            "recall": 0.6,
-            "f1": 0.75,
+            "recall": 1.0,
+            "f1": 1.0,
             "reciprocal_rank": 1.0,
             "skipped": false
           }
-        ]
+        ],
+        "runs": 3
       }
     }
   },
   "summary": {
     "metrics": {
       "text": {
-        "state_bytes": 0,
-        "llm_avg_latency_ms": 0.0,
-        "ipc_round_trip_avg_us": 0.0,
-        "llm_call_count": 0,
-        "mode": "text",
-        "execution_count": 10,
-        "protocol_chars": 0,
-        "ipc_send_count": 0,
-        "memory_hit_rate": 0.0,
-        "shm_peak_bytes": 0,
-        "llm_completion_tokens": 0,
         "memory_search_count": 0,
-        "estimated_tokens": 28414,
-        "ipc_round_trip_us_sum": 0,
-        "state_transfer_count": 0,
-        "ipc_bytes_sent": 0,
-        "shm_attach_count": 0,
-        "ipc_recv_count": 0,
-        "text_chars": 51145,
-        "llm_total_tokens": 0,
-        "llm_parse_failures": 0,
-        "retrieval_count": 10,
-        "latency_seconds": 0.314879,
-        "memory_hit_count": 0,
-        "llm_cached_tokens": 0,
-        "llm_prompt_tokens": 0,
-        "message_count": 40,
+        "tasks_completed": 10,
         "shm_alloc_count": 0,
-        "tasks_completed": 10
+        "retrieval_count": 10,
+        "ipc_recv_count": 0,
+        "message_count": 40,
+        "state_transfer_count": 0,
+        "execution_count": 10,
+        "sandbox_failures": 0,
+        "memory_hit_count": 0,
+        "state_bytes": 0,
+        "latency_seconds": 0.581766,
+        "shm_peak_bytes": 0,
+        "memory_hit_rate": 0.0,
+        "shm_attach_count": 0,
+        "ipc_round_trip_us_sum": 0,
+        "ipc_send_count": 0,
+        "llm_call_count": 0,
+        "ipc_bytes_sent": 0,
+        "llm_parse_failures": 0,
+        "llm_model": "",
+        "text_chars": 53825,
+        "estimated_tokens": 29903,
+        "protocol_chars": 0,
+        "llm_total_tokens": 0,
+        "llm_avg_latency_ms": 0.0,
+        "llm_cached_tokens": 0,
+        "mode": "text",
+        "llm_prompt_tokens": 0,
+        "llm_completion_tokens": 0,
+        "ipc_round_trip_avg_us": 0.0
       },
       "text_v2": {
-        "state_bytes": 0,
-        "llm_avg_latency_ms": 0.0,
-        "ipc_round_trip_avg_us": 0.0,
-        "llm_call_count": 0,
-        "mode": "text_v2",
-        "execution_count": 10,
-        "protocol_chars": 0,
-        "ipc_send_count": 0,
-        "memory_hit_rate": 0.0,
-        "shm_peak_bytes": 0,
-        "llm_completion_tokens": 0,
         "memory_search_count": 0,
-        "estimated_tokens": 11911,
-        "ipc_round_trip_us_sum": 0,
-        "state_transfer_count": 0,
-        "ipc_bytes_sent": 0,
-        "shm_attach_count": 0,
-        "ipc_recv_count": 0,
-        "text_chars": 21440,
-        "llm_total_tokens": 0,
-        "llm_parse_failures": 0,
-        "retrieval_count": 10,
-        "latency_seconds": 0.323679,
-        "memory_hit_count": 0,
-        "llm_cached_tokens": 0,
-        "llm_prompt_tokens": 0,
-        "message_count": 40,
+        "tasks_completed": 10,
         "shm_alloc_count": 0,
-        "tasks_completed": 10
+        "retrieval_count": 10,
+        "ipc_recv_count": 0,
+        "message_count": 40,
+        "state_transfer_count": 0,
+        "execution_count": 10,
+        "sandbox_failures": 0,
+        "memory_hit_count": 0,
+        "state_bytes": 0,
+        "latency_seconds": 0.573492,
+        "shm_peak_bytes": 0,
+        "memory_hit_rate": 0.0,
+        "shm_attach_count": 0,
+        "ipc_round_trip_us_sum": 0,
+        "ipc_send_count": 0,
+        "llm_call_count": 0,
+        "ipc_bytes_sent": 0,
+        "llm_parse_failures": 0,
+        "llm_model": "",
+        "text_chars": 22849,
+        "estimated_tokens": 12694,
+        "protocol_chars": 0,
+        "llm_total_tokens": 0,
+        "llm_avg_latency_ms": 0.0,
+        "llm_cached_tokens": 0,
+        "mode": "text_v2",
+        "llm_prompt_tokens": 0,
+        "llm_completion_tokens": 0,
+        "ipc_round_trip_avg_us": 0.0
       },
       "text_with_memory": {
-        "state_bytes": 0,
-        "llm_avg_latency_ms": 0.0,
-        "ipc_round_trip_avg_us": 0.0,
-        "llm_call_count": 0,
-        "mode": "text_with_memory",
-        "execution_count": 10,
-        "protocol_chars": 0,
-        "ipc_send_count": 0,
-        "memory_hit_rate": 0.8,
-        "shm_peak_bytes": 0,
-        "llm_completion_tokens": 0,
         "memory_search_count": 10,
-        "estimated_tokens": 12400,
-        "ipc_round_trip_us_sum": 0,
-        "state_transfer_count": 0,
-        "ipc_bytes_sent": 0,
-        "shm_attach_count": 0,
-        "ipc_recv_count": 0,
-        "text_chars": 22320,
-        "llm_total_tokens": 0,
-        "llm_parse_failures": 0,
-        "retrieval_count": 3,
-        "latency_seconds": 0.418607,
-        "memory_hit_count": 8,
-        "llm_cached_tokens": 0,
-        "llm_prompt_tokens": 0,
-        "message_count": 40,
+        "tasks_completed": 10,
         "shm_alloc_count": 0,
-        "tasks_completed": 10
+        "retrieval_count": 2,
+        "ipc_recv_count": 0,
+        "message_count": 40,
+        "state_transfer_count": 0,
+        "execution_count": 10,
+        "sandbox_failures": 0,
+        "memory_hit_count": 9,
+        "state_bytes": 0,
+        "latency_seconds": 0.591523,
+        "shm_peak_bytes": 0,
+        "memory_hit_rate": 0.9,
+        "shm_attach_count": 0,
+        "ipc_round_trip_us_sum": 0,
+        "ipc_send_count": 0,
+        "llm_call_count": 0,
+        "ipc_bytes_sent": 0,
+        "llm_parse_failures": 0,
+        "llm_model": "",
+        "text_chars": 26615.666667,
+        "estimated_tokens": 14786.666667,
+        "protocol_chars": 0,
+        "llm_total_tokens": 0,
+        "llm_avg_latency_ms": 0.0,
+        "llm_cached_tokens": 0,
+        "mode": "text_with_memory",
+        "llm_prompt_tokens": 0,
+        "llm_completion_tokens": 0,
+        "ipc_round_trip_avg_us": 0.0
       },
       "protocol_no_memory": {
-        "state_bytes": 25600,
-        "llm_avg_latency_ms": 0.0,
-        "ipc_round_trip_avg_us": 0.0,
-        "llm_call_count": 0,
-        "mode": "protocol_no_memory",
-        "execution_count": 10,
-        "protocol_chars": 15379,
-        "ipc_send_count": 0,
-        "memory_hit_rate": 0.0,
-        "shm_peak_bytes": 0,
-        "llm_completion_tokens": 0,
         "memory_search_count": 0,
-        "estimated_tokens": 8544,
-        "ipc_round_trip_us_sum": 0,
-        "state_transfer_count": 40,
-        "ipc_bytes_sent": 0,
-        "shm_attach_count": 0,
-        "ipc_recv_count": 0,
-        "text_chars": 0,
-        "llm_total_tokens": 0,
-        "llm_parse_failures": 0,
-        "retrieval_count": 10,
-        "latency_seconds": 0.175716,
-        "memory_hit_count": 0,
-        "llm_cached_tokens": 0,
-        "llm_prompt_tokens": 0,
-        "message_count": 44,
+        "tasks_completed": 10,
         "shm_alloc_count": 0,
-        "tasks_completed": 10
+        "retrieval_count": 10,
+        "ipc_recv_count": 0,
+        "message_count": 44,
+        "state_transfer_count": 40,
+        "execution_count": 10,
+        "sandbox_failures": 0,
+        "memory_hit_count": 0,
+        "state_bytes": 25600,
+        "latency_seconds": 0.458832,
+        "shm_peak_bytes": 0,
+        "memory_hit_rate": 0.0,
+        "shm_attach_count": 0,
+        "ipc_round_trip_us_sum": 0,
+        "ipc_send_count": 0,
+        "llm_call_count": 0,
+        "ipc_bytes_sent": 0,
+        "llm_parse_failures": 0,
+        "llm_model": "",
+        "text_chars": 0,
+        "estimated_tokens": 8544,
+        "protocol_chars": 15380,
+        "llm_total_tokens": 0,
+        "llm_avg_latency_ms": 0.0,
+        "llm_cached_tokens": 0,
+        "mode": "protocol_no_memory",
+        "llm_prompt_tokens": 0,
+        "llm_completion_tokens": 0,
+        "ipc_round_trip_avg_us": 0.0
       },
       "protocol": {
-        "state_bytes": 25600,
-        "llm_avg_latency_ms": 0.0,
-        "ipc_round_trip_avg_us": 0.0,
-        "llm_call_count": 0,
-        "mode": "protocol",
-        "execution_count": 10,
-        "protocol_chars": 16950,
-        "ipc_send_count": 0,
-        "memory_hit_rate": 0.8,
-        "shm_peak_bytes": 0,
-        "llm_completion_tokens": 0,
         "memory_search_count": 10,
-        "estimated_tokens": 9417,
-        "ipc_round_trip_us_sum": 0,
-        "state_transfer_count": 40,
-        "ipc_bytes_sent": 0,
-        "shm_attach_count": 0,
-        "ipc_recv_count": 0,
-        "text_chars": 0,
-        "llm_total_tokens": 0,
-        "llm_parse_failures": 0,
-        "retrieval_count": 3,
-        "latency_seconds": 0.420917,
-        "memory_hit_count": 8,
-        "llm_cached_tokens": 0,
-        "llm_prompt_tokens": 0,
-        "message_count": 44,
+        "tasks_completed": 10,
         "shm_alloc_count": 0,
-        "tasks_completed": 10
+        "retrieval_count": 2,
+        "ipc_recv_count": 0,
+        "message_count": 44,
+        "state_transfer_count": 40,
+        "execution_count": 10,
+        "sandbox_failures": 0,
+        "memory_hit_count": 9,
+        "state_bytes": 25600,
+        "latency_seconds": 0.591441,
+        "shm_peak_bytes": 0,
+        "memory_hit_rate": 0.9,
+        "shm_attach_count": 0,
+        "ipc_round_trip_us_sum": 0,
+        "ipc_send_count": 0,
+        "llm_call_count": 0,
+        "ipc_bytes_sent": 0,
+        "llm_parse_failures": 0,
+        "llm_model": "",
+        "text_chars": 0,
+        "estimated_tokens": 9812,
+        "protocol_chars": 17661,
+        "llm_total_tokens": 0,
+        "llm_avg_latency_ms": 0.0,
+        "llm_cached_tokens": 0,
+        "mode": "protocol",
+        "llm_prompt_tokens": 0,
+        "llm_completion_tokens": 0,
+        "ipc_round_trip_avg_us": 0.0
       }
     },
     "improvements": {
       "text": {
         "vs_baseline": "text_v2",
-        "token_saving": -1.3855259843841825,
-        "char_saving": -1.3854944029850746,
-        "latency_improvement": 0.027187429521223105,
+        "token_basis": "estimated_tokens",
+        "token_saving": -1.3556798487474397,
+        "char_saving": -1.3556829620552322,
+        "latency_improvement": -0.014427402649034304,
         "retrieval_reduction": 0.0,
         "message_reduction": 0.0,
         "memory_hit_rate_delta": 0.0
       },
       "text_with_memory": {
         "vs_baseline": "text_v2",
-        "token_saving": -0.04105448744857698,
-        "char_saving": -0.04104477611940305,
-        "latency_improvement": -0.2932782169989403,
-        "retrieval_reduction": 0.7,
+        "token_basis": "estimated_tokens",
+        "token_saving": -0.16485478706475498,
+        "char_saving": -0.16485039463433848,
+        "latency_improvement": -0.03144071756885891,
+        "retrieval_reduction": 0.8,
         "message_reduction": 0.0,
-        "memory_hit_rate_delta": 0.8
+        "memory_hit_rate_delta": 0.9
       },
       "protocol_no_memory": {
         "vs_baseline": "text_v2",
-        "token_saving": 0.28267987574510955,
-        "char_saving": 0.28269589552238805,
-        "latency_improvement": 0.4571288220737212,
+        "token_basis": "estimated_tokens",
+        "token_saving": 0.32692610682212064,
+        "char_saving": 0.3268852028535165,
+        "latency_improvement": 0.19993304178611038,
         "retrieval_reduction": 0.0,
         "message_reduction": -0.10000000000000009,
         "memory_hit_rate_delta": 0.0
       },
       "protocol": {
         "vs_baseline": "text_v2",
-        "token_saving": 0.20938628158844763,
-        "char_saving": 0.20942164179104472,
-        "latency_improvement": -0.3004149172482613,
-        "retrieval_reduction": 0.7,
+        "token_basis": "estimated_tokens",
+        "token_saving": 0.22703639514731366,
+        "char_saving": 0.22705588866033521,
+        "latency_improvement": -0.031297733882948764,
+        "retrieval_reduction": 0.8,
         "message_reduction": -0.10000000000000009,
-        "memory_hit_rate_delta": 0.8
+        "memory_hit_rate_delta": 0.9
       }
     },
-    "baseline": "text_v2"
+    "baseline": "text_v2",
+    "token_basis": "estimated_tokens"
   }
 }
